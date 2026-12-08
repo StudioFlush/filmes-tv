@@ -85,13 +85,18 @@
   .janela { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 31; display: none;
     background: linear-gradient(180deg, #4B0D6B, #2A063D); border: 2px solid rgba(255, 198, 42, .55); border-radius: 26px;
     box-shadow: 0 0 60px rgba(120, 30, 170, .6), 0 20px 60px rgba(0,0,0,.8); padding: 34px 40px; }
-  #jFilme { width: 860px; display: none; gap: 34px; }
-  #jFilme .capa { width: 230px; height: 290px; border-radius: 14px; border: 2px solid rgba(255, 244, 230, .2);
+  #jFilme { width: 960px; display: none; column-gap: 34px; row-gap: 14px; grid-template-columns: 270px 1fr;
+    grid-template-areas: "capa cab" "capa ops" "sin ops"; grid-template-rows: auto auto 1fr; }
+  #jFilme .capa { grid-area: capa; width: 270px; height: 340px; border-radius: 14px; border: 2px solid rgba(255, 244, 230, .2);
     background: #2A063D center top / cover no-repeat; flex: none; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
-  #jFilme .lado { flex: 1; display: flex; flex-direction: column; }
+  #jFilme .cab { grid-area: cab; min-width: 0; }
+  #jFilme .ops { grid-area: ops; }
+  #jFilme .sin { grid-area: sin; font-size: 17px; line-height: 1.45; color: rgba(255, 244, 230, .85);
+    display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+  #jFilme .meta .imdb { background: #F5C518; color: #000; font-weight: 800; padding: 1px 8px; border-radius: 5px; font-size: 19px; }
   #jFilme .topo { color: #FFC62A; font-size: 22px; font-weight: 700; min-height: 30px; }
   #jFilme h2 { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 6px 0 10px; }
-  #jFilme .meta { display: flex; align-items: center; gap: 14px; font-size: 22px; color: #FFC62A; font-weight: 600; margin-bottom: 18px; }
+  #jFilme .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 22px; color: #FFC62A; font-weight: 600; margin-bottom: 18px; }
   #jFilme .meta img { height: 28px; }
   .opcao { font-size: 24px; font-weight: 700; padding: 13px 22px; border-radius: 14px; margin-bottom: 9px;
     border: 2px solid transparent; background: rgba(255, 244, 230, .07); }
@@ -193,14 +198,17 @@
   html.cel #veu { position: fixed; }
   html.cel .janela { position: fixed; width: min(88vw, 460px) !important; padding: 22px; border-width: 1.5px; border-radius: 20px;
     max-height: 92vh; overflow-y: auto; }
-  html.cel #jFilme { flex-wrap: wrap; gap: 16px; }
+  html.cel #jFilme { column-gap: 14px; row-gap: 12px; grid-template-columns: 104px 1fr;
+    grid-template-areas: "capa cab" "sin sin" "ops ops"; grid-template-rows: auto auto auto; }
   html.cel #jFilme .capa { width: 104px; height: 132px; border-radius: 10px; }
-  html.cel #jFilme .lado { min-width: 0; }
+  html.cel #jFilme .sin { font-size: 13px; -webkit-line-clamp: 7; }
+  html.cel #jFilme .meta .imdb { font-size: 12px; padding: 0 6px; }
   html.cel #jFilme .topo { font-size: 14px; min-height: 0; }
   html.cel #jFilme h2 { font-size: 20px; margin: 2px 0 8px; }
   html.cel #jFilme .meta { font-size: 14px; gap: 10px; margin-bottom: 0; flex-wrap: wrap; }
   html.cel #jFilme .meta img { height: 20px; }
   html.cel #jFilme .ops { width: 100%; }
+  html.cel #jFilme .ops .opcao { margin-bottom: 8px; padding: 10px 14px; }
   html.cel .opcao { font-size: 15px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; }
   html.cel .opcao.foco { background: rgba(255, 244, 230, .07); color: #FFF4E6; border-color: transparent; box-shadow: none; }
   html.cel #jFilme .opcao:first-child, html.cel #jAdd .acoes .opcao:first-child { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
@@ -245,7 +253,9 @@
   <div id="veu"></div>
   <div id="jFilme" class="janela">
     <div class="capa"></div>
-    <div class="lado"><div class="topo"></div><h2></h2><div class="meta"></div><div class="ops"></div></div>
+    <div class="cab"><div class="topo"></div><h2></h2><div class="meta"></div></div>
+    <div class="sin"></div>
+    <div class="ops"></div>
   </div>
   <div id="jAdd" class="janela">
     <h2>Adicionar filme</h2>
@@ -333,7 +343,9 @@ function logoHtml(s) { return s.logo ? '<img src="' + s.logo + '" alt="">' : "<s
 function ler(k, padrao) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; } }
 function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var favoritos = ler("favoritos", {}), assistidos = ler("assistidos", {}), meus = ler("meusFilmes", []);
-var meusTemas = ler("meusTemas", []), temasFixos = [];      // abas criadas aqui (ex.: "Meu Cinema")
+var meusTemas = ler("meusTemas", []), temasFixos = [];
+var ocultos = ler("ocultos", {});        // filmes tirados de uma aba nesta TV: { idDaAba: { nome: 1 } }
+function oculto(t, f) { return !!(ocultos[t.id] && ocultos[t.id][chave(f)]); }      // abas criadas aqui (ex.: "Meu Cinema")
 function juntarTemas() {
   temas = temasFixos.concat(meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
 }
@@ -453,7 +465,7 @@ function montarAbas() {
   }
 }
 function filmesDoTema(t) {
-  return (t.filmes || []).filter(function (f) { return f && f.nome; })
+  return (t.filmes || []).filter(function (f) { return f && f.nome && !oculto(t, f); })
     .concat(meus.filter(function (m) { return (m.tema || temas[0].id) === t.id; }).map(function (f) { f.local = true; return f; }));
 }
 function todosOsFilmes() {               // de todos os temas, sem repetir (para Favoritos e Já assistidos)
@@ -470,7 +482,7 @@ function montarGradeCel() {
       (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") +
       (assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
       (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
-      '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita ? '<div class="ano">' + esc(fita) + "</div>" : "") +
+      '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita || f.imdb ? '<div class="ano">' + esc(fita) + (fita && f.imdb ? " · " : "") + (f.imdb ? "⭐ " + esc(f.imdb) : "") + "</div>" : "") +
       (f.premio ? '<div class="premio">🏆 ' + esc(f.premio) + "</div>" : "") + "</div>";
   });
   el("cGrade").innerHTML = html;
@@ -566,6 +578,7 @@ function mostrarDetalhe() {
   if (it && it.filme) {
     var f = it.filme, s = info(f);
     box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + "</span>" : "") +
+      (f.imdb ? '<span class="dur">⭐ IMDb ' + esc(f.imdb) + "</span>" : "") +
       (f.premio ? '<span class="dur">🏆 ' + esc(f.premio) + "</span>" : "") +
       (favoritos[chave(f)] ? "<span>♥</span>" : "") + (assistidos[chave(f)] ? "<span>✓ assistido</span>" : "") +
       '<span class="dica">OK para opções</span>';
@@ -636,18 +649,34 @@ function assistir(f) {
   else if (r !== "ok") aviso("Não consegui abrir o " + esc(s.nome) + ".");
 }
 
+function verTrailer(f) {
+  fecharJanela();
+  if (!noApp) {
+    var w = window.open(f.trailer, "_blank");
+    if (w) { try { w.opener = null; } catch (e) {} } else location.href = f.trailer;
+    return;
+  }
+  aviso("Abrindo o trailer de <b>" + esc(f.nome) + "</b> no YouTube", 2500);
+  var r = window.Android.abrir("youtube", "", f.trailer);
+  if (r === "so_app") aviso("Abri o YouTube. Procure <b>" + esc(f.nome) + " trailer</b>.", 5000);
+  else if (r === "nao_instalado") aviso("O app do YouTube não está instalado nesta TV.", 5000);
+  else if (r !== "ok") aviso("Não consegui abrir o YouTube.");
+}
 function abrirJanelaFilme(f, topo) {
   filmeAberto = f;
   var j = el("jFilme"), s = info(f), capa = url(f.capa);
   j.querySelector(".capa").style.backgroundImage = capa ? "url('" + capa + "')" : "linear-gradient(160deg,#8a1d14,#2a0b06)";
   j.querySelector(".topo").innerHTML = topo || (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "");
   j.querySelector("h2").textContent = f.nome;
-  j.querySelector(".meta").innerHTML = logoHtml(s) + (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
-    (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
-  var ops = [["assistir", "▶  Assistir agora"],
+  j.querySelector(".meta").innerHTML = logoHtml(s) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") +
+    (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") + (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
+  j.querySelector(".sin").textContent = f.sinopse || (f.local ? "Filme adicionado por você." : "");
+  var ops = [["assistir", "▶  Assistir agora"]];
+  if (f.trailer) ops.push(["trailer", "🎬  Ver trailer no YouTube"]);
+  ops.push(
     ["fav", favoritos[chave(f)] ? "♥  Tirar dos favoritos" : "♡  Favoritar"],
-    ["visto", assistidos[chave(f)] ? "↺  Desmarcar como assistido" : "✓  Marcar como assistido"]];
-  if (f.local) ops.push(["remover", "✕  Remover da lista"]);
+    ["visto", assistidos[chave(f)] ? "↺  Desmarcar como assistido" : "✓  Marcar como assistido"]);
+  if (filtro === "todos") ops.push(["remover", "✕  Remover desta aba"]);
   ops.push(["fechar", "Voltar"]);
   j.querySelector(".ops").innerHTML = ops.map(function (o) { return '<div class="opcao" data-acao="' + o[0] + '">' + o[1] + "</div>"; }).join("");
   abrirJanela(j, Array.prototype.slice.call(j.querySelectorAll(".opcao")), 0, "filme");
@@ -655,11 +684,15 @@ function abrirJanelaFilme(f, topo) {
 function acaoFilme(a) {
   var f = filmeAberto, k = chave(f);
   if (a === "assistir") return assistir(f);
+  if (a === "trailer") return verTrailer(f);
   if (a === "fav") { if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now(); gravar("favoritos", favoritos);
     aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> nos favoritos" : "Tirado dos favoritos", 2000); }
   if (a === "visto") { if (assistidos[k]) delete assistidos[k]; else assistidos[k] = Date.now(); gravar("assistidos", assistidos); }
-  if (a === "remover") {
-    meus = meus.filter(function (m) { return chave(m) !== k; }); gravar("meusFilmes", meus);
+  if (a === "remover" && !f.local) {                 // filme da lista: some só desta aba, nesta TV
+    var t0 = temaObj(); ocultos[t0.id] = ocultos[t0.id] || {}; ocultos[t0.id][k] = 1; gravar("ocultos", ocultos);
+    aviso("<b>" + esc(f.nome) + "</b> saiu da aba " + esc(t0.nome) + ". Para trazer de volta: <b>Adicionar</b>.", 3500);
+  } else if (a === "remover") {
+    meus = meus.filter(function (m) { return !(chave(m) === k && (m.tema || temas[0].id) === temaAtual); }); gravar("meusFilmes", meus);
     var vazia = meusTemas.filter(function (t) { return !meus.some(function (m) { return m.tema === t.id; }); });
     if (vazia.length) {
       meusTemas = meusTemas.filter(function (t) { return vazia.indexOf(t) < 0; }); gravar("meusTemas", meusTemas);
@@ -689,6 +722,12 @@ function abrirAdicionar() {
   el("addNome").placeholder = cel ? "Digite o nome" : "Aperte OK para digitar";
   j.querySelector("p").textContent = cel ? "O filme fica salvo neste aparelho." :
     "O filme fica salvo nesta TV. Para pôr capa e link direto, edite o filmes.json no GitHub.";
+  var nOcultos = Object.keys(ocultos[temaAtual] || {}).length, ac = j.querySelector(".acoes"), velho = ac.querySelector("[data-acao=restaurar]");
+  if (velho) ac.removeChild(velho);
+  if (nOcultos) {
+    var b = document.createElement("div"); b.className = "opcao"; b.setAttribute("data-acao", "restaurar");
+    b.textContent = "↺ Trazer de volta os removidos de " + temaObj().nome + " (" + nOcultos + ")"; ac.appendChild(b);
+  }
   abrirJanela(j, listaAdicionar(), 0, "adicionar");
 }
 function listaAdicionar() {
@@ -715,6 +754,12 @@ function acaoAdicionar(it) {
     campo.style.display = nova ? "block" : "none";
     trocarListaJanela(nova ? campo : it);
     if (nova) campo.focus();
+    return;
+  }
+  if (it.getAttribute("data-acao") === "restaurar") {
+    delete ocultos[temaAtual]; gravar("ocultos", ocultos);
+    fecharJanela(); filtro = "todos"; montarGrade();
+    aviso("Os filmes removidos voltaram para a aba <b>" + esc(temaObj().nome) + "</b>", 3000);
     return;
   }
   if (it.getAttribute("data-acao") === "salvar") {
@@ -744,7 +789,7 @@ function acaoAdicionar(it) {
 }
 
 function abrirJanela(j, lista, inicio, nome) {
-  el("veu").style.display = "block"; j.style.display = j.id === "jFilme" ? "flex" : "block";
+  el("veu").style.display = "block"; j.style.display = j.id === "jFilme" ? "grid" : "block";
   jItens = lista; jFoco = inicio; modo = nome; marcarJanela();
   lista.forEach(function (it, k) { it.onclick = function () { jFoco = k; marcarJanela(); okJanela(); }; });
 }
@@ -756,7 +801,7 @@ function abrirTutorial() {
     ["abas", "Escolha um <b>tema</b> nas abas lá em cima: Natal, Romance, Comédia, Terror, Filmes de 2026" + (tv ? " (seta para cima)." : ".")],
     ["play", (tv ? "Escolha um filme e aperte <b>OK</b>" : "<b>Toque</b> num filme") + " → <b>Assistir agora</b> abre o filme direto no streaming."],
     ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu."],
-    ["favoritos", "Marque <b>♥ Favorito</b> e <b>✓ Assistido</b>. Veja tudo em <b>Favoritos</b> e <b>Assistidos</b>."],
+    ["favoritos", "Na janela do filme: sinopse, nota do IMDb, <b>trailer</b>, ♥ Favorito, ✓ Assistido e <b>Remover desta aba</b>."],
     ["adicionar", "<b>Adicionar</b>: coloque um filme seu e crie sua própria aba (ex.: <b>Meu Cinema</b>). O nome é você quem escolhe — e dá para renomear depois " +
       (tv ? "apertando OK de novo na aba." : "tocando de novo na aba.")]
   ];
