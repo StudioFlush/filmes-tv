@@ -1,5 +1,13 @@
 # Filmes TV (Fire TV / Android TV)
 
+**A tela fica online:** https://studioflush.github.io/filmes-tv/ (arquivo `index.html`). O app só abre essa página,
+então mudar `index.html`, `filmes.json`, `capas/` ou `tema/` atualiza a TV sem reinstalar (ao reabrir o app).
+Sem internet, o app usa a cópia que veio dentro dele.
+
+Menu da tela: **Sortear filme**, **Ver Seleção** (todos), **Meus Favoritos**, **Já Assistidos** e **Adicionar Filme**.
+Favoritos, assistidos e filmes adicionados ficam salvos na própria TV. OK num filme abre as opções
+(assistir, favoritar, marcar assistido); Voltar fecha a janela ou volta para a seleção.
+
 Landing page de filmes: aparece uma fileira de capas, você escolhe com o controle e aperta **OK** —
 o app abre o filme no streaming (Netflix, Prime Video, Disney+, Max, Globoplay…).
 
@@ -25,7 +33,7 @@ O app pega a lista nova toda vez que abre (ou quando você volta do streaming; p
   "filmes": [
     {
       "nome": "Aquele Natal",
-      "fita": "Novidade 2024",                // texto da fita vermelha abaixo da capa
+      "ano": "2024",                          // texto da fita vermelha abaixo da capa
       "duracao": "1h31",
       "streaming": "netflix",                 // netflix, prime, disney, hbomax, globoplay, youtube, paramount, apple, telecine
       "link": "https://www.netflix.com/title/81309564",
