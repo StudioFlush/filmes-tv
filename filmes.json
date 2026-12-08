@@ -12,8 +12,8 @@
         {"nome": "Esqueceram de Mim", "ano": "1990", "duracao": "1h43", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9", "capa": "capas/esqueceram-de-mim.jpg"},
         {"nome": "O Grinch", "ano": "2018", "duracao": "1h25", "streaming": "netflix", "link": "https://www.netflix.com/title/80996790", "capa": "capas/grinch-2018.jpg"},
         {"nome": "O Grinch (Clássico)", "ano": "2000", "duracao": "1h44", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.27a64f34-cff8-4707-90a1-cedd72e1b1ca", "capa": "capas/o-grinch-classico.jpg"},
-        {"nome": "Um Dia Daqueles", "ano": "2025", "duracao": "1h37", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.a9d8ebb8-fe02-4975-8735-50cff3de9df2", "capa": "capas/um-dia-daqueles.jpg"},
-        {"nome": "Zootopia 2", "ano": "2025", "duracao": "1h48", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185", "capa": "capas/zootopia-2.jpg"},
+        {"nome": "Crônicas de Natal", "ano": "2018", "duracao": "1h44", "streaming": "netflix", "link": "https://www.netflix.com/title/80199682", "capa": "capas/cronicas-de-natal.jpg"},
+        {"nome": "Os Fantasmas de Scrooge", "ano": "2009", "duracao": "1h34", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-8f498e51-90de-4f5d-8cb9-5b4dd4de81dc", "capa": "capas/os-fantasmas-de-scrooge.jpg"},
         {"nome": "Meu Papai é Noel", "ano": "1994", "duracao": "1h37", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-1216f88d-738f-4ead-b582-87dabb566373", "capa": "capas/meu-papai-e-noel.jpg"}
       ]
     },
