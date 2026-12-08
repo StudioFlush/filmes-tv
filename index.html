@@ -112,38 +112,39 @@
   #cel { display: none; }
   html.cel, html.cel body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
   html.cel #palco { display: none; }
-  html.cel #cel { display: block; position: relative; max-width: 760px; margin: 0 auto; padding: 0 14px 40px;
+  html.cel #cel { display: block; position: relative; max-width: 720px; margin: 0 auto; padding: 0 22px 56px;
     font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
-  #cHero { position: relative; margin: 0 -14px; padding-top: 29.5%; background: center top / cover no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
+  #cHero { position: relative; width: 84%; margin: 14px auto 18px; padding-top: 24.8%; background: center top / cover no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 72%, transparent 100%); }
   #cFaixa { position: absolute; left: 23.3%; top: 59.5%; width: 60.5%; height: 36.3%; background: center / 100% 100% no-repeat; display: none; }
-  #cAbas, #cFiltros { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #cAbas, #cFiltros { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #cAbas::-webkit-scrollbar, #cFiltros::-webkit-scrollbar { display: none; }
-  .chip { flex: none; height: 36px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 18px;
-    font-size: 15px; font-weight: 700; color: #F6E3B4; background: rgba(20, 5, 3, .8); white-space: nowrap; cursor: pointer;
+  .chip { flex: none; height: 32px; padding: 0 13px; display: flex; align-items: center; gap: 5px; border-radius: 16px;
+    font-size: 13.5px; font-weight: 700; color: #F6E3B4; background: rgba(20, 5, 3, .8); white-space: nowrap; cursor: pointer;
     border: 1.5px solid rgba(246, 227, 180, .35); -webkit-tap-highlight-color: transparent; user-select: none; }
   .chip.ativa { background: linear-gradient(180deg, #d11d27, #8f0f16); color: #FFF3DC; border-color: #F6E3B4; }
-  #cFiltros .chip { height: 32px; font-size: 14px; }
-  #cSortear { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; margin: 10px 0 6px;
-    border-radius: 14px; border: 2px solid #F6E3B4; color: #FFF3DC; font: inherit; font-size: 21px; font-weight: 700; cursor: pointer;
-    background: linear-gradient(180deg, #d11d27, #8f0f16); box-shadow: 0 0 18px rgba(255, 170, 70, .45); letter-spacing: .5px;
+  #cFiltros .chip { height: 30px; font-size: 13px; font-weight: 600; background: transparent; }
+  #cFiltros .chip.ativa { background: rgba(209, 29, 39, .85); }
+  #cSortear { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 46px; margin: 22px 0 14px;
+    border-radius: 23px; border: 1.5px solid #F6E3B4; color: #FFF3DC; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    background: linear-gradient(180deg, #d11d27, #8f0f16); box-shadow: 0 0 14px rgba(255, 170, 70, .3); letter-spacing: .5px;
     -webkit-tap-highlight-color: transparent; }
   #cSortear:active { transform: scale(.98); }
-  #cGrade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px; margin-top: 12px; }
+  #cGrade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 18px; margin-top: 26px; }
+  @media (max-width: 340px) { #cGrade { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 560px) { #cGrade { grid-template-columns: repeat(4, 1fr); } }
   @media (min-width: 720px) and (orientation: landscape) { #cGrade { grid-template-columns: repeat(5, 1fr); } }
   .ccard { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-  .ccard .poster { position: relative; padding-top: 119%; border-radius: 8px; overflow: hidden; border: 2px solid var(--borda, #F6E3B4);
-    background: #2a0b06 center top / cover no-repeat; box-shadow: 0 0 8px rgba(255, 200, 120, .4); }
+  .ccard .poster { position: relative; padding-top: 119%; border-radius: 8px; overflow: hidden; border: 1px solid rgba(246, 227, 180, .55);
+    background: #2a0b06 center top / cover no-repeat; box-shadow: 0 4px 14px rgba(0, 0, 0, .55); }
   .ccard .semcapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
     text-align: center; padding: 8px; font-size: 15px; font-weight: 700; line-height: 1.15; background: linear-gradient(160deg, #8a1d14, #2a0b06); }
-  .ccard .ano { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); padding: 1px 9px; border-radius: 3px;
-    background: var(--fita, #B3121B); color: #FFF3DC; font-size: 12px; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
-  .ccard .selo { position: absolute; top: 5px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 14px; font-weight: 700; background: rgba(20, 5, 3, .85); border: 1.5px solid #F6E3B4; }
+  .ccard .ano { margin-top: 2px; font-size: 11px; text-align: center; color: rgba(246, 227, 180, .5); }
+  .ccard .selo { position: absolute; top: 5px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 700; background: rgba(20, 5, 3, .85); border: 1px solid #F6E3B4; }
   .ccard .selo.fav { right: 5px; color: #ff5b6e; }
   .ccard .selo.vis { left: 5px; color: #7fe3a1; }
-  .ccard .nome { margin-top: 6px; font-size: 13.5px; line-height: 1.2; color: #F6E3B4; text-align: center;
+  .ccard .nome { margin-top: 8px; font-size: 12.5px; line-height: 1.25; color: rgba(246, 227, 180, .85); text-align: center;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .ccard.visto .poster { filter: saturate(.55) brightness(.75); }
   .ccard:active { transform: scale(.97); }
@@ -151,16 +152,16 @@
   .ccard.sorteando .poster { border-color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 22px 6px rgba(255,255,255,.8); }
   #cVazio { display: none; padding: 50px 10px; text-align: center; font-size: 18px; color: #F6E3B4; opacity: .85; line-height: 1.5; }
   html.cel #veu { position: fixed; }
-  html.cel .janela { position: fixed; width: min(92vw, 520px) !important; padding: 20px; border-radius: 18px; max-height: 92vh; overflow-y: auto; }
+  html.cel .janela { position: fixed; width: min(88vw, 460px) !important; padding: 22px; border-width: 1.5px; border-radius: 18px; max-height: 92vh; overflow-y: auto; }
   html.cel #jFilme { flex-wrap: wrap; gap: 16px; }
   html.cel #jFilme .capa { width: 104px; height: 132px; }
   html.cel #jFilme .lado { min-width: 0; }
   html.cel #jFilme .topo { font-size: 15px; min-height: 0; }
-  html.cel #jFilme h2 { font-size: 23px; margin: 2px 0 8px; }
+  html.cel #jFilme h2 { font-size: 21px; margin: 2px 0 8px; }
   html.cel #jFilme .meta { font-size: 15px; gap: 10px; margin-bottom: 0; flex-wrap: wrap; }
   html.cel #jFilme .meta img { height: 20px; }
   html.cel #jFilme .ops { width: 100%; }
-  html.cel .opcao { font-size: 18px; padding: 12px 16px; cursor: pointer; }
+  html.cel .opcao { font-size: 16px; padding: 11px 16px; margin-bottom: 10px; cursor: pointer; }
   html.cel .opcao.foco { background: rgba(255,255,255,.06); border-color: transparent; box-shadow: none; }
   html.cel #jFilme .opcao:first-child, html.cel #jAdd .acoes .opcao:first-child { background: linear-gradient(180deg, #d11d27, #8f0f16); border-color: #FFD98A; }
   html.cel #jAdd h2 { font-size: 26px; }
@@ -393,10 +394,9 @@ function montarGradeCel() {
     html += '<div class="ccard' + (assistidos[chave(f)] ? " visto" : "") + '"><div class="poster"' +
       (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
       (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") +
-      (fita ? '<div class="ano">' + esc(fita) + "</div>" : "") +
       (assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
       (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
-      '</div><div class="nome">' + esc(f.nome) + "</div></div>";
+      '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita ? '<div class="ano">' + esc(fita) + "</div>" : "") + "</div>";
   });
   el("cGrade").innerHTML = html;
   var vz = el("cVazio");
