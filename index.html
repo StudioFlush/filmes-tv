@@ -104,6 +104,7 @@
 </style>
 </head>
 <body>
+<div id="medida" style="position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none"></div>
 <div id="laterais"></div>
 <div id="palco">
   <div id="filmes"></div>
@@ -177,14 +178,11 @@ function chave(f) { return (f.nome || "").toLowerCase(); }
 
 // ---------- encaixe na tela da TV ----------
 var MARGEM = 0.03, ultimaMedida = "";
+// Mede a tela pelo que a própria página ocupa (uma camada fixa do tamanho da tela). Na Fire TV o tamanho
+// informado pelo Android não bate com o da página (a tela ficava pela metade no canto), então não usamos.
 function medirTela() {
-  var w = 0, h = 0;
-  if (noApp && window.Android.tela) {
-    try { var t = String(window.Android.tela()).split("x"), r = window.devicePixelRatio || 1;
-          w = Math.floor(+t[0] / r); h = Math.floor(+t[1] / r); } catch (e) {}
-  }
-  var de = document.documentElement;
-  if (!(w > 100 && h > 100)) { w = de.clientWidth || innerWidth; h = de.clientHeight || innerHeight; }
+  var r = el("medida").getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+  if (!(w > 100 && h > 100)) { var de = document.documentElement; w = de.clientWidth || innerWidth; h = de.clientHeight || innerHeight; }
   return { w: w, h: h };
 }
 function escalar() {
@@ -196,7 +194,6 @@ function escalar() {
   p.width = PW + "px"; p.height = PH + "px";
   p.left = Math.round((t.w - PW * s) / 2) + "px"; p.top = Math.round((t.h - PH * s) / 2) + "px";
   p.transform = "scale(" + s + ")";
-  document.body.style.width = t.w + "px"; document.body.style.height = t.h + "px";
 }
 window.reescalar = function () { ultimaMedida = ""; escalar(); };
 addEventListener("resize", window.reescalar);
