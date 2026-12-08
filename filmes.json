@@ -82,6 +82,21 @@
         {"nome": "Vicentina Pede Desculpas", "ano": "2026", "duracao": "2h28", "streaming": "netflix", "link": "https://www.netflix.com/title/81724626", "capa": "capas/vicentina-pede-desculpas.jpg"},
         {"nome": "Um Bom Advogado", "ano": "2026", "duracao": "2h01", "streaming": "netflix", "link": "https://www.netflix.com/title/81955038", "capa": "capas/um-bom-advogado.jpg"}
       ]
+    },
+    {
+      "id": "oscar", "nome": "Merecem Oscar", "icone": "🏆",
+      "filmes": [
+        {"nome": "Devoradores de Estrelas", "ano": "2026", "duracao": "2h37", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59", "capa": "capas/devoradores-de-estrelas.jpg", "premio": "Melhor Filme · Ator · Efeitos Visuais"},
+        {"nome": "Amor Possível", "ano": "2026", "duracao": "2h44", "streaming": "netflix", "link": "https://www.netflix.com/title/82106490", "capa": "capas/amor-possivel.jpg", "premio": "Filme Internacional · Direção"},
+        {"nome": "Tenzing", "ano": "2026", "duracao": "2h05", "streaming": "apple", "link": "https://tv.apple.com/br/movie/tenzing/umc.cmc.6lic0hhuxkrbem0n29vzjopii", "capa": "capas/tenzing.jpg", "premio": "Fotografia · Trilha Sonora"},
+        {"nome": "Toy Story 5", "ano": "2026", "duracao": "1h42", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-c99203fc-eeff-4531-a35e-1f558bedce4f", "capa": "capas/toy-story-5.jpg", "premio": "Animação"},
+        {"nome": "Cara de um, Focinho de Outro", "ano": "2026", "duracao": "1h44", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-38ce207f-bd54-4e94-92b9-5854b5a409fe", "capa": "capas/cara-de-um-focinho-de-outro.jpg", "premio": "Animação · Roteiro Original"},
+        {"nome": "Elefantes Fantasmas", "ano": "2026", "duracao": "1h38", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-27a6d1d9-efdb-4493-9fca-27f572722584", "capa": "capas/elefantes-fantasmas.jpg", "premio": "Documentário"},
+        {"nome": "Refém por um Fio", "ano": "2026", "duracao": "1h46", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.80dcc8ba-5e4d-4497-a070-09b8ba436a81", "capa": "capas/refem-por-um-fio.jpg", "premio": "Ator · Montagem"},
+        {"nome": "Criaturas Extraordinariamente Brilhantes", "ano": "2026", "duracao": "1h51", "streaming": "netflix", "link": "https://www.netflix.com/title/81911351", "capa": "capas/criaturas-extraordinariamente-brilhantes.jpg", "premio": "Atriz · Roteiro Adaptado"},
+        {"nome": "Socorro!", "ano": "2026", "duracao": "1h53", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-d2bb248e-f448-442c-9063-3bf24723f278", "capa": "capas/socorro.jpg", "premio": "Atriz · Som"},
+        {"nome": "As Ovelhas Detetives", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.c78b3cef-7f5d-4cc9-907c-455e713d1649", "capa": "capas/as-ovelhas-detetives.jpg", "premio": "Efeitos Visuais · Elenco"}
+      ]
     }
   ]
 }

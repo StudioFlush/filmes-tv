@@ -168,15 +168,16 @@
     -webkit-tap-highlight-color: transparent; }
   #cSortear svg { width: 20px; height: 20px; stroke-width: 2.4; }
   #cSortear:active { transform: scale(.98); }
-  #cGrade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 18px; margin-top: 26px; }
-  @media (max-width: 340px) { #cGrade { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 560px) { #cGrade { grid-template-columns: repeat(4, 1fr); } }
-  @media (min-width: 720px) and (orientation: landscape) { #cGrade { grid-template-columns: repeat(5, 1fr); } }
+  #cGrade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; margin-top: 26px; }
+  @media (max-width: 340px) { #cGrade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { #cGrade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 720px) and (orientation: landscape) { #cGrade { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   .ccard { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
   .ccard .poster { position: relative; padding-top: 119%; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 244, 230, .14);
     background: #2A063D center top / cover no-repeat; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
   .ccard .semcapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
     text-align: center; padding: 8px; font-size: 14px; font-weight: 800; line-height: 1.15; background: linear-gradient(160deg, #6A1590, #2A063D); }
+  .ccard .premio { margin-top: 3px; font-size: 10.5px; font-weight: 600; line-height: 1.25; text-align: center; color: #FFC62A; opacity: .9; }
   .ccard .ano { margin-top: 2px; font-size: 11px; text-align: center; color: rgba(255, 244, 230, .45); }
   .ccard .selo { position: absolute; top: 5px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center;
     justify-content: center; font-size: 11px; font-weight: 800; background: rgba(42, 6, 61, .9); border: 1px solid #FFC62A; }
@@ -469,7 +470,8 @@ function montarGradeCel() {
       (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") +
       (assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
       (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
-      '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita ? '<div class="ano">' + esc(fita) + "</div>" : "") + "</div>";
+      '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita ? '<div class="ano">' + esc(fita) + "</div>" : "") +
+      (f.premio ? '<div class="premio">🏆 ' + esc(f.premio) + "</div>" : "") + "</div>";
   });
   el("cGrade").innerHTML = html;
   var vz = el("cVazio");
@@ -564,6 +566,7 @@ function mostrarDetalhe() {
   if (it && it.filme) {
     var f = it.filme, s = info(f);
     box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + "</span>" : "") +
+      (f.premio ? '<span class="dur">🏆 ' + esc(f.premio) + "</span>" : "") +
       (favoritos[chave(f)] ? "<span>♥</span>" : "") + (assistidos[chave(f)] ? "<span>✓ assistido</span>" : "") +
       '<span class="dica">OK para opções</span>';
   } else {
@@ -637,7 +640,7 @@ function abrirJanelaFilme(f, topo) {
   filmeAberto = f;
   var j = el("jFilme"), s = info(f), capa = url(f.capa);
   j.querySelector(".capa").style.backgroundImage = capa ? "url('" + capa + "')" : "linear-gradient(160deg,#8a1d14,#2a0b06)";
-  j.querySelector(".topo").innerHTML = topo || "";
+  j.querySelector(".topo").innerHTML = topo || (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "");
   j.querySelector("h2").textContent = f.nome;
   j.querySelector(".meta").innerHTML = logoHtml(s) + (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
     (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
