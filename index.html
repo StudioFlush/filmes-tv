@@ -97,10 +97,19 @@
     border: 2px solid transparent; background: rgba(255, 244, 230, .07); }
   .opcao.foco { background: #FFC62A; color: #2A063D; border-color: #FFC62A; box-shadow: 0 0 20px rgba(255, 198, 42, .5); }
 
-  #jAdd { width: 900px; }
+  #jAdd { width: 1100px; padding: 28px 40px; }
+  #jAdd .temasAdd { display: flex; flex-wrap: wrap; gap: 10px; }
+  #jAdd .tm { height: 50px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border-radius: 25px; font-size: 20px; font-weight: 700;
+    background: rgba(0,0,0,.35); border: 2px solid rgba(255, 244, 230, .15); }
+  #jAdd .tm.marcado { border-color: #FFC62A; background: rgba(255, 198, 42, .16); color: #FFC62A; }
+  #jAdd .tm.nova { border-style: dashed; border-color: rgba(255, 198, 42, .6); color: #FFC62A; }
+  #jAdd .tm.foco { border-color: #FFC62A; box-shadow: 0 0 16px rgba(255, 198, 42, .7); background: rgba(215, 38, 61, .55); color: #FFF4E6; }
+  #addAba { margin-top: 10px; display: none; }
+  #abas.muitas { gap: 10px; }
+  #abas.muitas .aba { font-size: 17px; padding: 0 16px; }
   #jAdd h2 { font-size: 36px; font-weight: 800; color: #FFC62A; margin-bottom: 8px; }
   #jAdd p { font-size: 20px; opacity: .75; margin-bottom: 20px; }
-  #jAdd label { display: block; font-size: 22px; font-weight: 600; margin: 10px 0 8px; }
+  #jAdd label { display: block; font-size: 21px; font-weight: 600; margin: 14px 0 8px; }
   #jAdd input { width: 100%; font: inherit; font-size: 28px; padding: 12px 18px; border-radius: 14px; color: #fff;
     background: rgba(0,0,0,.35); border: 2px solid rgba(255, 244, 230, .25); outline: none; }
   #jAdd input.foco { border-color: #FFC62A; box-shadow: 0 0 16px rgba(255, 198, 42, .6); }
@@ -186,6 +195,10 @@
   html.cel #jAdd label { font-size: 14px; }
   html.cel #jAdd input { font-size: 17px; padding: 10px 14px; }
   html.cel #jAdd input.foco { border-color: rgba(255, 244, 230, .25); box-shadow: none; }
+  html.cel #jAdd .tm { height: 36px; padding: 0 12px; font-size: 13px; gap: 5px; cursor: pointer; }
+  html.cel #jAdd .tm.foco:not(.marcado) { border-color: rgba(255, 244, 230, .15); box-shadow: none; background: rgba(0,0,0,.35); color: #FFF4E6; }
+  html.cel #jAdd .tm.nova.foco { color: #FFC62A; border-color: rgba(255, 198, 42, .6); }
+  html.cel #jAdd .tm.foco.marcado { box-shadow: none; background: rgba(255, 198, 42, .16); color: #FFC62A; }
   html.cel #jAdd .st { height: 44px; padding: 0 12px; font-size: 14px; cursor: pointer; }
   html.cel #jAdd .st img { height: 20px; }
   html.cel #jAdd .st.foco:not(.marcado) { border-color: rgba(255, 244, 230, .15); box-shadow: none; background: rgba(0,0,0,.35); }
@@ -218,6 +231,9 @@
     <input id="addNome" type="text" autocomplete="off" placeholder="Aperte OK para digitar">
     <label>Onde assistir</label>
     <div class="logos"></div>
+    <label>Em qual aba</label>
+    <div class="temasAdd"></div>
+    <input id="addAba" type="text" autocomplete="off" maxlength="22" placeholder="Nome da nova aba (ex.: Meu Cinema)">
     <div class="acoes"><div class="opcao" data-acao="salvar">✓ Adicionar</div><div class="opcao" data-acao="cancelar">Cancelar</div></div>
   </div>
   <div id="aviso"></div>
@@ -275,7 +291,7 @@ var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "J
 
 var temas = [], temaAtual = null, cfgAtual = null, layout = LAYOUT_PADRAO, base = "", ultimaLista = "";
 var todos = [], visiveis = [], itens = [], foco = 0, filtro = "todos", sorteando = false;
-var modo = "grade", jItens = [], jFoco = 0, filmeAberto = null, addStreaming = "netflix";
+var modo = "grade", jItens = [], jFoco = 0, filmeAberto = null, addStreaming = "netflix", addTema = null;
 var noApp = typeof window.Android !== "undefined";
 
 function el(id) { return document.getElementById(id); }
@@ -289,6 +305,10 @@ function logoHtml(s) { return s.logo ? '<img src="' + s.logo + '" alt="">' : "<s
 function ler(k, padrao) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; } }
 function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var favoritos = ler("favoritos", {}), assistidos = ler("assistidos", {}), meus = ler("meusFilmes", []);
+var meusTemas = ler("meusTemas", []), temasFixos = [];      // abas criadas aqui (ex.: "Meu Cinema")
+function juntarTemas() {
+  temas = temasFixos.concat(meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
+}
 function chave(f) { return (f.nome || "").toLowerCase(); }
 
 // ---------- encaixe na tela da TV ----------
@@ -346,7 +366,8 @@ function aplicar(cfg) {
   el("logo").style.cssText = "left:" + lp.x + "px;top:" + lp.y + "px;width:" + lp.w + "px;height:" + lp.h +
     "px;background-image:url('" + url(layout.logo) + "')";
   ultimaMedida = ""; escalar();
-  temas = (cfg.temas && cfg.temas.length) ? cfg.temas : [{ id: "filmes", nome: "Filmes", filmes: cfg.filmes || [] }];
+  temasFixos = (cfg.temas && cfg.temas.length) ? cfg.temas : [{ id: "filmes", nome: "Filmes", filmes: cfg.filmes || [] }];
+  juntarTemas();
   temaAtual = ler("tema", temas[0].id);
   if (!temas.some(function (t) { return t.id === temaAtual; })) temaAtual = temas[0].id;
   montarAbas();
@@ -389,6 +410,7 @@ function montarAbas() {
   if (cel) return montarAbasCel();
   var a = layout.abas, cx = el("abas"), t = temaObj();
   cx.style.cssText = "left:" + a.x + "px;top:" + a.y + "px;width:" + a.w + "px;height:" + a.h + "px";
+  cx.className = temas.length > 5 ? "muitas" : "";
   cx.innerHTML = temas.length < 2 ? "" : temas.map(function (t) {
     return '<div class="aba' + (t.id === temaAtual ? " ativa" : "") + '" data-tema="' + esc(t.id) + '">' +
       (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + "</div>";
@@ -454,7 +476,7 @@ function montarGrade() {
   var A = layout.areaFilmes, n = visiveis.length, porLinhaMax = n <= 12 ? 6 : 7;
   var linhas = Math.max(1, Math.ceil(n / porLinhaMax)), porLinha = Math.ceil(n / linhas);
   var extra = 26, gy = 30, gx = 22;
-  var hLinha = (A.h - gy * (linhas - 1)) / linhas, h = hLinha - extra, w = h * 0.84;
+  var L = Math.max(linhas, 2), hLinha = (A.h - gy * (L - 1)) / L, h = hLinha - extra, w = h * 0.84;
   w = Math.min(w, (A.w - gx * (porLinha - 1)) / porLinha); h = Math.min(h, w / 0.84);
   var html = "";
   visiveis.forEach(function (f, i) {
@@ -599,8 +621,17 @@ function acaoFilme(a) {
   if (a === "fav") { if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now(); gravar("favoritos", favoritos);
     aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> nos favoritos" : "Tirado dos favoritos", 2000); }
   if (a === "visto") { if (assistidos[k]) delete assistidos[k]; else assistidos[k] = Date.now(); gravar("assistidos", assistidos); }
-  if (a === "remover") { meus = meus.filter(function (m) { return chave(m) !== k; }); gravar("meusFilmes", meus);
-    aviso("Filme removido da lista", 2000); }
+  if (a === "remover") {
+    meus = meus.filter(function (m) { return chave(m) !== k; }); gravar("meusFilmes", meus);
+    var vazia = meusTemas.filter(function (t) { return !meus.some(function (m) { return m.tema === t.id; }); });
+    if (vazia.length) {
+      meusTemas = meusTemas.filter(function (t) { return vazia.indexOf(t) < 0; }); gravar("meusTemas", meusTemas);
+      juntarTemas();
+      if (!temas.some(function (t) { return t.id === temaAtual; })) { temaAtual = temas[0].id; gravar("tema", temaAtual); }
+      montarAbas();
+      aviso("Filme removido. A aba <b>" + esc(vazia[0].nome) + "</b> ficou vazia e saiu.", 3000);
+    } else aviso("Filme removido da lista", 2000);
+  }
   fecharJanela(); montarGrade();
 }
 
@@ -609,26 +640,67 @@ function abrirAdicionar() {
   cx.innerHTML = ESCOLHA_STREAMING.map(function (k) {
     var s = STREAMINGS[k]; return '<div class="st' + (k === addStreaming ? " marcado" : "") + '" data-st="' + k + '">' + logoHtml(s) + "</div>";
   }).join("");
+  addTema = temaAtual;
+  var tx = j.querySelector(".temasAdd");
+  tx.innerHTML = temas.map(function (t) {
+    return '<div class="tm' + (t.id === addTema ? " marcado" : "") + '" data-tema="' + esc(t.id) + '">' +
+      (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + "</div>";
+  }).join("") + '<div class="tm nova" data-tema="__nova">＋ Nova aba</div>';
+  el("addAba").value = ""; el("addAba").style.display = "none";
+  el("addAba").placeholder = cel ? "Ex.: Meu Cinema" : "Nome da nova aba (ex.: Meu Cinema) — OK para digitar";
   el("addNome").value = "";
   el("addNome").placeholder = cel ? "Digite o nome" : "Aperte OK para digitar";
   j.querySelector("p").textContent = cel ? "O filme fica salvo neste aparelho." :
     "O filme fica salvo nesta TV. Para pôr capa e link direto, edite o filmes.json no GitHub.";
-  var lista = [el("addNome")].concat(Array.prototype.slice.call(cx.children), Array.prototype.slice.call(j.querySelectorAll(".acoes .opcao")));
-  abrirJanela(j, lista, 0, "adicionar");
+  abrirJanela(j, listaAdicionar(), 0, "adicionar");
+}
+function listaAdicionar() {
+  var j = el("jAdd"), sl = Array.prototype.slice;
+  var lista = [el("addNome")].concat(sl.call(j.querySelectorAll(".logos .st")), sl.call(j.querySelectorAll(".temasAdd .tm")));
+  if (el("addAba").style.display !== "none") lista.push(el("addAba"));
+  return lista.concat(sl.call(j.querySelectorAll(".acoes .opcao")));
+}
+function trocarListaJanela(itemFoco) {
+  jItens = listaAdicionar(); jFoco = Math.max(0, jItens.indexOf(itemFoco)); marcarJanela();
+  jItens.forEach(function (it, k) { it.onclick = function () { jFoco = k; marcarJanela(); okJanela(); }; });
 }
 function acaoAdicionar(it) {
-  if (it.id === "addNome") { it.focus(); return; }                       // abre o teclado da TV
+  if (it.tagName === "INPUT") { it.focus(); return; }                     // abre o teclado da TV
   if (it.getAttribute("data-st")) {
     addStreaming = it.getAttribute("data-st");
-    Array.prototype.forEach.call(document.querySelectorAll("#jAdd .st"), function (s) { s.classList.toggle("marcado", s === it); });
+    Array.prototype.forEach.call(document.querySelectorAll("#jAdd .logos .st"), function (s) { s.classList.toggle("marcado", s === it); });
+    return;
+  }
+  if (it.getAttribute("data-tema")) {
+    addTema = it.getAttribute("data-tema");
+    Array.prototype.forEach.call(document.querySelectorAll("#jAdd .tm"), function (s) { s.classList.toggle("marcado", s === it); });
+    var nova = addTema === "__nova", campo = el("addAba");
+    campo.style.display = nova ? "block" : "none";
+    trocarListaJanela(nova ? campo : it);
+    if (nova) campo.focus();
     return;
   }
   if (it.getAttribute("data-acao") === "salvar") {
     var nome = el("addNome").value.trim();
     if (!nome) { aviso("Digite o nome do filme primeiro.", 2500); jFoco = 0; marcarJanela(); return; }
-    meus.push({ nome: nome, streaming: addStreaming, tema: temaAtual }); gravar("meusFilmes", meus);
-    fecharJanela(); filtro = "todos"; montarGrade(); focar(visiveis.length - 1);
-    aviso("<b>" + esc(nome) + "</b> foi adicionado à lista", 2500);
+    var destino = addTema, nomeAba = "";
+    if (destino === "__nova") {
+      nomeAba = el("addAba").value.trim();
+      if (!nomeAba) { aviso("Digite o nome da nova aba.", 2500); trocarListaJanela(el("addAba")); return; }
+      var igual = temas.filter(function (t) { return t.nome.toLowerCase() === nomeAba.toLowerCase(); })[0];
+      if (igual) destino = igual.id;
+      else {
+        destino = "meu-" + Date.now();
+        meusTemas.push({ id: destino, nome: nomeAba, icone: "🍿" }); gravar("meusTemas", meusTemas);
+        juntarTemas();
+      }
+    }
+    if (!temas.some(function (t) { return t.id === destino; })) destino = temaAtual;
+    meus.push({ nome: nome, streaming: addStreaming, tema: destino }); gravar("meusFilmes", meus);
+    temaAtual = destino; gravar("tema", temaAtual);
+    fecharJanela(); filtro = "todos"; montarAbas(); montarGrade(); focar(visiveis.length - 1);
+    var tt = temaObj();
+    aviso("<b>" + esc(nome) + "</b> foi adicionado à aba <b>" + esc(tt.nome) + "</b>", 3000);
     return;
   }
   fecharJanela();
@@ -686,11 +758,18 @@ document.addEventListener("keydown", function (e) {
             (k === "ArrowDown" || c === 40) ? [0, 1] : (k === "ArrowUp" || c === 38) ? [0, -1] : null;
   var enter = k === "Enter" || c === 13 || c === 23;
   if (sorteando) { e.preventDefault(); return; }
-  if (!noApp && (k === "Escape" || k === "Backspace") && document.activeElement !== el("addNome")) { window.voltar(); e.preventDefault(); return; }
+  if (!noApp && (k === "Escape" || k === "Backspace") && (document.activeElement || {}).tagName !== "INPUT") { window.voltar(); e.preventDefault(); return; }
   if (modo !== "grade") {
-    var digitando = document.activeElement === el("addNome");
+    var campo = document.activeElement, digitando = campo && campo.tagName === "INPUT";
     if (digitando && !dir && !enter) return;                               // deixa digitar
-    if (digitando) { el("addNome").blur(); if (enter) { jFoco = 1; marcarJanela(); e.preventDefault(); return; } }
+    if (digitando && (k === "ArrowLeft" || k === "ArrowRight")) return;     // anda no texto
+    if (digitando) {
+      campo.blur();
+      if (enter) {                                     // terminou de digitar: vai para o próximo passo
+        var prox = campo.id === "addAba" ? jItens.filter(function (x) { return x.getAttribute("data-acao") === "salvar"; })[0] : jItens[jItens.indexOf(campo) + 1];
+        jFoco = Math.max(0, jItens.indexOf(prox)); marcarJanela(); e.preventDefault(); return;
+      }
+    }
     if (dir) {
       var v = vizinho(jItens, jFoco, dir[0], dir[1]);
       if (v >= 0) { jFoco = v; marcarJanela(); }
