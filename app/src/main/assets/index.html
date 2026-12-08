@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filmes TV</title>
+<style>
+  :root { --destaque: #2ED3C0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff;
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif; cursor: default; }
+
+  #fundo, #fundoImg { position: fixed; inset: 0; background-size: cover; background-position: center; }
+  #fundoImg { filter: blur(3vw) brightness(.35) saturate(1.2); transform: scale(1.15); transition: background-image .4s; }
+  #fundo { background: radial-gradient(ellipse at 30% 0%, rgba(255,255,255,.08), transparent 60%),
+                       linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 100%); }
+  #fundoFixo { position: fixed; inset: 0; background-size: cover; background-position: center; display: none; }
+
+  main { position: relative; height: 100%; padding: 4.5vh 5vw 3vh; display: flex; flex-direction: column; }
+  header h1 { font-size: 4.2vw; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  header h1 span { color: var(--destaque); }
+  header p { font-size: 1.6vw; opacity: .75; margin-top: 1vh; }
+
+  #grade { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+    gap: 3.2vh 2.2vw; padding: 2vh 0; }
+  .card { position: relative; width: var(--largura, 14vw); aspect-ratio: 2 / 3; border-radius: .9vw; overflow: hidden;
+    background: #222 center / cover no-repeat; box-shadow: 0 1vh 3vh rgba(0,0,0,.6);
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s; opacity: .72; outline: none; }
+  .card.horizontal { aspect-ratio: 16 / 9; }
+  .card.foco { transform: scale(1.12); opacity: 1; z-index: 2;
+    box-shadow: 0 0 0 .35vw var(--destaque), 0 2vh 5vh rgba(0,0,0,.8); }
+  .card .semcapa { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 1.2vw;
+    font-size: 1.5vw; font-weight: 700; line-height: 1.15; }
+  .card .selo { position: absolute; top: .6vw; left: .6vw; font-size: .8vw; font-weight: 700; padding: .25vw .6vw;
+    border-radius: .4vw; background: rgba(0,0,0,.65); text-transform: uppercase; letter-spacing: .05em; }
+
+  #info { min-height: 11vh; display: flex; align-items: center; gap: 2vw; }
+  #info .nome { font-size: 2.6vw; font-weight: 700; }
+  #info .onde { font-size: 1.3vw; opacity: .85; margin-top: .6vh; }
+  #info .dica { margin-left: auto; font-size: 1.2vw; opacity: .6; }
+  #info .dica b { display: inline-block; border: .15vw solid #fff; border-radius: 50%; width: 2.4vw; height: 2.4vw;
+    line-height: 2.1vw; text-align: center; margin-right: .6vw; font-size: .9vw; }
+
+  #aviso { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%) translateY(3vh); opacity: 0;
+    background: rgba(20,20,20,.95); border-left: .4vw solid var(--destaque); padding: 1.6vh 2vw; border-radius: .6vw;
+    font-size: 1.4vw; transition: all .25s; max-width: 70vw; }
+  #aviso.mostra { opacity: 1; transform: translateX(-50%); }
+  #versao { position: fixed; right: 1.2vw; bottom: 1vh; font-size: .8vw; opacity: .3; }
+</style>
+</head>
+<body>
+<div id="fundoImg"></div>
+<div id="fundoFixo"></div>
+<div id="fundo"></div>
+<main>
+  <header>
+    <h1 id="titulo">Sessão de <span>Cinema</span></h1>
+    <p id="subtitulo">Escolha o filme de hoje</p>
+  </header>
+  <section id="grade"></section>
+  <section id="info"></section>
+</main>
+<div id="aviso"></div>
+<div id="versao"></div>
+
+<script>
+// ===== Onde fica a lista de filmes (editável no GitHub, o app busca a cada abertura) =====
+var LISTA_ONLINE = "https://raw.githubusercontent.com/StudioFlush/filmes-tv/main/filmes.json";
+
+var STREAMINGS = {
+  netflix:   { nome: "Netflix",     cor: "#E50914" },
+  prime:     { nome: "Prime Video", cor: "#00A8E1" },
+  disney:    { nome: "Disney+",     cor: "#113CCF" },
+  max:       { nome: "Max",         cor: "#002BE7" },
+  globoplay: { nome: "Globoplay",   cor: "#FB0234" },
+  youtube:   { nome: "YouTube",     cor: "#FF0000" },
+  paramount: { nome: "Paramount+",  cor: "#0064FF" },
+  apple:     { nome: "Apple TV+",   cor: "#555555" },
+  telecine:  { nome: "Telecine",    cor: "#C9A400" }
+};
+
+var filmes = [], foco = 0, base = "", assinaturaAtual = "";
+var noApp = typeof window.Android !== "undefined";
+
+function el(id) { return document.getElementById(id); }
+function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) {
+  return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function url(caminho) {
+  if (!caminho) return "";
+  if (/^(https?:|data:)/i.test(caminho)) return caminho;
+  return base + caminho;
+}
+
+function aviso(texto, ms) {
+  var a = el("aviso"); a.textContent = texto; a.className = "mostra";
+  clearTimeout(aviso.t); aviso.t = setTimeout(function () { a.className = ""; }, ms || 3500);
+}
+
+function aplicar(cfg) {
+  var assinatura = JSON.stringify(cfg);
+  if (assinatura === assinaturaAtual) return;          // nada mudou
+  assinaturaAtual = assinatura;
+  document.documentElement.style.setProperty("--destaque", cfg.corDestaque || "#2ED3C0");
+
+  var t = cfg.titulo || "Sessão de Cinema";
+  var partes = t.split(" "), ultima = partes.pop();
+  el("titulo").innerHTML = (partes.length ? esc(partes.join(" ")) + " " : "") + "<span>" + esc(ultima) + "</span>";
+  el("subtitulo").textContent = cfg.subtitulo || "";
+
+  var ff = el("fundoFixo");
+  if (cfg.fundo) { ff.style.backgroundImage = "url('" + url(cfg.fundo) + "')"; ff.style.display = "block"; }
+  else ff.style.display = "none";
+
+  filmes = (cfg.filmes || []).filter(function (f) { return f && f.nome; });
+  var n = filmes.length, horiz = cfg.formato === "horizontal";
+  // Tamanho do cartão conforme a quantidade de filmes (cabem até ~12 numa tela).
+  var largura = horiz ? (n <= 3 ? 26 : n <= 6 ? 24 : 18) : (n <= 4 ? 17 : n <= 5 ? 14.5 : n <= 6 ? 12.5 : n <= 10 ? 13 : 10);
+  document.documentElement.style.setProperty("--largura", largura + "vw");
+
+  var html = "";
+  filmes.forEach(function (f, i) {
+    var s = STREAMINGS[(f.streaming || "").toLowerCase()] || { nome: f.streaming || "", cor: "#333" };
+    var capa = url(f.capa);
+    html += '<div class="card' + (horiz ? " horizontal" : "") + '" data-i="' + i + '" style="' +
+      (capa ? "background-image:url('" + capa + "')" : "background:linear-gradient(160deg," + s.cor + ",#111 75%)") + '">' +
+      (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") +
+      (cfg.mostrarSelo === false || !s.nome ? "" : '<div class="selo" style="background:' + s.cor + '">' + esc(s.nome) + "</div>") +
+      "</div>";
+  });
+  el("grade").innerHTML = html || '<p style="font-size:2vw;opacity:.7">Nenhum filme na lista.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function (c) {
+    c.addEventListener("click", function () { focar(+c.getAttribute("data-i")); assistir(); });
+    c.addEventListener("mouseenter", function () { focar(+c.getAttribute("data-i")); });
+  });
+  focar(Math.min(foco, Math.max(n - 1, 0)));
+}
+
+function focar(i) {
+  if (!filmes.length) { el("info").innerHTML = ""; return; }
+  foco = (i + filmes.length) % filmes.length;
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function (c, k) {
+    c.className = c.className.replace(" foco", "") + (k === foco ? " foco" : "");
+  });
+  var f = filmes[foco], s = STREAMINGS[(f.streaming || "").toLowerCase()] || { nome: f.streaming || "" };
+  el("fundoImg").style.backgroundImage = f.capa ? "url('" + url(f.capa) + "')" : "none";
+  el("info").innerHTML = '<div><div class="nome">' + esc(f.nome) + '</div><div class="onde">' +
+    (f.descricao ? esc(f.descricao) + " · " : "") + (s.nome ? "Assistir no " + esc(s.nome) : "") + "</div></div>" +
+    '<div class="dica"><b>OK</b>para assistir</div>';
+}
+
+function assistir() {
+  var f = filmes[foco]; if (!f) return;
+  if (!noApp) { aviso("(prévia no navegador) abriria: " + (f.link || f.streaming)); return; }
+  var r = window.Android.abrir(f.streaming || "", f.app || "", f.link || "");
+  var nome = (STREAMINGS[(f.streaming || "").toLowerCase()] || {}).nome || "o streaming";
+  if (r === "so_app") aviso("Abri o " + nome + ". Procure “" + f.nome + "” lá dentro.");
+  else if (r === "nao_instalado") aviso("O app " + nome + " não está instalado neste aparelho.", 5000);
+  else if (r !== "ok") aviso("Não consegui abrir " + nome + ".");
+}
+
+// ----- Navegação pelo controle remoto (setas + OK) -----
+function colunas() {
+  var cards = document.querySelectorAll(".card"); if (cards.length < 2) return 1;
+  var topo = cards[0].offsetTop, c = 0;
+  for (var i = 0; i < cards.length; i++) { if (cards[i].offsetTop === topo) c++; else break; }
+  return c;
+}
+document.addEventListener("keydown", function (e) {
+  var k = e.key || "", n = filmes.length, c = colunas();
+  if (!n) return;
+  if (k === "ArrowRight" || e.keyCode === 39) focar(foco + 1);
+  else if (k === "ArrowLeft" || e.keyCode === 37) focar(foco - 1);
+  else if (k === "ArrowDown" || e.keyCode === 40) { if (foco + c < n) focar(foco + c); else focar(n - 1); }
+  else if (k === "ArrowUp" || e.keyCode === 38) { if (foco - c >= 0) focar(foco - c); }
+  else if (k === "Enter" || e.keyCode === 13 || e.keyCode === 23 || k === " ") assistir();
+  else return;
+  e.preventDefault();
+});
+
+// ----- Carregar a lista: online (sempre a mais nova) -> última que deu certo -> a que veio no app -----
+function carregar() {
+  var online = noApp || location.protocol === "file:" ? LISTA_ONLINE : "filmes.json";
+  base = online.substring(0, online.lastIndexOf("/") + 1);
+  var feito = false, timer = setTimeout(reserva, 6000);
+  fetch(online + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (cfg) {
+      if (feito) return; feito = true; clearTimeout(timer);
+      try { localStorage.setItem("filmes", JSON.stringify(cfg)); } catch (e) {}
+      aplicar(cfg);
+    })
+    .catch(function () { if (!feito) { clearTimeout(timer); reserva(); } });
+
+  function reserva() {
+    if (feito) return; feito = true;
+    var txt = null;
+    try { txt = localStorage.getItem("filmes"); } catch (e) {}
+    if (!txt && noApp) txt = window.Android.filmesLocal();
+    try { aplicar(JSON.parse(txt)); aviso("Sem internet: mostrando a última lista salva."); }
+    catch (e) { aviso("Não consegui carregar a lista de filmes.", 6000); }
+  }
+}
+window.aoVoltar = carregar;
+if (noApp) { try { el("versao").textContent = "v" + window.Android.versao(); } catch (e) {} }
+carregar();
+</script>
+</body>
+</html>

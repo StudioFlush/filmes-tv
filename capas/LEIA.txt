@@ -1,0 +1,1 @@
+Coloque aqui as capas dos filmes (JPG ou PNG) e use no filmes.json: "capa": "capas/nome-do-arquivo.jpg"

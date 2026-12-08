@@ -1,0 +1,45 @@
+{
+  "titulo": "Sessão de Cinema",
+  "subtitulo": "Escolha o filme de hoje e aperte OK",
+  "corDestaque": "#2ED3C0",
+  "fundo": "",
+  "formato": "vertical",
+  "mostrarSelo": true,
+  "filmes": [
+    {
+      "nome": "Filme de exemplo 1",
+      "descricao": "Troque pelo filme de verdade",
+      "streaming": "netflix",
+      "link": "",
+      "capa": ""
+    },
+    {
+      "nome": "Filme de exemplo 2",
+      "descricao": "",
+      "streaming": "prime",
+      "link": "",
+      "capa": ""
+    },
+    {
+      "nome": "Filme de exemplo 3",
+      "descricao": "",
+      "streaming": "disney",
+      "link": "",
+      "capa": ""
+    },
+    {
+      "nome": "Filme de exemplo 4",
+      "descricao": "",
+      "streaming": "max",
+      "link": "",
+      "capa": ""
+    },
+    {
+      "nome": "Filme de exemplo 5",
+      "descricao": "",
+      "streaming": "globoplay",
+      "link": "",
+      "capa": ""
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "filmes.json"
+      - "capas/**"
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Lista de filmes de reserva (para quando estiver sem internet)
+        run: cp filmes.json app/src/main/assets/filmes.json
+
+      - name: Chave de assinatura
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/filmestv.jks"
+            echo "KS_PATH=$RUNNER_TEMP/filmestv.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Compilar
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: gradle assembleRelease --no-daemon
+
+      - name: Renomear
+        run: cp app/build/outputs/apk/release/app-release.apk FilmesTV.apk
+
+      - name: Publicar no Releases (link fixo para o Downloader)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Filmes TV 1.0.${{ github.run_number }}
+          make_latest: true
+          files: FilmesTV.apk
