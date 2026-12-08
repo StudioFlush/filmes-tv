@@ -1,5 +1,4 @@
 {
-  "layout": {"fundo": "tema/cinema/fundo.jpg", "palco": {"w": 1672, "h": 941}, "areaFilmes": {"x": 128, "y": 278, "w": 1194, "h": 470}, "detalhe": {"x": 140, "y": 752, "w": 1170, "h": 40}, "sortear": {"x": 1356, "y": 228, "w": 240, "h": 178}, "menu": [{"acao": "todos", "x": 1352, "y": 437, "w": 254, "h": 52}, {"acao": "favoritos", "x": 1352, "y": 491, "w": 254, "h": 55}, {"acao": "assistidos", "x": 1352, "y": 548, "w": 254, "h": 55}, {"acao": "adicionar", "x": 1352, "y": 605, "w": 254, "h": 55}], "corFita": "#B3121B", "corBorda": "#F6E3B4", "abas": {"x": 128, "y": 222, "w": 1194, "h": 40}, "faixa": {"x": 640, "y": 128, "w": 442, "h": 78}},
   "temas": [
     {
       "id": "natal", "nome": "Natal", "icone": "🎄",

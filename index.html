@@ -3,178 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cinema em Casa</title>
+<title>Pipocou!</title>
+<meta name="theme-color" content="#2A063D">
+<link rel="icon" href="img/pipocou-icone.png">
+<link rel="apple-touch-icon" href="img/pipocou-icone.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Identidade Pipocou! — Roxo Cinema #4B0D6B · Vinho Tela #2A063D · Vermelho Sessão #D7263D
+     Amarelo Pipoca #FFC62A · Creme #FFF4E6 · Montserrat ExtraBold / SemiBold / Regular */
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0403; color: #fff;
-    font-family: "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", Arial, sans-serif; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1C0429; color: #FFF4E6;
+    font-family: Montserrat, "Roboto", Arial, sans-serif; }
   #laterais { position: fixed; top: -4%; left: -4%; right: -4%; bottom: -4%; background: center / cover no-repeat;
-    filter: blur(18px) brightness(.5); }
+    filter: blur(18px) brightness(.6); }
   #palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: center / 100% 100% no-repeat; }
+  #logo { position: absolute; background: center / contain no-repeat; pointer-events: none; }
+  svg.ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* ---------- capas ---------- */
   .card { position: absolute; transition: transform .2s ease, opacity .2s; }
-  .card .poster { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 10px; overflow: hidden;
-    border: 3px solid var(--borda); background: #2a0b06 center top / cover no-repeat;
-    box-shadow: 0 0 10px rgba(255, 200, 120, .55), 0 0 24px rgba(255, 150, 60, .25); }
+  .card .poster { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 14px; overflow: hidden;
+    border: 2px solid rgba(255, 244, 230, .14); background: #2A063D center top / cover no-repeat;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .55); }
   .card .semcapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
-    justify-content: center; text-align: center; padding: 14px; font-size: 28px; font-weight: 700; line-height: 1.1;
-    background: linear-gradient(160deg, #8a1d14, #2a0b06); }
-  .card .fita { position: absolute; left: 50%; transform: translateX(-50%); bottom: -20px; height: 32px;
-    min-width: 50%; padding: 0 16px; white-space: nowrap; display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%, rgba(0,0,0,.3)), var(--fita);
-    color: #FFF3DC; font-size: 22px; font-weight: 700; border-radius: 3px;
-    box-shadow: 0 3px 6px rgba(0,0,0,.5); border-top: 1px solid rgba(255,220,180,.5); }
-  .card .fita:before, .card .fita:after { content: ""; position: absolute; top: 6px; width: 16px; height: 28px;
-    background: var(--fita); filter: brightness(.55); z-index: -1; }
-  .card .fita:before { left: -10px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 45% 50%); }
-  .card .fita:after { right: -10px; clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%); }
+    justify-content: center; text-align: center; padding: 14px; font-size: 26px; font-weight: 800; line-height: 1.15;
+    background: linear-gradient(160deg, #6A1590, #2A063D); }
+  .card .fita { position: absolute; left: 50%; transform: translateX(-50%); bottom: -14px; height: 28px;
+    padding: 0 14px; white-space: nowrap; display: flex; align-items: center; justify-content: center;
+    background: #D7263D; color: #FFF4E6; font-size: 17px; font-weight: 800; border-radius: 14px; letter-spacing: .5px;
+    box-shadow: 0 3px 8px rgba(0,0,0,.5); }
   .card .selo { position: absolute; top: 8px; width: 34px; height: 34px; border-radius: 50%; display: flex;
-    align-items: center; justify-content: center; font-size: 20px; font-weight: 700;
-    background: rgba(20, 5, 3, .85); border: 2px solid #F6E3B4; }
-  .card .selo.fav { right: 8px; color: #ff5b6e; }
+    align-items: center; justify-content: center; font-size: 19px; font-weight: 800;
+    background: rgba(42, 6, 61, .9); border: 2px solid #FFC62A; }
+  .card .selo.fav { right: 8px; color: #FFC62A; }
   .card .selo.vis { left: 8px; color: #7fe3a1; }
-  .card.visto .poster { filter: saturate(.55) brightness(.75); }
-  .card.foco { transform: scale(1.1); z-index: 5; }
-  .card.foco .poster { border-color: #fff; filter: none;
-    box-shadow: 0 0 0 3px #FFD98A, 0 0 26px 6px rgba(255, 210, 120, .9), 0 0 60px 14px rgba(255, 140, 40, .45); }
+  .card.visto .poster { filter: saturate(.5) brightness(.7); }
+  .card.foco { transform: scale(1.09); z-index: 5; }
+  .card.foco .poster { border-color: #FFC62A; filter: none;
+    box-shadow: 0 0 0 3px #FFC62A, 0 0 30px 6px rgba(255, 198, 42, .55), 0 14px 30px rgba(0,0,0,.6); }
   .card.sorteando .poster { border-color: #fff; filter: none; box-shadow: 0 0 0 3px #fff, 0 0 30px 10px rgba(255,255,255,.8); }
 
-  /* ---------- abas de temas e faixa do título ---------- */
+  /* ---------- abas de temas ---------- */
   #abas { position: absolute; display: flex; justify-content: center; gap: 14px; }
-  .aba { height: 40px; padding: 0 22px; display: flex; align-items: center; gap: 8px; border-radius: 20px;
-    font-size: 22px; font-weight: 700; color: #F6E3B4; background: rgba(20, 5, 3, .75);
-    border: 2px solid rgba(246, 227, 180, .35); transition: transform .15s; white-space: nowrap; }
-  .aba.ativa { background: linear-gradient(180deg, #d11d27, #8f0f16); color: #FFF3DC; border-color: #F6E3B4; }
-  .aba.foco { transform: scale(1.1); border-color: #FFD98A; box-shadow: 0 0 16px 3px rgba(255, 200, 90, .8); }
-  #faixa { position: absolute; display: none; background: center / 100% 100% no-repeat; pointer-events: none; }
+  .aba { height: 46px; padding: 0 24px; display: flex; align-items: center; gap: 9px; border-radius: 23px;
+    font-size: 20px; font-weight: 700; color: #FFF4E6; background: rgba(42, 6, 61, .85);
+    border: 2px solid rgba(255, 244, 230, .12); transition: transform .15s; white-space: nowrap; }
+  .aba.ativa { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
+  .aba.foco { transform: scale(1.08); border-color: #FFC62A; box-shadow: 0 0 18px 3px rgba(255, 198, 42, .7); }
+  #faixa { display: none; }
   #vazio { position: absolute; display: none; align-items: center; justify-content: center; text-align: center;
-    font-size: 34px; color: #F6E3B4; opacity: .85; line-height: 1.4; }
+    font-size: 30px; font-weight: 600; color: #FFF4E6; opacity: .8; line-height: 1.5; }
 
-  /* ---------- botões da arte (recortes do próprio fundo, acendem no foco) ---------- */
-  .botao { position: absolute; border-radius: 16px; transition: filter .2s; }
-  .botao.foco { filter: brightness(1.45) saturate(1.2) drop-shadow(0 0 14px rgba(255, 200, 90, .95)); }
-  .botao.menu.foco { box-shadow: inset 0 0 0 3px #FFD98A, 0 0 18px rgba(255, 200, 90, .7); border-radius: 10px; }
-  .botao.ativo:before { content: ""; position: absolute; left: -10px; top: 20%; bottom: 20%; width: 6px;
-    border-radius: 3px; background: #FFD98A; box-shadow: 0 0 10px #FFB84D; }
-  #sortear.foco { animation: pulsa 1.2s ease-in-out infinite; }
-  @keyframes pulsa { 50% { filter: brightness(1.7) saturate(1.25) drop-shadow(0 0 26px rgba(255, 220, 120, 1)); } }
+  /* ---------- menu da direita ---------- */
+  .botao { position: absolute; display: flex; align-items: center; gap: 16px; padding: 0 22px; border-radius: 16px;
+    font-size: 22px; font-weight: 700; color: #FFF4E6; background: rgba(42, 6, 61, .85);
+    border: 2px solid rgba(255, 244, 230, .1); transition: transform .15s, box-shadow .15s; }
+  .botao svg { width: 30px; height: 30px; color: #FFC62A; }
+  .botao.foco { background: #4B0D6B; border-color: #FFC62A; transform: scale(1.04);
+    box-shadow: 0 0 20px 3px rgba(255, 198, 42, .55); }
+  .botao.ativo:before { content: ""; position: absolute; left: -12px; top: 22%; bottom: 22%; width: 6px;
+    border-radius: 3px; background: #FFC62A; box-shadow: 0 0 10px #FFC62A; }
+  #sortear { flex-direction: column; justify-content: center; gap: 8px; padding: 0; color: #2A063D;
+    background: linear-gradient(180deg, #FFD553, #FFB300); border-color: #FFE08A; font-size: 26px; font-weight: 800;
+    box-shadow: 0 8px 24px rgba(255, 179, 0, .3); }
+  #sortear svg { width: 46px; height: 46px; color: #2A063D; stroke-width: 2.4; }
+  #sortear small { font-size: 15px; font-weight: 600; opacity: .75; margin-top: -4px; }
+  #sortear.foco { animation: pulsa 1.2s ease-in-out infinite; background: linear-gradient(180deg, #FFDE70, #FFC62A); }
+  @keyframes pulsa { 50% { box-shadow: 0 0 34px 8px rgba(255, 214, 90, .85); } }
 
   /* ---------- linha de detalhe do filme em foco ---------- */
-  #detalhe { position: absolute; display: flex; align-items: center; gap: 16px; font-size: 26px; color: #F6E3B4;
-    white-space: nowrap; overflow: hidden; }
-  #detalhe b { color: #fff; font-size: 30px; }
-  #detalhe img { height: 30px; }
-  #detalhe .dur { color: #F3C969; }
-  #detalhe .dica { margin-left: auto; opacity: .7; font-size: 22px; }
+  #detalhe { position: absolute; display: flex; align-items: center; gap: 18px; font-size: 22px; color: #FFF4E6;
+    white-space: nowrap; overflow: hidden; padding: 0 22px; border-radius: 22px; background: rgba(42, 6, 61, .7); }
+  #detalhe b { color: #fff; font-size: 24px; font-weight: 800; }
+  #detalhe img { height: 26px; }
+  #detalhe .dur { color: #FFC62A; font-weight: 600; }
+  #detalhe .dica { margin-left: auto; opacity: .6; font-size: 18px; }
 
   /* ---------- janelas (filme, adicionar, aviso) ---------- */
-  #veu { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.6); display: none; z-index: 30; }
+  #veu { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 2, 22, .7); display: none; z-index: 30; }
   .janela { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 31; display: none;
-    background: linear-gradient(180deg, #3a0d08, #1c0604); border: 3px solid #F6E3B4; border-radius: 22px;
-    box-shadow: 0 0 50px rgba(255, 170, 70, .55), 0 20px 60px rgba(0,0,0,.8); padding: 34px 40px; }
+    background: linear-gradient(180deg, #4B0D6B, #2A063D); border: 2px solid rgba(255, 198, 42, .55); border-radius: 26px;
+    box-shadow: 0 0 60px rgba(120, 30, 170, .6), 0 20px 60px rgba(0,0,0,.8); padding: 34px 40px; }
   #jFilme { width: 860px; display: none; gap: 34px; }
-  #jFilme .capa { width: 230px; height: 290px; border-radius: 12px; border: 3px solid #F6E3B4;
-    background: #2a0b06 center top / cover no-repeat; flex: none; }
+  #jFilme .capa { width: 230px; height: 290px; border-radius: 14px; border: 2px solid rgba(255, 244, 230, .2);
+    background: #2A063D center top / cover no-repeat; flex: none; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
   #jFilme .lado { flex: 1; display: flex; flex-direction: column; }
-  #jFilme .topo { color: #FFD98A; font-size: 24px; min-height: 30px; }
-  #jFilme h2 { font-size: 40px; line-height: 1.1; margin: 6px 0 10px; }
-  #jFilme .meta { display: flex; align-items: center; gap: 14px; font-size: 24px; color: #F3C969; margin-bottom: 18px; }
-  #jFilme .meta img { height: 30px; }
-  .opcao { font-size: 28px; padding: 12px 20px; border-radius: 12px; margin-bottom: 8px; border: 2px solid transparent;
-    background: rgba(255,255,255,.06); }
-  .opcao.foco { background: linear-gradient(180deg, #d11d27, #8f0f16); border-color: #FFD98A;
-    box-shadow: 0 0 18px rgba(255, 190, 90, .7); }
+  #jFilme .topo { color: #FFC62A; font-size: 22px; font-weight: 700; min-height: 30px; }
+  #jFilme h2 { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 6px 0 10px; }
+  #jFilme .meta { display: flex; align-items: center; gap: 14px; font-size: 22px; color: #FFC62A; font-weight: 600; margin-bottom: 18px; }
+  #jFilme .meta img { height: 28px; }
+  .opcao { font-size: 24px; font-weight: 700; padding: 13px 22px; border-radius: 14px; margin-bottom: 9px;
+    border: 2px solid transparent; background: rgba(255, 244, 230, .07); }
+  .opcao.foco { background: #FFC62A; color: #2A063D; border-color: #FFC62A; box-shadow: 0 0 20px rgba(255, 198, 42, .5); }
 
   #jAdd { width: 900px; }
-  #jAdd h2 { font-size: 40px; color: #FFD98A; margin-bottom: 8px; }
-  #jAdd p { font-size: 22px; opacity: .8; margin-bottom: 20px; }
-  #jAdd label { display: block; font-size: 24px; margin: 10px 0 8px; color: #F6E3B4; }
-  #jAdd input { width: 100%; font: inherit; font-size: 30px; padding: 12px 18px; border-radius: 12px; color: #fff;
-    background: rgba(0,0,0,.45); border: 2px solid rgba(246,227,180,.4); outline: none; }
-  #jAdd input.foco { border-color: #FFD98A; box-shadow: 0 0 16px rgba(255, 190, 90, .7); }
+  #jAdd h2 { font-size: 36px; font-weight: 800; color: #FFC62A; margin-bottom: 8px; }
+  #jAdd p { font-size: 20px; opacity: .75; margin-bottom: 20px; }
+  #jAdd label { display: block; font-size: 22px; font-weight: 600; margin: 10px 0 8px; }
+  #jAdd input { width: 100%; font: inherit; font-size: 28px; padding: 12px 18px; border-radius: 14px; color: #fff;
+    background: rgba(0,0,0,.35); border: 2px solid rgba(255, 244, 230, .25); outline: none; }
+  #jAdd input.foco { border-color: #FFC62A; box-shadow: 0 0 16px rgba(255, 198, 42, .6); }
   #jAdd .logos { display: flex; flex-wrap: wrap; gap: 12px; }
-  #jAdd .st { height: 62px; padding: 0 18px; display: flex; align-items: center; border-radius: 12px; font-size: 24px;
-    background: rgba(0,0,0,.45); border: 2px solid rgba(246,227,180,.25); }
-  #jAdd .st img { height: 30px; }
-  #jAdd .st.marcado { border-color: #F6E3B4; background: rgba(255, 217, 138, .18); }
-  #jAdd .st.foco { border-color: #FFD98A; box-shadow: 0 0 16px rgba(255, 190, 90, .8); background: rgba(209, 29, 39, .55); }
+  #jAdd .st { height: 60px; padding: 0 18px; display: flex; align-items: center; border-radius: 14px; font-size: 22px; font-weight: 700;
+    background: rgba(0,0,0,.35); border: 2px solid rgba(255, 244, 230, .15); }
+  #jAdd .st img { height: 28px; }
+  #jAdd .st.marcado { border-color: #FFC62A; background: rgba(255, 198, 42, .16); }
+  #jAdd .st.foco { border-color: #FFC62A; box-shadow: 0 0 16px rgba(255, 198, 42, .7); background: rgba(215, 38, 61, .55); }
   #jAdd .acoes { display: flex; gap: 16px; margin-top: 24px; }
   #jAdd .acoes .opcao { margin: 0; }
 
-  #aviso { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%) translateY(20px); opacity: 0;
-    pointer-events: none; transition: all .3s; z-index: 40; text-align: center; white-space: nowrap;
-    background: rgba(30, 8, 4, .95); border: 3px solid #F6E3B4; border-radius: 18px; padding: 16px 36px;
-    box-shadow: 0 0 40px rgba(255, 170, 70, .6); font-size: 28px; }
+  #aviso { position: absolute; left: 50%; bottom: 50px; transform: translateX(-50%) translateY(20px); opacity: 0;
+    pointer-events: none; transition: all .3s; z-index: 40; text-align: center; white-space: nowrap; font-weight: 600;
+    background: rgba(42, 6, 61, .97); border: 2px solid #FFC62A; border-radius: 20px; padding: 16px 36px;
+    box-shadow: 0 0 40px rgba(255, 198, 42, .35); font-size: 26px; }
   #aviso.mostra { opacity: 1; transform: translateX(-50%); }
-  #aviso b { color: #FFD98A; }
+  #aviso b { color: #FFC62A; }
+
   /* ---------- celular / tela estreita (só no navegador; a TV usa o palco acima) ---------- */
   #cel { display: none; }
   html.cel, html.cel body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
+  html.cel body { background: linear-gradient(180deg, #2A063D 0, #1C0429 420px) #1C0429; }
+  html.cel #laterais { display: none; }
   html.cel #palco { display: none; }
-  html.cel #cel { display: block; position: relative; max-width: 720px; margin: 0 auto; padding: 0 22px 56px;
-    font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
-  #cHero { position: relative; width: 84%; margin: 14px auto 18px; padding-top: 24.8%; background: center top / cover no-repeat;
-    -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 72%, transparent 100%); }
-  #cFaixa { position: absolute; left: 23.3%; top: 59.5%; width: 60.5%; height: 36.3%; background: center / 100% 100% no-repeat; display: none; }
+  html.cel #cel { display: block; position: relative; max-width: 720px; margin: 0 auto; padding: 0 22px 56px; }
+  #cHero { position: relative; width: 92%; margin: 10px auto 16px; padding-top: 35.4%; background: center / contain no-repeat; }
+  #cFaixa { display: none; }
   #cAbas, #cFiltros { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   #cAbas::-webkit-scrollbar, #cFiltros::-webkit-scrollbar { display: none; }
-  .chip { flex: none; height: 32px; padding: 0 13px; display: flex; align-items: center; gap: 5px; border-radius: 16px;
-    font-size: 13.5px; font-weight: 700; color: #F6E3B4; background: rgba(20, 5, 3, .8); white-space: nowrap; cursor: pointer;
-    border: 1.5px solid rgba(246, 227, 180, .35); -webkit-tap-highlight-color: transparent; user-select: none; }
-  .chip.ativa { background: linear-gradient(180deg, #d11d27, #8f0f16); color: #FFF3DC; border-color: #F6E3B4; }
-  #cFiltros .chip { height: 30px; font-size: 13px; font-weight: 600; background: transparent; }
-  #cFiltros .chip.ativa { background: rgba(209, 29, 39, .85); }
-  #cSortear { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 46px; margin: 22px 0 14px;
-    border-radius: 23px; border: 1.5px solid #F6E3B4; color: #FFF3DC; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
-    background: linear-gradient(180deg, #d11d27, #8f0f16); box-shadow: 0 0 14px rgba(255, 170, 70, .3); letter-spacing: .5px;
+  .chip { flex: none; height: 34px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-radius: 17px;
+    font-size: 13.5px; font-weight: 700; color: #FFF4E6; background: rgba(75, 13, 107, .55); white-space: nowrap; cursor: pointer;
+    border: 1px solid rgba(255, 244, 230, .12); -webkit-tap-highlight-color: transparent; user-select: none; }
+  .chip.ativa { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
+  .chip svg { width: 15px; height: 15px; color: #FFC62A; }
+  .chip.ativa svg { color: #2A063D; }
+  #cFiltros .chip { height: 32px; font-size: 13px; font-weight: 600; background: transparent; }
+  #cFiltros .chip.ativa { background: rgba(255, 198, 42, .14); color: #FFC62A; border-color: rgba(255, 198, 42, .6); }
+  #cFiltros .chip.ativa svg { color: #FFC62A; }
+  #cSortear { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; margin: 22px 0 14px;
+    border-radius: 24px; border: 0; color: #2A063D; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+    background: linear-gradient(180deg, #FFD553, #FFB300); box-shadow: 0 6px 18px rgba(255, 179, 0, .25); letter-spacing: .3px;
     -webkit-tap-highlight-color: transparent; }
+  #cSortear svg { width: 20px; height: 20px; stroke-width: 2.4; }
   #cSortear:active { transform: scale(.98); }
   #cGrade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 18px; margin-top: 26px; }
   @media (max-width: 340px) { #cGrade { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 560px) { #cGrade { grid-template-columns: repeat(4, 1fr); } }
   @media (min-width: 720px) and (orientation: landscape) { #cGrade { grid-template-columns: repeat(5, 1fr); } }
   .ccard { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
-  .ccard .poster { position: relative; padding-top: 119%; border-radius: 8px; overflow: hidden; border: 1px solid rgba(246, 227, 180, .55);
-    background: #2a0b06 center top / cover no-repeat; box-shadow: 0 4px 14px rgba(0, 0, 0, .55); }
+  .ccard .poster { position: relative; padding-top: 119%; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 244, 230, .14);
+    background: #2A063D center top / cover no-repeat; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
   .ccard .semcapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
-    text-align: center; padding: 8px; font-size: 15px; font-weight: 700; line-height: 1.15; background: linear-gradient(160deg, #8a1d14, #2a0b06); }
-  .ccard .ano { margin-top: 2px; font-size: 11px; text-align: center; color: rgba(246, 227, 180, .5); }
+    text-align: center; padding: 8px; font-size: 14px; font-weight: 800; line-height: 1.15; background: linear-gradient(160deg, #6A1590, #2A063D); }
+  .ccard .ano { margin-top: 2px; font-size: 11px; text-align: center; color: rgba(255, 244, 230, .45); }
   .ccard .selo { position: absolute; top: 5px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center;
-    justify-content: center; font-size: 11px; font-weight: 700; background: rgba(20, 5, 3, .85); border: 1px solid #F6E3B4; }
-  .ccard .selo.fav { right: 5px; color: #ff5b6e; }
+    justify-content: center; font-size: 11px; font-weight: 800; background: rgba(42, 6, 61, .9); border: 1px solid #FFC62A; }
+  .ccard .selo.fav { right: 5px; color: #FFC62A; }
   .ccard .selo.vis { left: 5px; color: #7fe3a1; }
-  .ccard .nome { margin-top: 8px; font-size: 12.5px; line-height: 1.25; color: rgba(246, 227, 180, .85); text-align: center;
+  .ccard .nome { margin-top: 8px; font-size: 12px; font-weight: 600; line-height: 1.25; color: rgba(255, 244, 230, .88); text-align: center;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .ccard.visto .poster { filter: saturate(.55) brightness(.75); }
+  .ccard.visto .poster { filter: saturate(.5) brightness(.7); }
   .ccard:active { transform: scale(.97); }
   .ccard.sorteando { transform: scale(1.06); z-index: 2; }
-  .ccard.sorteando .poster { border-color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 22px 6px rgba(255,255,255,.8); }
-  #cVazio { display: none; padding: 50px 10px; text-align: center; font-size: 18px; color: #F6E3B4; opacity: .85; line-height: 1.5; }
+  .ccard.sorteando .poster { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px 6px rgba(255, 198, 42, .7); }
+  #cVazio { display: none; padding: 50px 10px; text-align: center; font-size: 16px; font-weight: 600; opacity: .75; line-height: 1.6; }
   html.cel #veu { position: fixed; }
-  html.cel .janela { position: fixed; width: min(88vw, 460px) !important; padding: 22px; border-width: 1.5px; border-radius: 18px; max-height: 92vh; overflow-y: auto; }
+  html.cel .janela { position: fixed; width: min(88vw, 460px) !important; padding: 22px; border-width: 1.5px; border-radius: 20px;
+    max-height: 92vh; overflow-y: auto; }
   html.cel #jFilme { flex-wrap: wrap; gap: 16px; }
-  html.cel #jFilme .capa { width: 104px; height: 132px; }
+  html.cel #jFilme .capa { width: 104px; height: 132px; border-radius: 10px; }
   html.cel #jFilme .lado { min-width: 0; }
-  html.cel #jFilme .topo { font-size: 15px; min-height: 0; }
-  html.cel #jFilme h2 { font-size: 21px; margin: 2px 0 8px; }
-  html.cel #jFilme .meta { font-size: 15px; gap: 10px; margin-bottom: 0; flex-wrap: wrap; }
+  html.cel #jFilme .topo { font-size: 14px; min-height: 0; }
+  html.cel #jFilme h2 { font-size: 20px; margin: 2px 0 8px; }
+  html.cel #jFilme .meta { font-size: 14px; gap: 10px; margin-bottom: 0; flex-wrap: wrap; }
   html.cel #jFilme .meta img { height: 20px; }
   html.cel #jFilme .ops { width: 100%; }
-  html.cel .opcao { font-size: 16px; padding: 11px 16px; margin-bottom: 10px; cursor: pointer; }
-  html.cel .opcao.foco { background: rgba(255,255,255,.06); border-color: transparent; box-shadow: none; }
-  html.cel #jFilme .opcao:first-child, html.cel #jAdd .acoes .opcao:first-child { background: linear-gradient(180deg, #d11d27, #8f0f16); border-color: #FFD98A; }
-  html.cel #jAdd h2 { font-size: 26px; }
-  html.cel #jAdd p { font-size: 14px; margin-bottom: 10px; }
-  html.cel #jAdd label { font-size: 16px; }
-  html.cel #jAdd input { font-size: 18px; padding: 10px 14px; }
-  html.cel #jAdd input.foco { border-color: rgba(246,227,180,.4); box-shadow: none; }
-  html.cel #jAdd .st { height: 44px; padding: 0 12px; font-size: 15px; cursor: pointer; }
+  html.cel .opcao { font-size: 15px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; }
+  html.cel .opcao.foco { background: rgba(255, 244, 230, .07); color: #FFF4E6; border-color: transparent; box-shadow: none; }
+  html.cel #jFilme .opcao:first-child, html.cel #jAdd .acoes .opcao:first-child { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
+  html.cel #jAdd h2 { font-size: 24px; }
+  html.cel #jAdd p { font-size: 13px; margin-bottom: 10px; }
+  html.cel #jAdd label { font-size: 14px; }
+  html.cel #jAdd input { font-size: 17px; padding: 10px 14px; }
+  html.cel #jAdd input.foco { border-color: rgba(255, 244, 230, .25); box-shadow: none; }
+  html.cel #jAdd .st { height: 44px; padding: 0 12px; font-size: 14px; cursor: pointer; }
   html.cel #jAdd .st img { height: 20px; }
-  html.cel #jAdd .st.foco:not(.marcado) { border-color: rgba(246,227,180,.25); box-shadow: none; background: rgba(0,0,0,.45); }
-  html.cel #jAdd .st.foco.marcado { box-shadow: none; background: rgba(255, 217, 138, .18); }
-  html.cel #aviso { position: fixed; bottom: 22px; white-space: normal; width: max-content; max-width: 90vw; font-size: 16px;
-    padding: 12px 20px; border-width: 2px; border-radius: 14px; }
+  html.cel #jAdd .st.foco:not(.marcado) { border-color: rgba(255, 244, 230, .15); box-shadow: none; background: rgba(0,0,0,.35); }
+  html.cel #jAdd .st.foco.marcado { box-shadow: none; background: rgba(255, 198, 42, .16); }
+  html.cel #aviso { position: fixed; bottom: 22px; white-space: normal; width: max-content; max-width: 90vw; font-size: 15px;
+    padding: 12px 20px; border-width: 1.5px; border-radius: 14px; }
   #versao { position: fixed; right: 8px; bottom: 4px; font-size: 11px; opacity: .3; }
 </style>
 </head>
@@ -182,6 +199,7 @@
 <div id="medida" style="position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none"></div>
 <div id="laterais"></div>
 <div id="palco">
+  <div id="logo"></div>
   <div id="filmes"></div>
   <div id="vazio"></div>
   <div id="faixa"></div>
@@ -207,7 +225,7 @@
 <div id="cel">
   <div id="cHero"><div id="cFaixa"></div></div>
   <div id="cAbas"></div>
-  <button id="cSortear" type="button">🎲 Sortear filme</button>
+  <button id="cSortear" type="button"></button>
   <div id="cFiltros"></div>
   <div id="cGrade"></div>
   <div id="cVazio"></div>
@@ -229,21 +247,31 @@ var STREAMINGS = {
 };
 var ESCOLHA_STREAMING = ["netflix", "prime", "disney", "hbomax", "globoplay", "youtube", "paramount", "apple"];
 var LAYOUT_PADRAO = {
-  palco: { w: 1672, h: 941 }, fundo: "tema/cinema/fundo.jpg",
-  areaFilmes: { x: 128, y: 278, w: 1194, h: 470 },
-  abas: { x: 128, y: 222, w: 1194, h: 40 },
-  faixa: { x: 640, y: 128, w: 442, h: 78 },
-  detalhe: { x: 140, y: 752, w: 1170, h: 40 },
-  sortear: { x: 1356, y: 228, w: 240, h: 178 },
+  palco: { w: 1672, h: 941 }, fundo: "tema/pipocou/fundo.jpg", logo: "tema/pipocou/logo.png",
+  logoPos: { x: 556, y: 8, w: 560, h: 216 },
+  abas: { x: 70, y: 240, w: 1220, h: 46 },
+  areaFilmes: { x: 70, y: 316, w: 1220, h: 478 },
+  detalhe: { x: 70, y: 826, w: 1220, h: 50 },
+  sortear: { x: 1336, y: 316, w: 270, h: 164 },
   menu: [
-    { acao: "todos",      x: 1352, y: 437, w: 254, h: 52 },
-    { acao: "favoritos",  x: 1352, y: 491, w: 254, h: 55 },
-    { acao: "assistidos", x: 1352, y: 548, w: 254, h: 55 },
-    { acao: "adicionar",  x: 1352, y: 605, w: 254, h: 55 }
+    { acao: "todos",      x: 1336, y: 506, w: 270, h: 62 },
+    { acao: "favoritos",  x: 1336, y: 582, w: 270, h: 62 },
+    { acao: "assistidos", x: 1336, y: 658, w: 270, h: 62 },
+    { acao: "adicionar",  x: 1336, y: 734, w: 270, h: 62 }
   ],
-  corFita: "#B3121B", corBorda: "#F6E3B4"
+  corFita: "#D7263D", corBorda: "#FFF4E6"
 };
-var NOME_FILTRO = { todos: "Seleção", favoritos: "Meus favoritos", assistidos: "Já assistidos" };
+// ícones de linha da marca (traço amarelo)
+var ICONES = {
+  todos: '<rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M7 3.5v17M17 3.5v17M2.5 8.5H7M2.5 15.5H7M17 8.5h4.5M17 15.5h4.5"/>',
+  favoritos: '<path d="M12 2.8l2.85 5.8 6.4.93-4.63 4.5 1.1 6.37L12 17.4l-5.72 3 1.1-6.37-4.63-4.5 6.4-.93z"/>',
+  assistidos: '<circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.9 2.9 5.5-6"/>',
+  sortear: '<path d="M16 3.5h4.5V8M3.5 20.5l17-17M20.5 16v4.5H16M14.8 14.8l5.7 5.7M3.5 3.5l5 5"/>',
+  adicionar: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'
+};
+var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar" };
+function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
+var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos" };
 
 var temas = [], temaAtual = null, cfgAtual = null, layout = LAYOUT_PADRAO, base = "", ultimaLista = "";
 var todos = [], visiveis = [], itens = [], foco = 0, filtro = "todos", sorteando = false;
@@ -314,6 +342,9 @@ function aplicar(cfg) {
   el("cel").style.setProperty("--borda", layout.corBorda);
   palco.style.backgroundImage = "url('" + url(layout.fundo) + "')";
   el("laterais").style.backgroundImage = "url('" + url(layout.fundo) + "')";
+  var lp = layout.logoPos;
+  el("logo").style.cssText = "left:" + lp.x + "px;top:" + lp.y + "px;width:" + lp.w + "px;height:" + lp.h +
+    "px;background-image:url('" + url(layout.logo) + "')";
   ultimaMedida = ""; escalar();
   temas = (cfg.temas && cfg.temas.length) ? cfg.temas : [{ id: "filmes", nome: "Filmes", filmes: cfg.filmes || [] }];
   temaAtual = ler("tema", temas[0].id);
@@ -323,29 +354,23 @@ function aplicar(cfg) {
   montarGrade();
 }
 
-function recorte(div, r) {         // o botão é o próprio pedaço da arte, no mesmo lugar
-  div.style.cssText = "left:" + r.x + "px;top:" + r.y + "px;width:" + r.w + "px;height:" + r.h + "px;" +
-    "background:url('" + url(layout.fundo) + "') -" + r.x + "px -" + r.y + "px / " + layout.palco.w + "px " + layout.palco.h + "px no-repeat";
-}
+function posicao(div, r) { div.style.cssText = "left:" + r.x + "px;top:" + r.y + "px;width:" + r.w + "px;height:" + r.h + "px"; }
 function montarBotoes() {
   var cx = el("botoes"); cx.innerHTML = "";
   var s = document.createElement("div"); s.id = "sortear"; s.className = "botao"; s.acao = "sortear";
-  recorte(s, layout.sortear); cx.appendChild(s);
+  s.innerHTML = icone("sortear") + "<span>Sortear</span><small>filme não assistido</small>";
+  posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
     var d = document.createElement("div"); d.className = "botao menu"; d.acao = m.acao;
-    recorte(d, m); cx.appendChild(d);
+    d.innerHTML = icone(m.acao) + "<span>" + esc(ROTULO[m.acao] || m.acao) + "</span>";
+    posicao(d, m); cx.appendChild(d);
   });
 }
 
 function temaObj() { return temas.filter(function (t) { return t.id === temaAtual; })[0] || temas[0]; }
 function montarAbasCel() {
-  var t = temaObj(), fundo = url(t.fundo || layout.fundo), cx = el("cAbas"), hero = el("cHero");
-  hero.style.backgroundImage = "url('" + fundo + "')";
-  // recorte do título da arte (x 470–1200, y 0–215 de 1672×941)
-  hero.style.backgroundSize = (layout.palco.w / 730 * 100) + "% auto";
-  hero.style.backgroundPosition = (470 / (layout.palco.w - 730) * 100) + "% 0";
-  var fx = el("cFaixa");
-  if (t.faixa) { fx.style.display = "block"; fx.style.backgroundImage = "url('" + url(t.faixa) + "')"; } else fx.style.display = "none";
+  var cx = el("cAbas");
+  el("cHero").style.backgroundImage = "url('" + url(layout.logo) + "')";
   cx.innerHTML = temas.length < 2 ? "" : temas.map(function (t) {
     return '<div class="chip' + (t.id === temaAtual ? " ativa" : "") + '" data-tema="' + esc(t.id) + '">' +
       (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + "</div>";
@@ -369,10 +394,6 @@ function montarAbas() {
       (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + "</div>";
   }).join("");
   Array.prototype.forEach.call(cx.children, function (d) { d.tema = d.getAttribute("data-tema"); });
-  var f = layout.faixa, fx = el("faixa");          // faixa do título com o nome do tema (Natal usa a da arte)
-  if (t.faixa) fx.style.cssText = "display:block;left:" + f.x + "px;top:" + f.y + "px;width:" + f.w + "px;height:" + f.h +
-    "px;background-image:url('" + url(t.faixa) + "')";
-  else fx.style.display = "none";
   if (t.fundo || layout.fundo) {
     var fundo = url(t.fundo || layout.fundo);
     el("palco").style.backgroundImage = "url('" + fundo + "')";
@@ -405,9 +426,9 @@ function montarGradeCel() {
     vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme e marque ♥ Favoritar."
       : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
-  var filtros = [["todos", "🎬 Seleção"], ["favoritos", "♥ Favoritos"], ["assistidos", "✓ Já assistidos"], ["adicionar", "＋ Adicionar"]];
+  var filtros = [["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["adicionar", "Adicionar"]];
   el("cFiltros").innerHTML = filtros.map(function (b) {
-    return '<div class="chip' + (b[0] === filtro ? " ativa" : "") + '" data-acao="' + b[0] + '">' + b[1] + "</div>";
+    return '<div class="chip' + (b[0] === filtro ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
   }).join("");
   Array.prototype.forEach.call(el("cFiltros").children, function (d) {
     d.onclick = function () {
@@ -495,10 +516,10 @@ function mostrarDetalhe() {
   } else {
     if (it && it.tema) {
       var tt = temas.filter(function (t) { return t.id === it.tema; })[0];
-      box.innerHTML = '<span style="opacity:.85">Tema <b>' + esc(tt.nome) + "</b> · " + filmesDoTema(tt).length + " filmes · OK para abrir</span>";
+      box.innerHTML = '<span style="opacity:.9">Tema <b>' + esc(tt.nome) + "</b> · " + filmesDoTema(tt).length + " filmes · OK para abrir</span>";
       return;
     }
-    var txt = { sortear: "Sorteia um filme que você ainda não assistiu", todos: "Mostra todos os filmes",
+    var txt = { sortear: "Sorteia um filme que você ainda não assistiu", todos: "Mostra os filmes do tema",
       favoritos: "Mostra só os seus favoritos", assistidos: "Mostra os filmes que você já abriu",
       adicionar: "Adiciona um filme nesta TV" }[it && it.acao] || "";
     box.innerHTML = '<span style="opacity:.8">' + esc(txt) + "</span>";
@@ -702,6 +723,7 @@ function carregar() {
   }
 }
 el("veu").onclick = function () { if (!sorteando) fecharJanela(); };
+el("cSortear").innerHTML = icone("sortear") + "Sortear filme";
 el("cSortear").onclick = function () { if (modo === "grade" && !sorteando) sortear(); };
 window.aoVoltar = function () { if (modo === "grade" && !sorteando) carregar(); };
 if (noApp) { try { el("versao").textContent = "v" + window.Android.versao(); } catch (e) {} }
