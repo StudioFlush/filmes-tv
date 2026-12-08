@@ -384,7 +384,14 @@ function assistir(f) {
   var s = info(f);
   assistidos[chave(f)] = Date.now(); gravar("assistidos", assistidos);
   fecharJanela(); montarGrade();
-  if (!noApp) { aviso("Abrindo no " + esc(s.nome) + ": <b>" + esc(f.nome) + "</b> (prévia no navegador)"); return; }
+  if (!noApp) {
+    // site no navegador (PC/celular): abre a página oficial do filme no streaming, em outra aba
+    var w = f.link ? window.open(f.link, "_blank") : null;
+    if (w) { try { w.opener = null; } catch (e) {} aviso("Abrindo no " + esc(s.nome) + ": <b>" + esc(f.nome) + "</b>", 2500); }
+    else if (f.link) { location.href = f.link; }
+    else aviso("Este filme não tem link. Procure <b>" + esc(f.nome) + "</b> no " + esc(s.nome) + ".", 5000);
+    return;
+  }
   aviso("Abrindo no " + esc(s.nome) + ": <b>" + esc(f.nome) + "</b>", 2500);
   var r = window.Android.abrir(f.streaming || "", f.app || "", f.link || "");
   if (r === "so_app") aviso("Abri o " + esc(s.nome) + ". Procure <b>" + esc(f.nome) + "</b> lá dentro.", 5000);
