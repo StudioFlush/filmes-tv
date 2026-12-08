@@ -6,6 +6,10 @@ on:
     paths-ignore:
       - "filmes.json"
       - "capas/**"
+      - "tema/**"
+      - "img/**"
+      - "index.html"
+      - "arte/**"
       - "*.md"
   workflow_dispatch:
 
@@ -27,8 +31,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Lista de filmes de reserva (para quando estiver sem internet)
-        run: cp filmes.json app/src/main/assets/filmes.json
+      - name: Copia de reserva da pagina e da lista (para quando estiver sem internet)
+        run: |
+          mkdir -p app/src/main/assets/img
+          cp index.html filmes.json app/src/main/assets/
+          cp img/*.png app/src/main/assets/img/
 
       - name: Chave de assinatura
         env:

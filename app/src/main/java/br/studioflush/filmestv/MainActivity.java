@@ -12,6 +12,9 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayOutputStream;
@@ -23,12 +26,18 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Landing page de filmes para Fire TV: mostra a página (assets/index.html) numa WebView
- * e, ao escolher um filme, abre o link dele no app do streaming.
+ * Landing page de filmes para Fire TV: mostra a página ONLINE (GitHub Pages) numa WebView — assim layout e
+ * lista mudam sem reinstalar — e, ao escolher um filme, abre o link dele no app do streaming.
+ * Sem internet, usa a cópia da página que vem dentro do app (assets/index.html).
  */
 public class MainActivity extends Activity {
 
     private WebView web;
+    private static final String SITE = "https://studioflush.github.io/filmes-tv/";
+    private static final String SITE_HOST = "studioflush.github.io";
+    private static final String RESERVA = "file:///android_asset/index.html";
+    private boolean usandoReserva = false;
+    private long pausadoEm = 0;
 
     /** Apelido do streaming (usado no filmes.json) -> pacotes do app no Fire TV / Android TV, em ordem de tentativa. */
     private static final Map<String, String[]> APPS = new HashMap<>();
@@ -56,7 +65,22 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                // a tela só navega no próprio site (ou na cópia interna); links de filme vão pelo Android.abrir
+                Uri u = req.getUrl();
+                return !(SITE_HOST.equals(u.getHost()) || "file".equals(u.getScheme()));
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame()) usarReserva();
+            }
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest req, WebResourceResponse resp) {
+                if (req.isForMainFrame() && resp.getStatusCode() >= 400) usarReserva();
+            }
+        });
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Ponte(), "Android");
         web.setFocusable(true);
@@ -68,8 +92,34 @@ public class MainActivity extends Activity {
                 web.evaluateJavascript("window.reescalar && window.reescalar()", null);
         });
         esconderBarras();
-        web.loadUrl("file:///android_asset/index.html");
+        carregarSite();
         web.requestFocus();
+    }
+
+    private void carregarSite() {
+        usandoReserva = false;
+        web.loadUrl(SITE + "?t=" + System.currentTimeMillis());   // sempre a versão mais nova da página
+    }
+
+    private void usarReserva() {
+        if (usandoReserva) return;
+        usandoReserva = true;
+        web.post(() -> web.loadUrl(RESERVA));
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        pausadoEm = System.currentTimeMillis();
+    }
+
+    /** Botão Voltar do controle: primeiro a página (fecha janela, volta filtro); se ela não usar, sai do app. */
+    @Override
+    public void onBackPressed() {
+        if (web == null) { super.onBackPressed(); return; }
+        web.evaluateJavascript("window.voltar ? window.voltar() : '0'", v -> {
+            if (v == null || !v.contains("1")) finish();
+        });
     }
 
     @Override
@@ -78,8 +128,12 @@ public class MainActivity extends Activity {
         esconderBarras();
         if (web != null) {
             web.requestFocus();
-            // Ao voltar do streaming, a página recarrega a lista (pega troca de filmes sem reabrir o app).
-            web.evaluateJavascript("window.aoVoltar && window.aoVoltar()", null);
+            if (pausadoEm > 0 && System.currentTimeMillis() - pausadoEm > 20 * 60 * 1000) {
+                carregarSite();   // ficou um tempo fora: recarrega a página inteira (pega layout novo)
+            } else {
+                // Ao voltar do streaming, a página recarrega a lista (pega troca de filmes sem reabrir o app).
+                web.evaluateJavascript("window.aoVoltar && window.aoVoltar()", null);
+            }
         }
     }
 
