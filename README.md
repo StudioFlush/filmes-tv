@@ -18,23 +18,26 @@ O app pega a lista nova toda vez que abre (ou quando você volta do streaming; p
 
 ```json
 {
-  "titulo": "Sessão de Cinema",          // a última palavra fica colorida
-  "subtitulo": "Escolha o filme de hoje",
-  "corDestaque": "#2ED3C0",              // cor da borda/realce
-  "fundo": "",                           // imagem de fundo opcional (ex.: "capas/fundo.jpg")
-  "formato": "vertical",                 // "vertical" (pôster 2:3) ou "horizontal" (banner 16:9)
-  "mostrarSelo": true,                   // selo do streaming no canto da capa
+  "tema": {                                   // visual da tela (hoje: Especial de Natal)
+    "fundo": "tema/natal/fundo.jpg",          // arte de fundo (1536x1024) sem os filmes
+    "botaoSortear": "tema/natal/botao-sortear.png"
+  },
   "filmes": [
     {
-      "nome": "Nome do filme",
-      "descricao": "opcional",
-      "streaming": "netflix",            // netflix, prime, disney, max, globoplay, youtube, paramount, apple, telecine
-      "link": "https://www.netflix.com/title/81234567",
-      "capa": "capas/meu-filme.jpg"      // arquivo na pasta capas/ ou um link https://
+      "nome": "Aquele Natal",
+      "fita": "Novidade 2024",                // texto da fita vermelha abaixo da capa
+      "duracao": "1h31",
+      "streaming": "netflix",                 // netflix, prime, disney, hbomax, globoplay, youtube, paramount, apple, telecine
+      "link": "https://www.netflix.com/title/81309564",
+      "capa": "capas/aquele-natal.jpg"        // arquivo na pasta capas/ ou um link https://
     }
   ]
 }
 ```
+
+- **Quantidade de filmes:** livre (até ~18 cabem bem). A tela se arruma sozinha em fileiras de até 6.
+- **Sortear filme:** desça até o botão e aperte OK — a luz passa pelas capas e para numa.
+- Para refazer o fundo a partir de uma arte nova: `arte/preparar_arte.py` (recorta capas, logos e botão).
 
 - **Capas:** envie a imagem para a pasta `capas/` ("Add file → Upload files") e escreva o caminho em `"capa"`.
 - **Link:** abra o filme no site do streaming no computador e copie o endereço (ex.: `netflix.com/title/…`,

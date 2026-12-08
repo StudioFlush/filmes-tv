@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
         APPS.put("prime",     new String[]{"com.amazon.firebat", "com.amazon.avod", "com.amazon.amazonvideo.livingroom", "com.amazon.avod.thirdpartyclient"});
         APPS.put("disney",    new String[]{"com.disney.disneyplus"});
         APPS.put("max",       new String[]{"com.wbd.stream", "com.hbo.hbonow"});
+        APPS.put("hbomax",    new String[]{"com.wbd.stream", "com.hbo.hbonow"});
         APPS.put("globoplay", new String[]{"com.globo.globotv"});
         APPS.put("youtube",   new String[]{"com.amazon.firetv.youtube", "com.google.android.youtube.tv", "com.google.android.youtube"});
         APPS.put("paramount", new String[]{"com.cbs.ott", "com.cbs.app"});
