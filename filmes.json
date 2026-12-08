@@ -52,18 +52,18 @@
     {
       "id": "terror", "nome": "Terror", "icone": "👻", "faixa": "tema/faixas/terror.png",
       "filmes": [
-        {"nome": "Obsessão", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.744991dc-8b35-4ceb-b982-0bcdd8b133eb", "capa": "capas/obsessao.jpg"},
-        {"nome": "Backrooms: Um Não-Lugar", "ano": "2026", "duracao": "1h51", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-38c9c24f-f4f0-4b47-a741-2f4611e461e3", "capa": "capas/backrooms-um-nao-lugar.jpg"},
-        {"nome": "Godzilla Minus One", "ano": "2023", "duracao": "2h04", "streaming": "netflix", "link": "https://www.netflix.com/title/81767635", "capa": "capas/godzilla-minus-one.jpg"},
-        {"nome": "Insaciável", "ano": "2026", "duracao": "1h53", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.ac1cc6c1-be78-417a-bfbb-7356190f143b", "capa": "capas/insaciavel.jpg"},
-        {"nome": "Apocalipse Z: Novo Mundo", "ano": "2026", "duracao": "1h36", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.8a132dd0-3df2-4bab-93ab-4e64bd720a97", "capa": "capas/apocalipse-z-novo-mundo.jpg"},
         {"nome": "O Massacre da Serra Elétrica", "ano": "1974", "duracao": "1h23", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.915c983c-f0a4-471b-8faa-ccc109f37e7b", "capa": "capas/o-massacre-da-serra-eletrica.jpg"},
-        {"nome": "A Substância", "ano": "2024", "duracao": "2h21", "streaming": "netflix", "link": "https://www.netflix.com/title/81705777", "capa": "capas/a-substancia.jpg"},
         {"nome": "Pecadores", "ano": "2025", "duracao": "2h17", "streaming": "netflix", "link": "https://www.netflix.com/title/81957166", "capa": "capas/pecadores.jpg"},
-        {"nome": "A Invocação", "ano": "2025", "duracao": "1h35", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.ee8926d4-b19b-4eec-81af-b5f0e42dc06d", "capa": "capas/a-invocacao.jpg"},
-        {"nome": "Feriado Sangrento", "ano": "2023", "duracao": "1h46", "streaming": "netflix", "link": "https://www.netflix.com/title/81753224", "capa": "capas/feriado-sangrento.jpg"},
-        {"nome": "Apocalipse Z - O Princípio do Fim", "ano": "2024", "duracao": "1h57", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.7539730f-8fc8-4a60-b506-a8f9f6fefa63", "capa": "capas/apocalipse-z-o-principio-do-fim.jpg"},
-        {"nome": "Tempo", "ano": "2021", "duracao": "1h48", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.925f91f7-1c72-43c2-be9e-f9aae7bde2d8", "capa": "capas/tempo.jpg"}
+        {"nome": "Carrie, a Estranha", "ano": "1976", "duracao": "1h38", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.8f307ce3-ad92-4a89-a873-50c81766c649", "capa": "capas/carrie.jpg"},
+        {"nome": "A Substância", "ano": "2024", "duracao": "2h21", "streaming": "netflix", "link": "https://www.netflix.com/title/81705777", "capa": "capas/a-substancia.jpg"},
+        {"nome": "Alien, o Oitavo Passageiro", "ano": "1979", "duracao": "1h57", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-27389b6b-bf27-45a6-afdf-cef0fe723cff", "capa": "capas/alien-o-oitavo-passageiro.jpg"},
+        {"nome": "Nosferatu", "ano": "2024", "duracao": "2h13", "streaming": "netflix", "link": "https://www.netflix.com/title/81928701", "capa": "capas/nosferatu.jpg"},
+        {"nome": "Pânico", "ano": "1996", "duracao": "1h52", "streaming": "netflix", "link": "https://www.netflix.com/title/939827", "capa": "capas/panico.jpg"},
+        {"nome": "Obsessão", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.744991dc-8b35-4ceb-b982-0bcdd8b133eb", "capa": "capas/obsessao.jpg"},
+        {"nome": "Corra!", "ano": "2017", "duracao": "1h44", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.34ad9d89-2a6b-11a1-c5c3-27569d5ee969", "capa": "capas/corra.jpg"},
+        {"nome": "Fale Comigo", "ano": "2023", "duracao": "1h35", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.e70b25c4-e8ce-40fd-ab02-ebb6b91d46b2", "capa": "capas/fala-comigo.jpg"},
+        {"nome": "Hereditário", "ano": "2018", "duracao": "2h08", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.bce15164-b6c9-4884-a898-93d87ae2a4a2", "capa": "capas/hereditario.jpg"},
+        {"nome": "Um Lugar Silencioso", "ano": "2018", "duracao": "1h31", "streaming": "netflix", "link": "https://www.netflix.com/title/80213226", "capa": "capas/um-lugar-silencioso.jpg"}
       ]
     },
     {
