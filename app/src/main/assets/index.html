@@ -10,17 +10,17 @@
     font-family: "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", Arial, sans-serif; }
 
   /* Fundo desfocado que preenche as laterais da TV (a arte é 3:2, a TV é 16:9) */
-  #laterais { position: fixed; inset: -4%; background: center / cover no-repeat;
+  #laterais { position: fixed; top: -4%; left: -4%; right: -4%; bottom: -4%; background: center / cover no-repeat;
     filter: blur(18px) brightness(.55); }
   /* Palco com as medidas da arte (1536 x 1024), escalado para caber na tela */
-  #palco { position: absolute; left: 50%; top: 50%; width: 1536px; height: 1024px;
+  #palco { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px;
     transform-origin: 0 0; background: center / 100% 100% no-repeat; }
 
   .card { position: absolute; transition: transform .2s ease, filter .2s; }
-  .card .poster { position: absolute; inset: 0; border-radius: 10px; overflow: hidden;
+  .card .poster { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 10px; overflow: hidden;
     border: 3px solid var(--borda, #F6E3B4); background: #2a0b06 center top / cover no-repeat;
     box-shadow: 0 0 10px rgba(255, 200, 120, .55), 0 0 24px rgba(255, 150, 60, .25); }
-  .card .semcapa { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  .card .semcapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
     text-align: center; padding: 12px; font-size: 26px; font-weight: 700; line-height: 1.1;
     background: linear-gradient(160deg, #7a1a12, #2a0b06); }
   .card .fita { position: absolute; left: 50%; transform: translateX(-50%); bottom: -22px; height: 30px;
@@ -97,11 +97,34 @@ function url(c) { return !c ? "" : /^(https?:|data:)/i.test(c) ? c : base + c; }
 function info(f) { return STREAMINGS[(f.streaming || "").toLowerCase()] || { nome: f.streaming || "" }; }
 
 // ----- Encaixa o palco (1536x1024) na tela -----
-function escalar() {
-  var s = Math.min(innerWidth / 1536, innerHeight / 1024);
-  el("palco").style.transform = "scale(" + s + ") translate(-768px, -512px)";
+// Tamanho real da tela: no app quem informa é o Android (a WebView da TV às vezes informa errado);
+// no navegador usa a área visível. MARGEM deixa uma borda para TVs que cortam as bordas (overscan).
+var MARGEM = 0.04, ultimaMedida = "";
+function medirTela() {
+  var w = 0, h = 0;
+  if (noApp && window.Android.tela) {
+    // o Android manda em pixels de verdade; a página trabalha em pixels CSS
+    try { var t = String(window.Android.tela()).split("x"), r = window.devicePixelRatio || 1;
+          w = Math.floor(+t[0] / r); h = Math.floor(+t[1] / r); } catch (e) {}
+  }
+  var de = document.documentElement;
+  if (!(w > 100 && h > 100)) { w = de.clientWidth || innerWidth; h = de.clientHeight || innerHeight; }
+  return { w: w, h: h };
 }
-addEventListener("resize", escalar);
+function escalar() {
+  var t = medirTela(), chave = t.w + "x" + t.h;
+  if (chave === ultimaMedida) return;
+  ultimaMedida = chave;
+  var s = Math.min(t.w / 1536, t.h / 1024) * (1 - MARGEM);
+  var p = el("palco").style;
+  p.left = Math.round((t.w - 1536 * s) / 2) + "px";
+  p.top = Math.round((t.h - 1024 * s) / 2) + "px";
+  p.transform = "scale(" + s + ")";
+  document.body.style.width = t.w + "px"; document.body.style.height = t.h + "px";
+}
+window.reescalar = function () { ultimaMedida = ""; escalar(); };
+addEventListener("resize", window.reescalar);
+setInterval(escalar, 1000);          // confere de novo (a tela da TV pode terminar de abrir depois)
 
 // ----- Monta a tela a partir do filmes.json -----
 function aplicar(cfg) {

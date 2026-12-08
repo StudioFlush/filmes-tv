@@ -62,6 +62,11 @@ public class MainActivity extends Activity {
         web.setFocusable(true);
         web.setFocusableInTouchMode(true);
         setContentView(web);
+        // Quando a área da tela muda (abrindo em tela cheia), a página recalcula a escala.
+        web.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol || b - t != ob - ot)
+                web.evaluateJavascript("window.reescalar && window.reescalar()", null);
+        });
         esconderBarras();
         web.loadUrl("file:///android_asset/index.html");
         web.requestFocus();
@@ -160,6 +165,12 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "";
             }
+        }
+
+        /** Tamanho real da área do app, em pixels: "largura x altura". */
+        @JavascriptInterface
+        public String tela() {
+            return web.getWidth() + "x" + web.getHeight();
         }
 
         @JavascriptInterface
