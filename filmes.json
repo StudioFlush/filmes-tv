@@ -1,18 +1,88 @@
 {
-  "layout": {"fundo": "tema/cinema/fundo.jpg", "palco": {"w": 1672, "h": 941}, "areaFilmes": {"x": 128, "y": 230, "w": 1194, "h": 515}, "detalhe": {"x": 140, "y": 752, "w": 1170, "h": 40}, "sortear": {"x": 1356, "y": 228, "w": 240, "h": 178}, "menu": [{"acao": "todos", "x": 1352, "y": 437, "w": 254, "h": 52}, {"acao": "favoritos", "x": 1352, "y": 491, "w": 254, "h": 55}, {"acao": "assistidos", "x": 1352, "y": 548, "w": 254, "h": 55}, {"acao": "adicionar", "x": 1352, "y": 605, "w": 254, "h": 55}], "corFita": "#B3121B", "corBorda": "#F6E3B4"},
-  "tema": {"fundo": "tema/natal/fundo.jpg", "botaoSortear": "tema/natal/botao-sortear.png", "areaFilmes": {"x": 122, "y": 200, "w": 1316, "h": 592}, "areaLivre": {"x": 1256, "y": 505}, "posicaoBotao": {"x": 470, "y": 798, "w": 620, "h": 130}, "corFita": "#B3121B", "corBorda": "#F6E3B4"},
-  "filmes": [
-    {"nome": "Aquele Natal", "ano": "2024", "duracao": "1h31", "streaming": "netflix", "link": "https://www.netflix.com/title/81309564", "capa": "capas/aquele-natal.jpg", "fita": "Novidade 2024"},
-    {"nome": "Operação Natal", "ano": "2024", "duracao": "2h03", "streaming": "prime", "link": "https://www.primevideo.com/detail/0RNA7FGRLKHSV1BNM01TY8Q33T", "capa": "capas/operacao-natal.jpg", "fita": "Lançamento 2024"},
-    {"nome": "Correndo para o Natal", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.f938552e-f9a5-4c9c-9354-51c439c0eec6", "capa": "capas/correndo-para-o-natal.jpg", "fita": "Novidade 2026"},
-    {"nome": "O Diário de um Banana no Natal: Apertem os Cintos", "ano": "2026", "duracao": "1h14", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-d31d78db-8489-424f-99b1-cc3640ede23c", "capa": "capas/diario-de-um-banana-natal.jpg", "fita": "Novidade 2026"},
-    {"nome": "Missão Resgate de Natal", "ano": "2026", "duracao": "1h54", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.5d090e46-35fd-455a-97b6-a67d32d1cdea", "capa": "capas/missao-resgate-de-natal.jpg", "fita": "Novidade 2026"},
-    {"nome": "Um Sonho de Férias", "ano": "2026", "duracao": "1h47", "streaming": "netflix", "link": "https://www.netflix.com/title/81901411", "capa": "capas/um-sonho-de-ferias.jpg", "fita": "Novidade 2026"},
-    {"nome": "Esqueceram de Mim", "ano": "1990", "duracao": "1h43", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9", "capa": "capas/esqueceram-de-mim.jpg", "fita": "Clássico"},
-    {"nome": "O Grinch", "ano": "2018", "duracao": "1h25", "streaming": "netflix", "link": "https://www.netflix.com/title/80996790", "capa": "capas/grinch-2018.jpg", "fita": "Clássico"},
-    {"nome": "O Grinch (Clássico)", "ano": "2000", "duracao": "1h44", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.27a64f34-cff8-4707-90a1-cedd72e1b1ca", "capa": "capas/o-grinch-classico.jpg", "fita": "Clássico"},
-    {"nome": "Um Dia Daqueles", "ano": "2025", "duracao": "1h37", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.a9d8ebb8-fe02-4975-8735-50cff3de9df2", "capa": "capas/um-dia-daqueles.jpg", "fita": "Destaque 2025"},
-    {"nome": "Zootopia 2", "ano": "2025", "duracao": "1h48", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185", "capa": "capas/zootopia-2.jpg", "fita": "Lançamento 2025"},
-    {"nome": "Meu Papai é Noel", "ano": "1994", "duracao": "1h37", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-1216f88d-738f-4ead-b582-87dabb566373", "capa": "capas/meu-papai-e-noel.jpg", "fita": "Clássico"}
+  "layout": {"fundo": "tema/cinema/fundo.jpg", "palco": {"w": 1672, "h": 941}, "areaFilmes": {"x": 128, "y": 278, "w": 1194, "h": 470}, "detalhe": {"x": 140, "y": 752, "w": 1170, "h": 40}, "sortear": {"x": 1356, "y": 228, "w": 240, "h": 178}, "menu": [{"acao": "todos", "x": 1352, "y": 437, "w": 254, "h": 52}, {"acao": "favoritos", "x": 1352, "y": 491, "w": 254, "h": 55}, {"acao": "assistidos", "x": 1352, "y": 548, "w": 254, "h": 55}, {"acao": "adicionar", "x": 1352, "y": 605, "w": 254, "h": 55}], "corFita": "#B3121B", "corBorda": "#F6E3B4", "abas": {"x": 128, "y": 222, "w": 1194, "h": 40}, "faixa": {"x": 640, "y": 128, "w": 442, "h": 78}},
+  "temas": [
+    {
+      "id": "natal", "nome": "Natal", "icone": "🎄",
+      "filmes": [
+        {"nome": "Aquele Natal", "ano": "2024", "duracao": "1h31", "streaming": "netflix", "link": "https://www.netflix.com/title/81309564", "capa": "capas/aquele-natal.jpg"},
+        {"nome": "Operação Natal", "ano": "2024", "duracao": "2h03", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.7370acf8-ebc4-40de-b85c-4282f3f77fe5", "capa": "capas/operacao-natal.jpg"},
+        {"nome": "Correndo para o Natal", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.f938552e-f9a5-4c9c-9354-51c439c0eec6", "capa": "capas/correndo-para-o-natal.jpg"},
+        {"nome": "O Diário de um Banana no Natal: Apertem os Cintos", "ano": "2026", "duracao": "1h14", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-d31d78db-8489-424f-99b1-cc3640ede23c", "capa": "capas/diario-de-um-banana-natal.jpg"},
+        {"nome": "Missão Resgate de Natal", "ano": "2026", "duracao": "1h54", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.5d090e46-35fd-455a-97b6-a67d32d1cdea", "capa": "capas/missao-resgate-de-natal.jpg"},
+        {"nome": "Um Sonho de Férias", "ano": "2026", "duracao": "1h47", "streaming": "netflix", "link": "https://www.netflix.com/title/81901411", "capa": "capas/um-sonho-de-ferias.jpg"},
+        {"nome": "Esqueceram de Mim", "ano": "1990", "duracao": "1h43", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9", "capa": "capas/esqueceram-de-mim.jpg"},
+        {"nome": "O Grinch", "ano": "2018", "duracao": "1h25", "streaming": "netflix", "link": "https://www.netflix.com/title/80996790", "capa": "capas/grinch-2018.jpg"},
+        {"nome": "O Grinch (Clássico)", "ano": "2000", "duracao": "1h44", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.27a64f34-cff8-4707-90a1-cedd72e1b1ca", "capa": "capas/o-grinch-classico.jpg"},
+        {"nome": "Um Dia Daqueles", "ano": "2025", "duracao": "1h37", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.a9d8ebb8-fe02-4975-8735-50cff3de9df2", "capa": "capas/um-dia-daqueles.jpg"},
+        {"nome": "Zootopia 2", "ano": "2025", "duracao": "1h48", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185", "capa": "capas/zootopia-2.jpg"},
+        {"nome": "Meu Papai é Noel", "ano": "1994", "duracao": "1h37", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-1216f88d-738f-4ead-b582-87dabb566373", "capa": "capas/meu-papai-e-noel.jpg"}
+      ]
+    },
+    {
+      "id": "romance", "nome": "Romance", "icone": "❤️", "faixa": "tema/faixas/romance.png",
+      "filmes": [
+        {"nome": "Amor Possível", "ano": "2026", "duracao": "2h44", "streaming": "netflix", "link": "https://www.netflix.com/title/82106490", "capa": "capas/amor-possivel.jpg"},
+        {"nome": "Todo Tempo que Temos", "ano": "2024", "duracao": "1h48", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.80ad4d7c-ac82-4a33-9c9a-bf3ce0c0d0de", "capa": "capas/todo-tempo-que-temos.jpg"},
+        {"nome": "O Amor de Sua Vida", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.29845417-9251-4fda-917c-02e65cb4d7a0", "capa": "capas/o-amor-de-sua-vida.jpg"},
+        {"nome": "O Amor Não Tira Férias", "ano": "2006", "duracao": "2h16", "streaming": "netflix", "link": "https://www.netflix.com/title/70045854", "capa": "capas/o-amor-nao-tira-ferias.jpg"},
+        {"nome": "O acordo", "ano": "2025", "duracao": "1h47", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.9919b71f-89ff-46d3-82bf-0ee79c86aa51", "capa": "capas/o-acordo.jpg"},
+        {"nome": "A Hipótese do Amor", "ano": "2026", "duracao": "1h52", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.38223bd0-9dc7-4ae9-be02-e7256918b3d9", "capa": "capas/a-hipotese-do-amor.jpg"},
+        {"nome": "Vidas Passadas", "ano": "2023", "duracao": "1h46", "streaming": "netflix", "link": "https://www.netflix.com/title/81700118", "capa": "capas/vidas-passadas.jpg"},
+        {"nome": "Diário de uma Paixão", "ano": "2004", "duracao": "1h59", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.b8ba6da7-bca9-bf94-4020-3061f9e1f5e3", "capa": "capas/diario-de-uma-paixao.jpg"},
+        {"nome": "Os Segredos do Universo por Aristóteles e Dante", "ano": "2023", "duracao": "1h38", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-b1f8a5f6-b978-4940-80b0-c6ed21646079", "capa": "capas/os-segredos-do-universo-por-aristoteles-e-dante.jpg"},
+        {"nome": "Os Delírios de Consumo de Becky Bloom", "ano": "2009", "duracao": "1h44", "streaming": "netflix", "link": "https://www.netflix.com/title/70108392", "capa": "capas/os-delirios-de-consumo-de-becky-bloom.jpg"}
+      ]
+    },
+    {
+      "id": "comedia", "nome": "Comédia", "icone": "😂", "faixa": "tema/faixas/comedia.png",
+      "filmes": [
+        {"nome": "Protegendo Estrelas", "ano": "2026", "duracao": "1h50", "streaming": "netflix", "link": "https://www.netflix.com/title/81749470", "capa": "capas/protegendo-estrelas.jpg"},
+        {"nome": "Tony", "ano": "2026", "duracao": "1h46", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.42007092-14a4-4b3f-b7f7-2137b1b49d55", "capa": "capas/tony.jpg"},
+        {"nome": "Minha Melhor Amiga", "ano": "2026", "duracao": "2h05", "streaming": "netflix", "link": "https://www.netflix.com/title/82046358", "capa": "capas/minha-melhor-amiga.jpg"},
+        {"nome": "Desculpe te Incomodar", "ano": "2018", "duracao": "1h51", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.8a5ed45c-cf81-4a33-b6cd-4b8a41352ca1", "capa": "capas/desculpe-te-incomodar.jpg"},
+        {"nome": "O Drama", "ano": "2026", "duracao": "1h46", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.a5ed81a2-773c-4dd8-a5be-36f09614377d", "capa": "capas/o-drama.jpg"},
+        {"nome": "Entrando Numa Fria", "ano": "2000", "duracao": "1h48", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-d207a962-45f1-47c1-aa0a-9db3450f7c66", "capa": "capas/entrando-numa-fria.jpg"},
+        {"nome": "The Gallerist", "ano": "2026", "duracao": "1h34", "streaming": "netflix", "link": "https://www.netflix.com/title/82004845", "capa": "capas/the-gallerist.jpg"},
+        {"nome": "Tipo Irmãs", "ano": "2026", "duracao": "1h42", "streaming": "netflix", "link": "https://www.netflix.com/title/81212809", "capa": "capas/tipo-irmas.jpg"},
+        {"nome": "Bugonia", "ano": "2025", "duracao": "1h58", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.c145c54e-efd7-46c6-bad5-e793a8f1e1d2", "capa": "capas/bugonia.jpg"},
+        {"nome": "Simplesmente Amor", "ano": "2003", "duracao": "2h15", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.b2a9f6c8-b34a-f17b-991f-84ab619903d6", "capa": "capas/simplesmente-amor.jpg"},
+        {"nome": "A Terapia Certa", "ano": "2026", "duracao": "1h38", "streaming": "netflix", "link": "https://www.netflix.com/title/82027563", "capa": "capas/a-terapia-certa.jpg"},
+        {"nome": "Entrando Numa Fria Maior Ainda com a Família", "ano": "2010", "duracao": "1h38", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-f552e91b-058e-4a22-8270-0cfce0889ac1", "capa": "capas/entrando-numa-fria-maior-ainda-com-a-familia.jpg"}
+      ]
+    },
+    {
+      "id": "terror", "nome": "Terror", "icone": "👻", "faixa": "tema/faixas/terror.png",
+      "filmes": [
+        {"nome": "Obsessão", "ano": "2026", "duracao": "1h49", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.744991dc-8b35-4ceb-b982-0bcdd8b133eb", "capa": "capas/obsessao.jpg"},
+        {"nome": "Backrooms: Um Não-Lugar", "ano": "2026", "duracao": "1h51", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-38c9c24f-f4f0-4b47-a741-2f4611e461e3", "capa": "capas/backrooms-um-nao-lugar.jpg"},
+        {"nome": "Godzilla Minus One", "ano": "2023", "duracao": "2h04", "streaming": "netflix", "link": "https://www.netflix.com/title/81767635", "capa": "capas/godzilla-minus-one.jpg"},
+        {"nome": "Insaciável", "ano": "2026", "duracao": "1h53", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.ac1cc6c1-be78-417a-bfbb-7356190f143b", "capa": "capas/insaciavel.jpg"},
+        {"nome": "Apocalipse Z: Novo Mundo", "ano": "2026", "duracao": "1h36", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.8a132dd0-3df2-4bab-93ab-4e64bd720a97", "capa": "capas/apocalipse-z-novo-mundo.jpg"},
+        {"nome": "O Massacre da Serra Elétrica", "ano": "1974", "duracao": "1h23", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.915c983c-f0a4-471b-8faa-ccc109f37e7b", "capa": "capas/o-massacre-da-serra-eletrica.jpg"},
+        {"nome": "A Substância", "ano": "2024", "duracao": "2h21", "streaming": "netflix", "link": "https://www.netflix.com/title/81705777", "capa": "capas/a-substancia.jpg"},
+        {"nome": "Pecadores", "ano": "2025", "duracao": "2h17", "streaming": "netflix", "link": "https://www.netflix.com/title/81957166", "capa": "capas/pecadores.jpg"},
+        {"nome": "A Invocação", "ano": "2025", "duracao": "1h35", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.ee8926d4-b19b-4eec-81af-b5f0e42dc06d", "capa": "capas/a-invocacao.jpg"},
+        {"nome": "Feriado Sangrento", "ano": "2023", "duracao": "1h46", "streaming": "netflix", "link": "https://www.netflix.com/title/81753224", "capa": "capas/feriado-sangrento.jpg"},
+        {"nome": "Apocalipse Z - O Princípio do Fim", "ano": "2024", "duracao": "1h57", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.7539730f-8fc8-4a60-b506-a8f9f6fefa63", "capa": "capas/apocalipse-z-o-principio-do-fim.jpg"},
+        {"nome": "Tempo", "ano": "2021", "duracao": "1h48", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.925f91f7-1c72-43c2-be9e-f9aae7bde2d8", "capa": "capas/tempo.jpg"}
+      ]
+    },
+    {
+      "id": "2026", "nome": "Filmes de 2026", "icone": "🎬", "faixa": "tema/faixas/2026.png",
+      "filmes": [
+        {"nome": "Devoradores de estrelas", "ano": "2026", "duracao": "2h37", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59", "capa": "capas/devoradores-de-estrelas.jpg"},
+        {"nome": "Michael", "ano": "2026", "duracao": "2h07", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.e550f717-08ac-4492-b350-e06b87c1ad05", "capa": "capas/michael.jpg"},
+        {"nome": "Ponto Sem Retorno", "ano": "2026", "duracao": "1h59", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-16ad5664-1735-45d6-bbd4-b5bfb333fa57", "capa": "capas/ponto-sem-retorno.jpg"},
+        {"nome": "Refém Por Um Fio", "ano": "2026", "duracao": "1h46", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.80dcc8ba-5e4d-4497-a070-09b8ba436a81", "capa": "capas/refem-por-um-fio.jpg"},
+        {"nome": "Quasímodo: A Alma de Paris", "ano": "2026", "duracao": "1h46", "streaming": "netflix", "link": "https://www.netflix.com/title/82013434", "capa": "capas/quasimodo-a-alma-de-paris.jpg"},
+        {"nome": "No Coração de Nashville", "ano": "2026", "duracao": "1h54", "streaming": "netflix", "link": "https://www.netflix.com/title/81486332", "capa": "capas/no-coracao-de-nashville.jpg"},
+        {"nome": "Sobrevivência", "ano": "2026", "duracao": "1h49", "streaming": "netflix", "link": "https://www.netflix.com/title/81757047", "capa": "capas/sobrevivencia.jpg"},
+        {"nome": "Toy Story 5", "ano": "2026", "duracao": "1h42", "streaming": "disney", "link": "https://www.disneyplus.com/pt-br/browse/entity-c99203fc-eeff-4531-a35e-1f558bedce4f", "capa": "capas/toy-story-5.jpg"},
+        {"nome": "Fuga Mortal", "ano": "2026", "duracao": "1h38", "streaming": "prime", "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.2cae12ae-111f-4b19-b270-d12f7d2c573c", "capa": "capas/fuga-mortal.jpg"},
+        {"nome": "Contra o Furacão", "ano": "2026", "duracao": "1h37", "streaming": "netflix", "link": "https://www.netflix.com/title/81913551", "capa": "capas/contra-o-furacao.jpg"},
+        {"nome": "Vicentina Pede Desculpas", "ano": "2026", "duracao": "2h28", "streaming": "netflix", "link": "https://www.netflix.com/title/81724626", "capa": "capas/vicentina-pede-desculpas.jpg"},
+        {"nome": "Um Bom Advogado", "ano": "2026", "duracao": "2h01", "streaming": "netflix", "link": "https://www.netflix.com/title/81955038", "capa": "capas/um-bom-advogado.jpg"}
+      ]
+    }
   ]
 }

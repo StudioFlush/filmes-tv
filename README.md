@@ -4,6 +4,11 @@
 então mudar `index.html`, `filmes.json`, `capas/` ou `tema/` atualiza a TV sem reinstalar (ao reabrir o app).
 Sem internet, o app usa a cópia que veio dentro dele.
 
+**Temas (abas no topo):** Natal, Romance, Comédia, Terror e Filmes de 2026. Cada tema fica em `"temas"` no
+`filmes.json` (`id`, `nome`, `icone`, `faixa` = imagem do título, opcional `fundo`, e a lista `filmes`).
+Tema novo = mais um bloco na lista; a faixa do título se faz com `arte/faixas.py`.
+O sorteio nunca escolhe filmes marcados como já assistidos.
+
 Menu da tela: **Sortear filme**, **Ver Seleção** (todos), **Meus Favoritos**, **Já Assistidos** e **Adicionar Filme**.
 Favoritos, assistidos e filmes adicionados ficam salvos na própria TV. OK num filme abre as opções
 (assistir, favoritar, marcar assistido); Voltar fecha a janela ou volta para a seleção.
