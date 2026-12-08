@@ -12,7 +12,7 @@
     { "nome": "Aquele Natal", "fita": "Novidade 2024", "duracao": "1h31", "streaming": "netflix",
       "link": "https://www.netflix.com/title/81309564", "capa": "capas/aquele-natal.jpg" },
     { "nome": "Operação Natal", "fita": "Lançamento 2024", "duracao": "2h03", "streaming": "prime",
-      "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.7370acf8-ebc4-40de-b85c-4282f3f77fe5", "capa": "capas/operacao-natal.jpg" },
+      "link": "https://www.primevideo.com/detail/0RNA7FGRLKHSV1BNM01TY8Q33T", "capa": "capas/operacao-natal.jpg" },
     { "nome": "Correndo para o Natal", "fita": "Novidade 2026", "duracao": "1h49", "streaming": "prime",
       "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.f938552e-f9a5-4c9c-9354-51c439c0eec6", "capa": "capas/correndo-para-o-natal.jpg" },
     { "nome": "O Diário de um Banana no Natal: Apertem os Cintos", "fita": "Novidade 2026", "duracao": "1h14", "streaming": "disney",
@@ -22,7 +22,7 @@
     { "nome": "Um Sonho de Férias", "fita": "Novidade 2026", "duracao": "1h47", "streaming": "netflix",
       "link": "https://www.netflix.com/title/81901411", "capa": "capas/um-sonho-de-ferias.jpg" },
     { "nome": "Esqueceram de Mim", "fita": "Clássico", "duracao": "1h43", "streaming": "disney",
-      "link": "https://www.disneyplus.com/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9", "capa": "capas/esqueceram-de-mim.jpg" },
+      "link": "https://www.disneyplus.com/pt-br/browse/entity-45e4a68f-d9df-45f7-8e81-01b4ca5524e9", "capa": "capas/esqueceram-de-mim.jpg" },
     { "nome": "O Grinch", "fita": "Clássico", "duracao": "1h25", "streaming": "netflix",
       "link": "https://www.netflix.com/title/80996790", "capa": "capas/grinch-2018.jpg" },
     { "nome": "O Grinch (Clássico)", "fita": "Clássico", "duracao": "1h44", "streaming": "prime",
@@ -30,8 +30,8 @@
     { "nome": "Um Dia Daqueles", "fita": "Destaque 2025", "duracao": "1h37", "streaming": "prime",
       "link": "https://www.primevideo.com/detail?gti=amzn1.dv.gti.a9d8ebb8-fe02-4975-8735-50cff3de9df2", "capa": "capas/um-dia-daqueles.jpg" },
     { "nome": "Zootopia 2", "fita": "Lançamento 2025", "duracao": "1h48", "streaming": "disney",
-      "link": "https://www.disneyplus.com/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185", "capa": "capas/zootopia-2.jpg" },
+      "link": "https://www.disneyplus.com/pt-br/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185", "capa": "capas/zootopia-2.jpg" },
     { "nome": "Meu Papai é Noel", "fita": "Clássico", "duracao": "1h37", "streaming": "disney",
-      "link": "https://www.disneyplus.com/browse/entity-1216f88d-738f-4ead-b582-87dabb566373", "capa": "capas/meu-papai-e-noel.jpg" }
+      "link": "https://www.disneyplus.com/pt-br/browse/entity-1216f88d-738f-4ead-b582-87dabb566373", "capa": "capas/meu-papai-e-noel.jpg" }
   ]
 }
