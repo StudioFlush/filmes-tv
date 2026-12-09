@@ -1,0 +1,26 @@
+name: Atualizar Catálogo
+
+on:
+  schedule:
+    - cron: "0 8 * * 0"   # domingo, 5h da manhã (Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python ferramentas/catalogo.py filmes.json catalogo.json
+      - name: Publicar se mudou
+        run: |
+          git config user.name "Pipocou! robô"
+          git config user.email "actions@users.noreply.github.com"
+          git add catalogo.json
+          git diff --cached --quiet && echo "nada mudou" || (git commit -m "Catálogo atualizado" && git pull --rebase && git push)

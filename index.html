@@ -913,7 +913,7 @@ var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar:
   acao: "generos", comedia: "generos", romance: "generos", drama: "generos", terror: "generos", suspense: "generos",
   ficcao: "generos", animacao: "generos", familia: "generos",
   historias: "especiais", curtinhos: "especiais", nacionais: "especiais", documentario: "especiais" };
-var ARTE_CAT = "lancamentos natal 2026 oscar acao comedia romance drama terror suspense ficcao animacao familia historias curtinhos nacionais documentario favoritos assistidos notas".split(" ");
+var ARTE_CAT = "lancamentos natal 2026 oscar acao comedia romance drama terror suspense ficcao animacao familia historias curtinhos nacionais documentario anime fantasia guerra faroeste musicais esporte classicos favoritos assistidos notas".split(" ");
 function arteCat(id) { return ARTE_CAT.indexOf(id) >= 0 ? url("tema/cat/" + id + ".jpg") : ""; }   // artes das categorias (tema/cat)
 function grupoDe(t) { return t.local ? "minhas" : t.grupo || GRUPO_DO_TEMA[t.id] || "especiais"; }
 
@@ -1591,6 +1591,7 @@ function aplicar(cfg) {
     "px;background-image:url('" + url(layout.logo) + "')";
   ultimaMedida = ""; escalar();
   temasFixos = (cfg.temas && cfg.temas.length) ? cfg.temas : [{ id: "filmes", nome: "Filmes", filmes: cfg.filmes || [] }];
+  juntarCatalogo();
   juntarTemas();
   temaAtual = ler("tema", temas[0].id);
   if (!ler("tutorialVisto", 0)) setTimeout(function () { if (modo === "grade" && !sorteando) abrirTutorial(); }, 600);
@@ -3059,6 +3060,34 @@ document.addEventListener("keydown", function (e) {
   e.preventDefault();
 });
 
+// ---------- catálogo completo (catalogo.json, feito pelo robô): carrega depois da vitrine e entra nas reservas das abas ----------
+var CATALOGO = null, catPedido = false;
+function juntarCatalogo() {
+  if (!CATALOGO) return;
+  var porId = {}; temasFixos.forEach(function (t) { porId[t.id] = t; });
+  CATALOGO.temas.forEach(function (c) {
+    var t = porId[c.id], lista = c.filmes || [];
+    if (!t) {
+      if (lista.length < 12) return;
+      t = { id: c.id, nome: c.nome, icone: c.icone || "🎬", grupo: c.grupo, filmes: lista.slice(0, 12), reserva: [] };
+      temasFixos.push(t); porId[c.id] = t; lista = lista.slice(12);
+    }
+    if (t._cat) return;
+    t._cat = 1; t.reserva = (t.reserva || []).concat(lista);
+  });
+}
+function carregarCatalogo() {
+  if (catPedido) return; catPedido = true;
+  fetch(base + "catalogo.json?v=" + new Date().toISOString().slice(0, 10))
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (c) {
+      if (!c || !c.temas) return;
+      CATALOGO = c; juntarCatalogo(); juntarTemas();
+      if (modo === "grade" && !sorteando) { montarAbas(); if (vista === "inicio" && foco === 0 && (cel ? window.scrollY < 40 : true)) montarGrade(); }
+    })
+    .catch(function () { catPedido = false; });
+}
+
 // ---------- carregar: online -> última que deu certo -> a que veio no app ----------
 function carregar() {
   var online = /^https?:/.test(location.protocol) ? "filmes.json" : LISTA_ONLINE;
@@ -3068,13 +3097,13 @@ function carregar() {
   var feito = false, timer = setTimeout(reserva, 6000);
   fetch(online + "?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
-    .then(function (cfg) { if (feito) return; feito = true; clearTimeout(timer); gravar("filmes", cfg); aplicar(cfg); })
+    .then(function (cfg) { if (feito) return; feito = true; clearTimeout(timer); gravar("filmes", cfg); aplicar(cfg); setTimeout(carregarCatalogo, 1200); })
     .catch(function () { if (!feito) { clearTimeout(timer); reserva(); } });
   function reserva() {
     if (feito) return; feito = true;
     var cfg = ler("filmes", null);
     if (!cfg && noApp) { try { cfg = JSON.parse(window.Android.filmesLocal()); } catch (e) {} }
-    if (cfg) aplicar(cfg); else aviso("Não consegui carregar a lista de filmes.", 6000);
+    if (cfg) { aplicar(cfg); setTimeout(carregarCatalogo, 1200); } else aviso("Não consegui carregar a lista de filmes.", 6000);
   }
 }
 el("veu").onclick = function () { if (!sorteando) window.voltar(); };
