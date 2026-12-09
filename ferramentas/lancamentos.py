@@ -13,7 +13,7 @@ Q = """query N($date: Date!, $after: String) {
   newTitles(country: BR, date: $date, first: 100, after: $after, filter: {objectTypes: [MOVIE], packages: ["nfx","prv","dnp","atp","mxx","gop","pmp"]}) {
     pageInfo { endCursor hasNextPage }
     edges { node { ... on Movie { objectId
-      content(country: BR, language: "pt-BR") { title originalReleaseYear runtime posterUrl shortDescription scoring { imdbScore imdbVotes } }
+      content(country: BR, language: "pt-BR") { title originalReleaseYear runtime posterUrl backdrops { backdropUrl } shortDescription scoring { imdbScore imdbVotes } }
       offers(country: BR, platform: WEB) { monetizationType standardWebURL package { technicalName } } } } } } }"""
 
 def gql(variaveis):
@@ -70,6 +70,7 @@ for d in range(DIAS):
                  "capa": "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg"),
                  "chegou": dia.strftime("%d/%m"), "sinopse": corta(c["shortDescription"])}
             if s.get("imdbScore"): f["imdb"] = f"{s['imdbScore']:.1f}"
+            if c.get("backdrops"): f["fundo"] = "https://images.justwatch.com" + c["backdrops"][0]["backdropUrl"].replace("{profile}", "s1440").replace("{format}", "jpg")
             f["_votos"] = s.get("imdbVotes") or 0
             filmes.append(f)
         if not p.get("pageInfo", {}).get("hasNextPage"): break

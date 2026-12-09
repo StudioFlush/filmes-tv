@@ -69,7 +69,7 @@
     box-shadow: 0 0 20px 3px rgba(255, 198, 42, .55); }
   .botao.ativo:before { content: ""; position: absolute; left: -12px; top: 22%; bottom: 22%; width: 6px;
     border-radius: 3px; background: #FFC62A; box-shadow: 0 0 10px #FFC62A; }
-  #sortear { flex-direction: column; justify-content: center; gap: 8px; padding: 0; color: #2A063D;
+  #sortear { flex-direction: row; justify-content: flex-start; gap: 16px; padding: 0 22px; color: #2A063D;
     background: linear-gradient(180deg, #FFD553, #FFB300); border-color: #FFE08A; font-size: 26px; font-weight: 800;
     box-shadow: 0 8px 24px rgba(255, 179, 0, .3); }
   #sortear svg { width: 46px; height: 46px; color: #2A063D; stroke-width: 2.4; }
@@ -219,6 +219,115 @@
   #aviso.mostra { opacity: 1; transform: translateX(-50%); }
   #aviso b { color: #FFC62A; }
 
+
+  /* ---------- novo layout: menu lateral, topo, Início ---------- */
+  #lado { position: absolute; left: 0; top: 0; width: 300px; height: 941px; background: linear-gradient(180deg, rgba(28, 4, 41, .95), rgba(18, 2, 27, .97));
+    border-right: 1px solid rgba(255, 198, 42, .16); box-shadow: 8px 0 30px rgba(0,0,0,.35); }
+  #lado .sep { position: absolute; left: 24px; right: 24px; height: 1px; background: rgba(255, 244, 230, .12); }
+  #lado .tit { position: absolute; left: 30px; font-size: 19px; font-weight: 800; color: #FFC62A; }
+  #sortear div { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+  #sortear span { font-size: 23px; }
+  #sortear small { font-size: 15px; margin-top: 4px; }
+  .botao.lado { background: transparent; border-color: transparent; font-size: 20px; }
+  .botao.lado.ativo { background: #FFC62A; color: #2A063D; border-color: #FFC62A; box-shadow: 0 6px 18px rgba(255, 179, 0, .25); }
+  .botao.lado.ativo svg { color: #2A063D; }
+  .botao.lado.ativo:before { display: none; }
+  .botao.lado.foco { background: #4B0D6B; border-color: #FFC62A; color: #FFF4E6; }
+  .botao.lado.foco svg { color: #FFC62A; }
+  .botao.tbusca { background: rgba(20, 3, 30, .8); border: 1.5px solid rgba(255, 244, 230, .18); border-radius: 18px; font-weight: 500;
+    color: rgba(255, 244, 230, .6); font-size: 19px; }
+  .botao.tchip { background: rgba(20, 3, 30, .55); border-color: rgba(255, 244, 230, .1); font-size: 19px; border-radius: 18px; }
+  .botao.tconta { background: linear-gradient(180deg, #FFD553, #FFB300); color: #2A063D; border-color: #FFE08A; justify-content: center; border-radius: 18px; font-weight: 800; }
+  .botao.tconta svg { color: #2A063D; }
+  .botao.tconta.foco { background: linear-gradient(180deg, #FFE38A, #FFC62A); }
+  #home { position: absolute; left: 330px; top: 86px; width: 1322px; height: 855px; overflow: hidden; display: none; }
+  #homeIn { position: relative; transition: transform .3s ease; }
+  .hsec { position: relative; margin-bottom: 24px; }
+  .hsec h3 { font-size: 26px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .hsec h3 small { margin-left: auto; font-size: 16px; opacity: .55; font-weight: 600; }
+  .hero { position: relative; height: 340px; border-radius: 26px; overflow: hidden; border: 1.5px solid rgba(255, 198, 42, .3);
+    box-shadow: 0 0 40px rgba(255, 140, 0, .18), 0 14px 34px rgba(0,0,0,.5); background: #2A063D; }
+  .hero .bg { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: center 30% / cover no-repeat; transition: opacity .4s; }
+  .hero .bg.blur { filter: blur(16px) brightness(.6); transform: scale(1.2); }
+  .hero .esc { position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(20,3,30,.96) 0, rgba(20,3,30,.82) 36%, rgba(20,3,30,.15) 68%, rgba(20,3,30,0) 100%), linear-gradient(0deg, rgba(20,3,30,.55), transparent 45%); }
+  .hero .txt { position: absolute; left: 90px; top: 30px; width: 640px; }
+  .hero .selo { display: inline-block; border: 1.5px solid rgba(255, 198, 42, .7); border-radius: 20px; padding: 4px 14px; font-size: 16px; font-weight: 700;
+    color: #FFC62A; background: rgba(0,0,0,.35); }
+  .hero h1 { font-size: 50px; font-weight: 900; line-height: 1.02; margin: 14px 0 10px; text-shadow: 0 4px 20px rgba(0,0,0,.6);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero .mt { display: flex; gap: 14px; align-items: center; font-size: 18px; color: #FFC62A; font-weight: 600; }
+  .hero .mt img { height: 24px; }
+  .hero .mt .imdb { background: #F5C518; color: #000; font-weight: 800; padding: 0 7px; border-radius: 5px; }
+  .hero p { font-size: 18px; line-height: 1.4; opacity: .9; margin: 10px 0 18px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hero .bts { display: flex; gap: 14px; }
+  .hb { height: 54px; padding: 0 26px; border-radius: 16px; display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; cursor: pointer;
+    border: 2px solid rgba(255, 244, 230, .35); background: rgba(42, 6, 61, .6); transition: transform .15s; }
+  .hb.ver { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
+  .hb.foco { box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255, 198, 42, .8); transform: scale(1.05); }
+  .hseta { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: rgba(0,0,0,.5); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1; border: 2px solid rgba(255, 244, 230, .3); }
+  .hseta.e { left: 18px; } .hseta.d { right: 18px; }
+  .hseta.foco { border-color: #FFC62A; background: #FFC62A; color: #2A063D; }
+  .hero .dots { position: absolute; left: 50%; transform: translateX(-50%); bottom: 16px; display: flex; gap: 8px; }
+  .hero .dots i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 244, 230, .4); transition: width .3s; }
+  .hero .dots i.on { width: 30px; background: #FFC62A; }
+  .linha { overflow: hidden; padding: 12px 8px; margin: -12px -8px; }
+  .trilho { position: relative; display: flex; gap: 16px; transition: transform .3s ease; }
+  .cat { flex: none; width: 200px; height: 112px; border-radius: 16px; position: relative; overflow: hidden; cursor: pointer;
+    background: #2A063D center 22% / cover no-repeat; border: 2px solid rgba(255, 244, 230, .15); transition: transform .15s; }
+  .cat:after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(20,3,30,.95), rgba(20,3,30,.25) 75%); }
+  .cat b { position: absolute; left: 6px; right: 6px; bottom: 10px; text-align: center; font-size: 19px; font-weight: 800; z-index: 1; line-height: 1.1; }
+  .cat .ic { position: absolute; top: 8px; left: 10px; font-size: 22px; z-index: 1; }
+  .cat.todas { background: rgba(42, 6, 61, .8); border-style: dashed; border-color: rgba(255, 198, 42, .6); }
+  .cat.todas b { color: #FFC62A; bottom: 40px; }
+  .cat.foco, .hp.foco { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px rgba(255, 198, 42, .7); transform: scale(1.06); z-index: 2; }
+  .hp { flex: none; width: 190px; height: 268px; border-radius: 16px; position: relative; cursor: pointer; background: #2A063D center top / cover no-repeat;
+    border: 2px solid rgba(255, 244, 230, .14); transition: transform .15s; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+  .hp .sc { position: absolute; top: 8px; right: 8px; background: rgba(20, 3, 30, .88); border: 1.5px solid #FFC62A; border-radius: 14px; padding: 1px 9px;
+    font-size: 16px; font-weight: 800; }
+  .hp .sc.minha { background: #FFC62A; color: #2A063D; }
+  .hp .fv { position: absolute; top: 8px; left: 8px; color: #FFC62A; font-size: 18px; text-shadow: 0 1px 4px #000; }
+  .hp .nm { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 10px 10px; font-size: 16px; font-weight: 800; line-height: 1.15;
+    background: linear-gradient(0deg, rgba(20,3,30,.95), transparent); border-radius: 0 0 14px 14px; }
+  .hp.visto { filter: saturate(.55) brightness(.72); }
+  .hp.visto.foco { filter: none; }
+  .hp.mais { display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20px; font-weight: 800; color: #FFC62A;
+    background: rgba(42, 6, 61, .7); border-style: dashed; border-color: rgba(255, 198, 42, .6); padding: 10px; }
+  #cHome { display: none; margin-top: 18px; }
+  html.cel .hsec { margin-bottom: 20px; }
+  html.cel .hsec h3 { font-size: 17px; margin-bottom: 9px; }
+  html.cel .hsec h3 small { font-size: 12px; }
+  html.cel .hero { height: 230px; border-radius: 18px; }
+  html.cel .hero .esc { background: linear-gradient(0deg, rgba(20,3,30,.97) 0, rgba(20,3,30,.75) 45%, rgba(20,3,30,.1) 100%); }
+  html.cel .hero .txt { left: 16px; right: 16px; top: auto; bottom: 30px; width: auto; }
+  html.cel .hero .selo { font-size: 11px; padding: 2px 9px; }
+  html.cel .hero h1 { font-size: 24px; margin: 8px 0 5px; }
+  html.cel .hero .mt { font-size: 12px; gap: 8px; }
+  html.cel .hero .mt img { height: 15px; }
+  html.cel .hero p { display: none; }
+  html.cel .hero .bts { gap: 8px; margin-top: 10px; }
+  html.cel .hb { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 12px; border-width: 1.5px; }
+  html.cel .hb.foco, html.cel .hseta.foco { box-shadow: none; transform: none; }
+  html.cel .hseta { display: none; }
+  html.cel .hsec h3 small { display: none; }
+  html.cel .hseta.e { left: 8px; } html.cel .hseta.d { right: 8px; }
+  html.cel .hseta.foco { background: rgba(0,0,0,.5); color: #FFF4E6; border-color: rgba(255, 244, 230, .3); }
+  html.cel .hero .dots { bottom: 10px; }
+  html.cel .hero .dots i { width: 7px; height: 7px; } html.cel .hero .dots i.on { width: 20px; }
+  html.cel .linha { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 4px 2px; margin: -4px -2px; }
+  html.cel .linha::-webkit-scrollbar { display: none; }
+  html.cel .trilho { gap: 10px; transform: none !important; }
+  html.cel .cat { width: 122px; height: 72px; border-radius: 12px; border-width: 1px; }
+  html.cel .cat b { font-size: 13px; bottom: 7px; } html.cel .cat .ic { font-size: 15px; top: 5px; left: 7px; }
+  html.cel .cat.todas b { bottom: 26px; }
+  html.cel .hp { width: 112px; height: 158px; border-radius: 10px; border-width: 1px; }
+  html.cel .hp .sc { font-size: 11px; padding: 0 6px; top: 5px; right: 5px; border-width: 1px; }
+  html.cel .hp .fv { font-size: 13px; top: 4px; left: 6px; }
+  html.cel .hp .nm { font-size: 11px; padding: 18px 6px 6px; }
+  html.cel .hp.mais { font-size: 13px; }
+  html.cel .cat.foco, html.cel .hp.foco { box-shadow: none; transform: none; border-color: rgba(255, 244, 230, .14); }
   /* ---------- celular / tela estreita (só no navegador; a TV usa o palco acima) ---------- */
   #cel { display: none; }
   html.cel, html.cel body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
@@ -347,6 +456,7 @@
 <div id="medida" style="position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none"></div>
 <div id="laterais"></div>
 <div id="palco">
+  <div id="lado"><div class="sep" style="top:328px"></div><div class="tit" style="top:342px">🍿 Minha Pipoca</div><div class="sep" style="top:540px"></div></div>
   <div id="logo"></div>
   <div id="filmes"></div>
   <div id="vazio"></div>
@@ -354,6 +464,7 @@
   <div id="abas"></div>
   <div id="botoes"></div>
   <div id="detalhe"></div>
+  <div id="home"><div id="homeIn"></div></div>
   <div id="veu"></div>
   <div id="jFilme" class="janela">
     <div class="capa"></div>
@@ -381,6 +492,7 @@
   <div id="cAbas"></div>
   <button id="cSortear" type="button"></button>
   <div id="cFiltros"></div>
+  <div id="cHome"></div>
   <div id="cGrade"></div>
   <div id="cVazio"></div>
 </div>
@@ -403,21 +515,24 @@ var STREAMINGS = {
 var ESCOLHA_STREAMING = ["netflix", "prime", "disney", "hbomax", "globoplay", "youtube", "paramount", "apple"];
 var LAYOUT_PADRAO = {
   palco: { w: 1672, h: 941 }, fundo: "tema/pipocou/fundo.jpg", logo: "tema/pipocou/logo.png",
-  logoPos: { x: 548, y: 10, w: 577, h: 216 },
-  abas: { x: 70, y: 240, w: 1220, h: 46 },
-  areaFilmes: { x: 70, y: 316, w: 1220, h: 478 },
-  detalhe: { x: 70, y: 826, w: 1220, h: 50 },
-  sortear: { x: 1336, y: 316, w: 270, h: 164 },
+  logoPos: { x: 30, y: 12, w: 240, h: 90 },
+  abas: { x: 330, y: 94, w: 1322, h: 46 },
+  areaFilmes: { x: 330, y: 166, w: 1322, h: 640 },
+  detalhe: { x: 330, y: 838, w: 1322, h: 50 },
+  sortear: { x: 20, y: 806, w: 260, h: 112 },
   menu: [
-    { acao: "conta",      x: 1336, y: 498, w: 270, h: 42 },
-    { acao: "buscar",     x: 1336, y: 544, w: 270, h: 42 },
-    { acao: "categorias", x: 1336, y: 590, w: 270, h: 42 },
-    { acao: "favoritos",  x: 1336, y: 636, w: 270, h: 42 },
-    { acao: "assistidos", x: 1336, y: 682, w: 270, h: 42 },
-    { acao: "notas",      x: 1336, y: 728, w: 270, h: 42 },
-    { acao: "trocar",     x: 1336, y: 774, w: 270, h: 42 },
-    { acao: "adicionar",  x: 1336, y: 820, w: 270, h: 42 },
-    { acao: "ajuda",      x: 1336, y: 866, w: 270, h: 42 }
+    { acao: "inicio",      x: 20, y: 116, w: 260, h: 46, cls: "lado" },
+    { acao: "categorias",  x: 20, y: 166, w: 260, h: 46, cls: "lado" },
+    { acao: "lancamentos", x: 20, y: 216, w: 260, h: 46, cls: "lado" },
+    { acao: "emalta",      x: 20, y: 266, w: 260, h: 46, cls: "lado" },
+    { acao: "favoritos",   x: 20, y: 378, w: 260, h: 46, cls: "lado" },
+    { acao: "assistidos",  x: 20, y: 428, w: 260, h: 46, cls: "lado" },
+    { acao: "notas",       x: 20, y: 478, w: 260, h: 46, cls: "lado" },
+    { acao: "adicionar",   x: 20, y: 556, w: 260, h: 46, cls: "lado" },
+    { acao: "ajuda",       x: 20, y: 606, w: 260, h: 46, cls: "lado" },
+    { acao: "buscar",      x: 330, y: 18, w: 600, h: 56, cls: "tbusca", rot: "Buscar filmes pelo nome…" },
+    { acao: "trocar",      x: 950, y: 18, w: 220, h: 56, cls: "tchip soTema" },
+    { acao: "conta",       x: 1432, y: 18, w: 220, h: 56, cls: "tconta" }
   ],
   corFita: "#D7263D", corBorda: "#FFF4E6"
 };
@@ -433,15 +548,18 @@ var ICONES = {
   adicionar: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
   trocar: '<path d="M20 11.5A8 8 0 0 0 5.7 6.3L3.5 8.5M3.5 3.5v5h5M4 12.5a8 8 0 0 0 14.3 5.2l2.2-2.2M20.5 20.5v-5h-5"/>',
   buscar: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5 5"/>',
+  inicio: '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
+  lancamentos: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  emalta: '<path d="M4 20v-6M9.5 20V9M15 20v-7M20.5 20V5"/>',
   conta: '<circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.9-4.4 4.2-6.8 8.2-6.8s7.3 2.4 8.2 6.8"/>',
   categorias: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
   notas: '<path d="M5 9.5l1.7 11h10.6L19 9.5z"/><path d="M9.6 9.5l.5 11M14.4 9.5l-.5 11"/><path d="M5.6 9.5a2.4 2.4 0 0 1 2.1-4 2.7 2.7 0 0 1 4.3-1.8 2.7 2.7 0 0 1 4.3 1.8 2.4 2.4 0 0 1 2.1 4"/>'
 };
 var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes",
-  buscar: "Buscar", categorias: "Categorias", notas: "Minhas notas" };
+  buscar: "Buscar", categorias: "Categorias", notas: "Minhas notas", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta" };
 function rotulo(a) { return a === "conta" ? (usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar") : ROTULO[a] || a; }
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
-var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Minhas notas" };
+var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Minhas notas", emalta: "Em alta no Pipocou" };
 // abas organizadas em grupos, como nos streamings (a ordem da fileira de abas segue os grupos)
 var GRUPOS = [["alta", "⭐ Em alta"], ["generos", "🎭 Gêneros"], ["especiais", "🎟️ Especiais"], ["minhas", "🍿 Minhas abas"]];
 var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar: "alta",
@@ -451,7 +569,7 @@ var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar:
 function grupoDe(t) { return t.local ? "minhas" : t.grupo || GRUPO_DO_TEMA[t.id] || "especiais"; }
 
 var temas = [], temaAtual = null, cfgAtual = null, layout = LAYOUT_PADRAO, base = "", ultimaLista = "";
-var todos = [], visiveis = [], itens = [], foco = 0, filtro = "todos", sorteando = false;
+var todos = [], visiveis = [], itens = [], foco = 0, filtro = "todos", sorteando = false, vista = "inicio";
 var modo = "grade", jItens = [], jFoco = 0, filmeAberto = null, addStreaming = "netflix", addTema = null;
 var noApp = typeof window.Android !== "undefined";
 
@@ -666,6 +784,172 @@ function abrirParearTV() {
     }, 3000) };
   });
 }
+
+function montarChipsCel() {
+  var filtros = [["inicio", "Início"], ["conta", rotulo("conta")], ["buscar", "Buscar"], ["categorias", "Categorias"], ["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"],
+    ["notas", "Minhas notas"], ["trocar", "Trocar filmes"], ["adicionar", "Adicionar"], ["ajuda", "Como usar"]];
+  el("cFiltros").innerHTML = filtros.map(function (b) {
+    var at = b[0] === "inicio" ? vista === "inicio" && filtro === "todos" : b[0] === "todos" ? vista === "tema" && filtro === "todos" : b[0] === filtro;
+    return '<div class="chip' + (at ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
+  }).join("");
+  Array.prototype.forEach.call(el("cFiltros").children, function (d) {
+    d.onclick = function () {
+      if (sorteando) return;
+      var a = d.getAttribute("data-acao");
+      if (a === "adicionar") return abrirAdicionar();
+      if (a === "ajuda") return abrirTutorial();
+      if (a === "trocar") return trocarFilmes();
+      if (a === "buscar") return abrirBusca("");
+      if (a === "categorias") return abrirCategorias();
+      if (a === "conta") return abrirConta();
+      if (a === "inicio") { filtro = "todos"; return irPara("inicio"); }
+      filtro = a; vista = "tema"; montarGrade(); window.scrollTo(0, 0);
+    };
+  });
+}
+// ---------- Início (tela principal, estilo streaming) ----------
+var heroLista = [], heroI = 0, homeF = [], homeY = 0;
+var FILEIRAS = ["natal", "acao", "comedia", "historias", "terror", "animacao", "nacionais", "suspense", "romance", "curtinhos", "documentario"];
+function temaPorId(id) { return temas.filter(function (t) { return t.id === id; })[0]; }
+function nota10(f) { return parseFloat(f.imdb) || 0; }
+function emAlta(n) {
+  var L = temaPorId("lancamentos"); if (!L) return [];
+  return estoqueDoTema(L).slice(0, 40).filter(function (f) { return nota10(f) >= 6; }).sort(function (a, b) { return nota10(b) - nota10(a); }).slice(0, n);   // populares (o robô ordena por votos) e bem avaliados
+}
+function destaques() {
+  var L = temaPorId("lancamentos"), O = temaPorId("oscar"), d = [], ja = {};
+  function poe(f) { if (f && f.fundo && !ja[chave(f)]) { ja[chave(f)] = 1; d.push(f); } }
+  if (L) estoqueDoTema(L).slice(0, 20).filter(function (f) { return f.fundo && nota10(f) >= 6.5; }).slice(0, 4).forEach(poe);
+  if (O) estoqueDoTema(O).slice(0, 4).forEach(function (f) { if (d.length < 6) poe(f); });
+  temas.forEach(function (t) { if (d.length < 6) estoqueDoTema(t).slice(0, 1).forEach(poe); });
+  return d.slice(0, 6);
+}
+function irPara(v) {
+  vista = v; foco = 0; homeY = 0;
+  montarAbas(); montarGrade();
+  if (!cel) focar(0); else window.scrollTo(0, 0);
+}
+function botoesVisiveis() {
+  return Array.prototype.slice.call(document.querySelectorAll("#botoes .botao")).filter(function (b) { return b.style.display !== "none"; });
+}
+function marcarAtivos() {
+  Array.prototype.forEach.call(document.querySelectorAll("#botoes .botao"), function (b) {
+    var at = vista === "inicio" && filtro === "todos" ? b.acao === "inicio"
+      : filtro === "todos" ? (b.acao === "lancamentos" && temaAtual === "lancamentos") : b.acao === filtro;
+    b.classList.toggle("ativo", at);
+    if (b.className.indexOf("soTema") >= 0) b.style.display = vista === "inicio" && filtro === "todos" ? "none" : "";
+  });
+}
+function montarHome() {
+  var alvo = cel ? el("cHome") : el("homeIn");
+  if (cel) {
+    montarChipsCel(); el("cHome").style.display = "block"; ["cAbas", "cGrade", "cVazio"].forEach(function (id) { el(id).style.display = "none"; });
+  } else {
+    el("home").style.display = "block"; el("filmes").innerHTML = ""; ["filmes", "detalhe", "vazio", "abas"].forEach(function (id) { el(id).style.display = "none"; });
+  }
+  homeF = [];
+  function poster(f) {
+    var i = homeF.push(f) - 1, k = chave(f), capa = url(f.capa);
+    var sc = notas[k] ? '<div class="sc minha">🍿 ' + fmtNota(notas[k].n) + "</div>" : f.imdb ? '<div class="sc">⭐ ' + esc(f.imdb) + "</div>" : "";
+    return '<div class="hf hp' + (assistidos[k] ? " visto" : "") + '" data-f="' + i + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
+      (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (favoritos[k] ? '<div class="fv">♥</div>' : "") + "</div>";
+  }
+  function secao(titulo, dentro, extra) {
+    return '<div class="hsec"><h3>' + titulo + (extra ? "<small>" + extra + "</small>" : "") + '</h3><div class="linha"><div class="trilho">' + dentro + "</div></div></div>";
+  }
+  heroLista = destaques(); if (heroI >= heroLista.length) heroI = 0;
+  var h = '<div class="hsec hsHero">' + (heroLista.length ? '<div class="hero"><div class="bg"></div><div class="esc"></div><div class="txt">' +
+    '<div class="selo">👑 Em destaque no Pipocou!</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
+    '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
+    '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
+  h += secao("🎬 Explore por categoria", temas.map(function (t) {
+    var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], capa = f1 ? url(f1.capa) : "";
+    return '<div class="hf cat" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + '><span class="ic">' + esc(t.icone || "🍿") + "</span><b>" + esc(t.nome) + "</b></div>";
+  }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias");
+  var alta = emAlta(12);
+  if (alta.length) h += secao("⭐ Em alta no Pipocou", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados");
+  var favs = todosOsFilmes().filter(function (f) { return favoritos[chave(f)]; }).slice(0, 12);
+  if (favs.length) h += secao("♥ Sua lista", favs.map(poster).join("") + '<div class="hf hp mais" data-h="favoritos">Ver todos ›</div>');
+  FILEIRAS.forEach(function (id) {
+    var t = temaPorId(id); if (!t) return;
+    var fs = filmesDoTema(t).slice(0, 12); if (!fs.length) return;
+    h += secao(esc(t.icone || "") + " " + esc(t.nome), fs.map(poster).join("") + '<div class="hf hp mais" data-t="' + esc(t.id) + '">Ver todos ›</div>');
+  });
+  alvo.innerHTML = h;
+  var hfs = Array.prototype.slice.call(alvo.querySelectorAll(".hf"));
+  hfs.forEach(function (e) {
+    if (e.getAttribute("data-f") != null) e.filme = homeF[+e.getAttribute("data-f")];
+    if (e.getAttribute("data-t")) e.tema = e.getAttribute("data-t");
+    if (e.getAttribute("data-h")) e.hacao = e.getAttribute("data-h");
+  });
+  heroMostrar();
+  marcarAtivos();
+  if (cel) {
+    hfs.forEach(function (e) { e.onclick = function () { if (modo === "grade" && !sorteando) okHomeCel(e); }; });
+    var hb = alvo.querySelector(".hero"), x0 = null;          // arrastar o destaque para os lados troca o filme
+    if (hb) {
+      hb.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+      hb.addEventListener("touchend", function (ev) {
+        if (x0 == null) return; var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) okHome({ hacao: dx < 0 ? "prox" : "ant" });
+      }, { passive: true });
+    }
+    itens = []; return;
+  }
+  el("homeIn").style.transform = "translateY(" + (-homeY) + "px)";
+  itens = hfs.concat(botoesVisiveis());
+  itens.forEach(function (it, k) {
+    it.onclick = function () { if (modo === "grade") { focar(k); ok(); } };
+    it.onmouseenter = function () { if (modo === "grade" && !sorteando) focar(k); };
+  });
+  focar(Math.min(foco, itens.length - 1));
+}
+function okHomeCel(e) {
+  if (e.hacao) return okHome(e);
+  if (e.filme) return abrirJanelaFilme(e.filme, "", true);
+  if (e.tema) { temaAtual = e.tema; gravar("tema", temaAtual); filtro = "todos"; irPara("tema"); }
+}
+function okHome(it) {
+  var f = heroLista[heroI], a = it.hacao;
+  if (a === "ver" && f) return abrirJanelaFilme(f, "👑 Em destaque no Pipocou!", true);
+  if (a === "fav" && f) {
+    var k = chave(f); if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now(); gravar("favoritos", favoritos);
+    aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> está na sua lista" : "Tirado da sua lista", 2200); montarGrade(); return;
+  }
+  if (a === "ant" || a === "prox") { heroI = (heroI + (a === "prox" ? 1 : -1) + heroLista.length) % heroLista.length; heroMostrar(); return; }
+  if (a === "cats") return abrirCategorias();
+  if (a === "emalta" || a === "favoritos") { filtro = a; irPara("tema"); }
+}
+function heroMostrar() {
+  var box = document.querySelector((cel ? "#cHome" : "#homeIn") + " .hero"), f = heroLista[heroI];
+  if (!box || !f) return;
+  var bg = box.querySelector(".bg");
+  bg.style.backgroundImage = "url('" + url(f.fundo || f.capa) + "')"; bg.classList.toggle("blur", !f.fundo);
+  box.querySelector("h1").textContent = f.nome;
+  box.querySelector(".mt").innerHTML = (f.ano ? "<span>" + esc(f.ano) + "</span>" : "") + (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
+    logoHtml(info(f)) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + (notas[chave(f)] ? "<span>🍿 " + fmtNota(notas[chave(f)].n) + "</span>" : "");
+  box.querySelector("p").textContent = f.sinopse || "";
+  box.querySelector(".fav").textContent = favoritos[chave(f)] ? "♥ Na sua lista" : "♡ Minha lista";
+  box.querySelector(".dots").innerHTML = heroLista.map(function (x, i) { return "<i" + (i === heroI ? ' class="on"' : "") + "></i>"; }).join("");
+}
+setInterval(function () {                                  // o destaque gira sozinho, menos quando o foco está nele
+  if (vista !== "inicio" || filtro !== "todos" || modo !== "grade" || sorteando || heroLista.length < 2) return;
+  var it = itens[foco]; if (it && it.closest && it.closest(".hero")) return;
+  heroI = (heroI + 1) % heroLista.length; heroMostrar();
+}, 9000);
+function ajustarHome(it) {
+  var sec = it.closest(".hsec"), inn = el("homeIn"), H = el("home").clientHeight, secs = Array.prototype.slice.call(inn.children);
+  var idx = secs.indexOf(sec), alvo = idx <= 1 ? 0 : sec.offsetTop - 210;
+  homeY = Math.max(0, Math.min(alvo, inn.offsetHeight - H + 20));
+  inn.style.transform = "translateY(" + (-homeY) + "px)";
+  var tr = it.parentNode;
+  if (tr && tr.classList.contains("trilho")) {
+    var ox = +(tr.getAttribute("data-ox") || 0), vis = tr.parentNode.clientWidth, L = it.offsetLeft, R = L + it.offsetWidth;
+    if (R - ox > vis - 24) ox = R - vis + 24;
+    if (L - ox < 12) ox = Math.max(0, L - 12);
+    tr.setAttribute("data-ox", ox); tr.style.transform = "translateX(" + (-ox) + "px)";
+  }
+}
 // ---------- Pipocômetro e Depois da Pipoca (por enquanto ficam neste aparelho) ----------
 var notas = ler("notas", {}), opinioes = ler("opinioes", {});   // { chave: { n: 9.2, d: data } }  /  { chave: { t: texto, sp: spoiler, d: data } }
 function fmtNota(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(".", ","); }
@@ -751,12 +1035,11 @@ function posicao(div, r) { div.style.cssText = "left:" + r.x + "px;top:" + r.y +
 function montarBotoes() {
   var cx = el("botoes"); cx.innerHTML = "";
   var s = document.createElement("div"); s.id = "sortear"; s.className = "botao"; s.acao = "sortear";
-  s.innerHTML = icone("sortear") + "<span>Sortear</span><small>filme não assistido</small>";
+  s.innerHTML = icone("sortear") + "<div><span>Sorteio de filme</span><small>Não sabe o que assistir?</small></div>";
   posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
-    var d = document.createElement("div"); d.className = "botao menu"; d.acao = m.acao;
-    if (m.acao === "conta") d.className += " conta";
-    d.innerHTML = icone(m.acao) + "<span>" + esc(rotulo(m.acao)) + "</span>";
+    var d = document.createElement("div"); d.className = "botao menu " + (m.cls || ""); d.acao = m.acao;
+    d.innerHTML = icone(m.acao) + "<span>" + esc(m.rot || rotulo(m.acao)) + "</span>";
     posicao(d, m); cx.appendChild(d);
   });
 }
@@ -774,7 +1057,7 @@ function montarAbasCel() {
       if (sorteando) return;
       var id = d.getAttribute("data-tema");
       if (id === temaAtual && temaObj().local) return abrirRenomear(temaObj());
-      temaAtual = id; gravar("tema", temaAtual); filtro = "todos";
+      temaAtual = id; gravar("tema", temaAtual); filtro = "todos"; vista = "tema";
       montarAbas(); montarGrade();
     };
   });
@@ -784,7 +1067,7 @@ function montarAbasCel() {
 function montarAbas() {
   if (cel) return montarAbasCel();
   var a = layout.abas, cx = el("abas"), t = temaObj();
-  cx.style.cssText = "left:" + a.x + "px;top:" + a.y + "px;width:" + a.w + "px;height:" + a.h + "px";
+  cx.style.cssText = "left:" + a.x + "px;top:" + a.y + "px;width:" + a.w + "px;height:" + a.h + "px" + (vista === "inicio" && filtro === "todos" ? ";display:none" : "");
   cx.className = temas.length > 5 ? "muitas" : "";
   cx.innerHTML = temas.length < 2 ? "" : temas.map(function (t) {
     return '<div class="aba' + (t.id === temaAtual ? " ativa" : "") + '" data-tema="' + esc(t.id) + '">' +
@@ -865,24 +1148,7 @@ function montarGradeCel() {
     vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme e marque ♥ Favoritar."
       : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
-  var filtros = [["conta", rotulo("conta")], ["buscar", "Buscar"], ["categorias", "Categorias"], ["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"],
-    ["notas", "Minhas notas"], ["trocar", "Trocar filmes"], ["adicionar", "Adicionar"], ["ajuda", "Como usar"]];
-  el("cFiltros").innerHTML = filtros.map(function (b) {
-    return '<div class="chip' + (b[0] === filtro ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
-  }).join("");
-  Array.prototype.forEach.call(el("cFiltros").children, function (d) {
-    d.onclick = function () {
-      if (sorteando) return;
-      var a = d.getAttribute("data-acao");
-      if (a === "adicionar") return abrirAdicionar();
-      if (a === "ajuda") return abrirTutorial();
-      if (a === "trocar") return trocarFilmes();
-      if (a === "buscar") return abrirBusca("");
-      if (a === "categorias") return abrirCategorias();
-      if (a === "conta") return abrirConta();
-      filtro = a; montarGrade();
-    };
-  });
+  montarChipsCel();
   itens = Array.prototype.slice.call(document.querySelectorAll("#cGrade .ccard"));
   itens.forEach(function (c, i) {
     c.filme = visiveis[i];
@@ -891,7 +1157,10 @@ function montarGradeCel() {
   foco = Math.min(foco, Math.max(0, itens.length - 1));
 }
 function montarGrade() {
-  todos = filtro === "todos" ? filmesDoTema(temaObj()) : todosOsFilmes();
+  if (vista === "inicio" && filtro === "todos") return montarHome();
+  if (cel) { el("cHome").style.display = "none"; el("cAbas").style.display = ""; el("cGrade").style.display = ""; }
+  else { el("home").style.display = "none"; el("detalhe").style.display = ""; el("filmes").style.display = ""; }
+  todos = filtro === "todos" ? filmesDoTema(temaObj()) : filtro === "emalta" ? emAlta(24) : todosOsFilmes();
   visiveis = todos.filter(function (f) {
     return filtro === "favoritos" ? favoritos[chave(f)] : filtro === "assistidos" ? assistidos[chave(f)] : filtro === "notas" ? notas[chave(f)] : true;
   });
@@ -924,13 +1193,11 @@ function montarGrade() {
     vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Escolha um filme e marque ♥ Favoritar."
       : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
-  Array.prototype.forEach.call(document.querySelectorAll("#botoes .botao"), function (b) {
-    b.classList.toggle("ativo", b.acao === filtro);
-  });
+  marcarAtivos();
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   cards.forEach(function (c, i) { c.filme = visiveis[i]; });
   var focado = itens[foco];
-  itens = cards.concat(Array.prototype.slice.call(document.querySelectorAll("#botoes .botao")),
+  itens = cards.concat(botoesVisiveis(),
                        Array.prototype.slice.call(document.querySelectorAll("#abas .aba")));
   itens.forEach(function (it, k) {
     it.onclick = function () { if (modo === "grade") { focar(k); ok(); } };
@@ -942,7 +1209,7 @@ function montarGrade() {
 }
 
 function rolarAba(d, suave) {        // deixa a aba escolhida no meio da fileira
-  var cx = el("abas"); if (!cx || cx.className.indexOf("rola") < 0) return;
+  var cx = el("abas"); if (!cx || cx.className.indexOf("rola") < 0 || !d.classList.contains("aba")) return;
   var alvo = Math.max(0, Math.min(d.offsetLeft - (cx.clientWidth - d.offsetWidth) / 2, cx.scrollWidth - cx.clientWidth));
   if (suave && cx.scrollTo) try { cx.scrollTo({ left: alvo, behavior: "smooth" }); return; } catch (e) {}
   cx.scrollLeft = alvo;
@@ -952,6 +1219,7 @@ function focar(i) {
   foco = Math.max(0, Math.min(i, itens.length - 1));
   itens.forEach(function (it, k) { it.classList.toggle("foco", k === foco); });
   if (!cel && itens[foco].tema) rolarAba(itens[foco], true);
+  if (!cel && vista === "inicio" && el("home").contains(itens[foco])) ajustarHome(itens[foco]);
   if (cel) {                                  // no celular, o sorteio rola a página até o filme da vez
     if (sorteando && itens[foco].scrollIntoView) try { itens[foco].scrollIntoView({ block: "nearest" }); } catch (e) {}
     return;
@@ -960,7 +1228,7 @@ function focar(i) {
 }
 function mostrarDetalhe() {
   var d = layout.detalhe, box = el("detalhe"), it = itens[foco];
-  box.style.cssText = "left:" + d.x + "px;top:" + d.y + "px;width:" + d.w + "px;height:" + d.h + "px";
+  box.style.cssText = "left:" + d.x + "px;top:" + d.y + "px;width:" + d.w + "px;height:" + d.h + "px" + (vista === "inicio" && filtro === "todos" ? ";display:none" : "");
   if (it && it.filme) {
     var f = it.filme, s = info(f);
     box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + "</span>" : "") +
@@ -981,6 +1249,8 @@ function mostrarDetalhe() {
       ajuda: "Mostra um tutorial rápido de como usar",
       trocar: "Troca os filmes desta aba por outros que você ainda não assistiu",
       buscar: "Procura qualquer filme do catálogo pelo nome",
+      inicio: "Destaques, categorias e fileiras de filmes", lancamentos: "Filmes que chegaram aos streamings no último mês",
+      emalta: "Os lançamentos mais bem avaliados do momento",
       conta: usuario ? "Sua conta: perfil, sair e conectar outra TV" : "Entre com o celular para guardar notas e listas em qualquer aparelho",
       categorias: "Todas as abas organizadas: Em alta, Gêneros e Especiais",
       notas: "Os filmes que você avaliou no Pipocômetro, da maior nota para a menor" }[it && it.acao] || "";
@@ -1009,8 +1279,12 @@ function aviso(html, ms) {
 // ---------- ações ----------
 function ok() {
   var it = itens[foco]; if (!it || sorteando) return;
-  if (it.filme) return abrirJanelaFilme(it.filme, "");
+  if (it.hacao) return okHome(it);
+  if (it.filme) return abrirJanelaFilme(it.filme, "", vista === "inicio" && filtro === "todos");
   if (it.acao === "sortear") return sortear();
+  if (it.acao === "inicio") return irPara("inicio");
+  if (it.acao === "lancamentos") { temaAtual = "lancamentos"; gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
+  if (it.acao === "emalta") { filtro = "emalta"; return irPara("tema"); }
   if (it.acao === "adicionar") return abrirAdicionar();
   if (it.acao === "ajuda") return abrirTutorial();
   if (it.acao === "trocar") return trocarFilmes();
@@ -1020,10 +1294,9 @@ function ok() {
   if (it.tema) {
     if (it.tema === temaAtual && temaObj().local) return abrirRenomear(temaObj());
     temaAtual = it.tema; gravar("tema", temaAtual); filtro = "todos";
-    montarAbas(); montarGrade();
-    return;
+    return irPara("tema");
   }
-  if (NOME_FILTRO[it.acao]) { filtro = it.acao; montarGrade(); aviso("Mostrando: <b>" + NOME_FILTRO[filtro] + "</b>" + (cel ? "" : " · Voltar para sair"), 2500); }
+  if (NOME_FILTRO[it.acao]) { filtro = it.acao; vista = "tema"; foco = 0; montarAbas(); montarGrade(); aviso("Mostrando: <b>" + NOME_FILTRO[filtro] + "</b>" + (cel ? "" : " · Voltar para sair"), 2500); }
 }
 
 function assistir(f) {
@@ -1205,7 +1478,7 @@ function marcarJanela() { jItens.forEach(function (it, k) { it.classList.toggle(
 function abrirTutorial() {
   var tv = !cel, j = el("jInfo");
   var passos = [
-    ["abas", "Escolha um <b>tema</b> nas abas lá em cima" + (tv ? " (seta para cima)" : "") + " ou em <b>Categorias</b> (Em alta, Gêneros, Especiais). <b>Buscar</b> acha um filme pelo nome."],
+    ["abas", "No <b>Início</b>: destaques, categorias e fileiras de filmes. Abra uma <b>categoria</b> para ver todos os filmes dela. <b>Buscar</b> acha um filme pelo nome."],
     ["play", (tv ? "Escolha um filme e aperte <b>OK</b>" : "<b>Toque</b> num filme") + " → <b>Assistir agora</b> abre o filme direto no streaming."],
     ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu. Já viu quase tudo? <b>Trocar filmes</b> traz outra seleção."],
     ["notas", "Viu o filme? Dê sua nota no <b>🍿 Pipocômetro</b> (0 a 10, com decimal, tipo 9,2) e escreva no <b>Depois da Pipoca</b> o que achou. Tudo fica em <b>Minhas notas</b>."],
@@ -1337,6 +1610,7 @@ function abrirCategorias() {
     if (tm) { temaAtual = tm; gravar("tema", temaAtual); filtro = "todos"; }
     else if (fl) filtro = fl;
     else return;
+    vista = "tema";
     foco = 0; montarAbas(); montarGrade(); if (!cel) focar(0);
     if (fl) aviso("Mostrando: <b>" + NOME_FILTRO[fl] + "</b>" + (cel ? "" : " · Voltar para sair"), 2500);
   };
@@ -1425,7 +1699,7 @@ function abrirOpiniao(f) {
 
 // ---------- sortear ----------
 function sortear() {
-  if (filtro === "assistidos") { filtro = "todos"; montarGrade(); }   // sorteio nunca usa a lista de assistidos
+  if (vista === "inicio" || filtro === "assistidos") { filtro = "todos"; vista = "tema"; foco = 0; montarAbas(); montarGrade(); }   // sorteio nunca usa a lista de assistidos
   // regra: filmes marcados como já assistidos nunca entram no sorteio
   var cards = itens.filter(function (it) { return it.filme && !assistidos[chave(it.filme)]; }), n = cards.length;
   if (!n) { aviso("Você já assistiu todos os filmes desta lista! 🎉", 3500); return; }
@@ -1449,7 +1723,7 @@ function sortear() {
 window.voltar = function () {
   if (sorteando) return "1";
   if (modo !== "grade") { if (voltarA) { var v = voltarA; voltarA = null; v(); } else fecharJanela(); return "1"; }
-  if (filtro !== "todos") { filtro = "todos"; montarGrade(); return "1"; }
+  if (filtro !== "todos" || vista !== "inicio") { filtro = "todos"; irPara("inicio"); return "1"; }
   return "0";
 };
 document.addEventListener("keydown", function (e) {
