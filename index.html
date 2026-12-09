@@ -505,6 +505,11 @@
   .ccard.visto .poster { filter: saturate(.5) brightness(.7); }
   .ccard:active { transform: scale(.97); }
   .ccard.sorteando { transform: scale(1.06); z-index: 2; }
+  .sroleta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0 6px; }
+  .sroleta i { width: 260px; aspect-ratio: 2 / 3; border-radius: 16px; background: #2A063D center / cover no-repeat; border: 3px solid #FFC62A;
+    box-shadow: 0 0 0 2px rgba(255, 198, 42, .3), 0 0 34px 8px rgba(255, 198, 42, .45); }
+  .sroleta b { font-size: 26px; font-weight: 900; text-align: center; min-height: 34px; }
+  html.cel .sroleta i { width: 180px; } html.cel .sroleta b { font-size: 18px; min-height: 26px; }
   .ccard.sorteando .poster { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px 6px rgba(255, 198, 42, .7); }
   #cVazio { display: none; padding: 50px 10px; text-align: center; font-size: 16px; font-weight: 600; opacity: .75; line-height: 1.6; }
   html.cel #veu { position: fixed; }
@@ -2091,7 +2096,8 @@ function marcarJanela() {
   jItens.forEach(function (it, k) { it.classList.toggle("foco", k === jFoco); });
   var it = jItens[jFoco], j = it && it.closest && it.closest("#jInfo");          // janela alta (Categorias na TV): rola até o foco
   if (j && j.scrollHeight > j.clientHeight + 4) {
-    var t = it.offsetTop, b = t + it.offsetHeight;
+    var rj = j.getBoundingClientRect(), ri = it.getBoundingClientRect();   // posição real dentro da janela (offsetTop erra dentro de um post com position:relative)
+    var t = ri.top - rj.top + j.scrollTop, b = t + ri.height;
     if (t - 60 < j.scrollTop) j.scrollTop = t < 320 ? 0 : t - 60; else if (b + 30 > j.scrollTop + j.clientHeight) j.scrollTop = b + 30 - j.clientHeight;
   }
 }
@@ -2952,8 +2958,36 @@ function abrirOpiniao(f) {
 }
 
 // ---------- sortear ----------
+function acaso(n) {                         // número aleatório forte (crypto), sem viés de módulo
+  var c = window.crypto || window.msCrypto;
+  if (!c || !c.getRandomValues) return Math.floor(Math.random() * n);
+  var max = Math.floor(4294967296 / n) * n, u = new Uint32Array(1);
+  do c.getRandomValues(u); while (u[0] >= max);
+  return u[0] % n;
+}
+function sortearTudo() {                     // Início: sorteia entre TODOS os filmes do site (menos os já assistidos e os últimos sorteados)
+  var todosF = todosOsFilmes().filter(function (f) { return !assistidos[chave(f)]; });
+  if (!todosF.length) { aviso("Você já assistiu todos os filmes do Pipocou! 🎉", 3500); return; }
+  var recentes = ler("ultimosSorteados", []), pool = todosF.filter(function (f) { return recentes.indexOf(chave(f)) < 0; });
+  if (pool.length < 5) pool = todosF;
+  var escolhido = pool[acaso(pool.length)];
+  recentes.unshift(chave(escolhido)); try { localStorage.setItem("ultimosSorteados", JSON.stringify(recentes.slice(0, Math.min(40, Math.floor(todosF.length / 3))))); } catch (e) {}
+  var j = el("jInfo");
+  j.innerHTML = '<h2>🎲 Sorteando entre ' + todosF.length + ' filmes…</h2><div class="sroleta"><i id="srCapa"></i><b id="srNome"></b></div>';
+  abrirJanela(j, [], 0, "info");
+  sorteando = true;
+  var passos = 24 + acaso(8), k = 0;
+  (function passo() {
+    var f = k === passos - 1 ? escolhido : todosF[acaso(todosF.length)];
+    el("srCapa").style.backgroundImage = f.capa ? 'url("' + url(f.capa) + '")' : ""; el("srNome").textContent = f.nome;
+    k++;
+    if (k < passos) setTimeout(passo, 45 + Math.pow(k / passos, 3) * 400);
+    else setTimeout(function () { sorteando = false; abrirJanelaFilme(escolhido, "🎲 O filme sorteado é"); }, 650);
+  })();
+}
 function sortear() {
-  if (vista === "inicio" || filtro === "assistidos") { filtro = "todos"; vista = "tema"; foco = 0; montarAbas(); montarGrade(); }   // sorteio nunca usa a lista de assistidos
+  if (vista === "inicio" && filtro === "todos") return sortearTudo();
+  if (filtro === "assistidos") { filtro = "todos"; vista = "tema"; foco = 0; montarAbas(); montarGrade(); }   // sorteio nunca usa a lista de assistidos
   // regra: filmes marcados como já assistidos nunca entram no sorteio
   var cards = itens.filter(function (it) { return it.filme && !assistidos[chave(it.filme)]; }), n = cards.length;
   if (!n) { aviso("Você já assistiu todos os filmes desta lista! 🎉", 3500); return; }
