@@ -8,6 +8,7 @@ on:
       - "capas/**"
       - "tema/**"
       - "img/**"
+      - "avatares/**"
       - "index.html"
       - "arte/**"
       - "*.md"
