@@ -348,11 +348,11 @@
   .botao.tham { z-index: 23; justify-content: center; padding: 0; gap: 0; background: rgba(20, 3, 30, .55); border-radius: 18px; }
   .botao.tham span { display: none; }
   .botao.tham svg { width: 30px; height: 30px; }
-  #cMenu, #cBusca, #cPerfil { width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1.5px solid rgba(255, 244, 230, .25);
+  #cMenu, #cSino, #cPerfil { width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1.5px solid rgba(255, 244, 230, .25);
     background: rgba(20, 3, 30, .6); color: #FFF4E6; display: none; align-items: center; justify-content: center; padding: 0; z-index: 3; }
   #cMenu svg { width: 24px; height: 24px; }
-  html.cel #cMenu, html.cel #cBusca, html.cel #cPerfil { display: flex; }
-  #cMenu, #cBusca, #cPerfil { border-radius: 50%; }
+  html.cel #cMenu, html.cel #cSino, html.cel #cPerfil { display: flex; }
+  #cMenu, #cSino, #cPerfil { border-radius: 50%; }
   #cPerfil.on { border-color: #FFC62A; color: #FFC62A; }
   #cTopo { display: none; }
   html.cel #cTopo { display: grid; grid-template-columns: 1fr 168px 1fr; align-items: center; position: sticky; top: 0; z-index: 24; margin: 0 -22px 16px;
@@ -585,56 +585,97 @@
     padding: 12px 20px; border-width: 1.5px; border-radius: 14px; }
   #versao { position: fixed; right: 8px; bottom: 4px; font-size: 11px; opacity: .3; }
 
-  /* ---------- Depois da Pipoca (feed social) ---------- */
+  /* ---------- Clube Pipoca (comunidade) ---------- */
   #jInfo.social { padding-bottom: 26px; }
-  #jInfo.social .stopo { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
-  #jInfo.social .stopo h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
-  #jInfo.social .stopo h2 .ic { width: 36px; height: 36px; }
-  #jInfo.social .sacoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
-  #jInfo.social .sacoes .opcao, #jInfo.social .sabas .opcao { margin: 0; font-size: 20px; padding: 9px 18px; display: flex; align-items: center; gap: 8px; }
+  #jInfo.social h2 .ic { width: 34px; height: 34px; vertical-align: -6px; }
   #jInfo.social .opcao.sg { background: #FFC62A; color: #2A063D; }
-  #jInfo.social .opcao .av, #jInfo.social .av0 { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; display: inline-flex; align-items: center;
-    justify-content: center; font-size: 18px; background: rgba(255, 244, 230, .1); }
-  #jInfo.social .sabas { display: flex; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 198, 42, .2); padding-bottom: 12px; }
-  #jInfo.social .sabas .opcao.atual { border-color: #FFC62A; color: #FFC62A; }
-  html:not(.cel) #jInfo.social .sabas .opcao.atual.foco { color: #2A063D; }
-  #jInfo.social .feed { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-bottom: 16px; }
-  #jInfo.social .post { width: 100%; max-width: 560px; background: rgba(255, 244, 230, .05); border: 1px solid rgba(255, 198, 42, .18); border-radius: 18px; overflow: hidden; }
-  #jInfo.social .pcab { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border-radius: 0; background: transparent; font-size: 19px; }
-  #jInfo.social .pcab span { display: flex; flex-direction: column; line-height: 1.15; }
+  #jInfo.social .opcao .av, #jInfo.social .av0 { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 20px; background: rgba(255, 244, 230, .1); }
+  #jInfo.social .cban { position: relative; display: flex; align-items: center; gap: 18px; min-height: 170px; margin: -8px -8px 14px; padding: 10px 18px; border-radius: 18px;
+    background: #1C0429 right center / auto 100% no-repeat; overflow: hidden; }
+  #jInfo.social .cban:before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1C0429 40%, rgba(28, 4, 41, .75) 58%, rgba(28, 4, 41, 0) 78%); }
+  #jInfo.social .cban > * { position: relative; }
+  #jInfo.social .cban img { width: 120px; height: 106px; object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  #jInfo.social .cban h2 { font-size: 54px; line-height: 1; color: #FFF4E6; margin: 0 0 8px; letter-spacing: -1px; }
+  #jInfo.social .cban h2 em { font-style: normal; color: #FFC62A; }
+  #jInfo.social .cban p { font-size: 19px; opacity: .9; max-width: 430px; }
+  #jInfo.social .cabas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  #jInfo.social .cabas .opcao { margin: 0; font-size: 18px; padding: 9px 16px; display: flex; align-items: center; gap: 8px; border: 1.5px solid rgba(255, 244, 230, .14);
+    background: rgba(255, 244, 230, .05); position: relative; }
+  #jInfo.social .cabas .opcao .ic { width: 22px; height: 22px; }
+  #jInfo.social .cabas .opcao .av { width: 26px; height: 26px; font-size: 14px; }
+  #jInfo.social .cabas .opcao.atual { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
+  #jInfo.social .dot { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: #FF3B5C; color: #fff; font-style: normal;
+    font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
+  #jInfo.social .cgrid { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: start; }
+  #jInfo.social .cmeio.so { max-width: 760px; }
+  #jInfo.social .comp { display: grid; grid-template-columns: 52px 1fr; gap: 12px 14px; align-items: center; padding: 16px; margin-bottom: 18px; border-radius: 18px;
+    background: rgba(255, 244, 230, .05); border: 1px solid rgba(255, 198, 42, .22); }
+  #jInfo.social .comp > .av, #jInfo.social .comp > .av0 { width: 52px; height: 52px; border: 2px solid #FFC62A; }
+  #jInfo.social .cpens { margin: 0; font-size: 19px; font-weight: 500; opacity: .85; border-radius: 26px; padding: 12px 20px; border: 1.5px solid rgba(255, 244, 230, .18); }
+  #jInfo.social .cbts { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #jInfo.social .cbts .opcao { margin: 0; font-size: 17px; padding: 8px 14px; background: transparent; }
+  #jInfo.social .cbts .opcao.sg { margin-left: auto; padding: 9px 24px; background: #FFC62A; }
+  #jInfo.social .feed { display: flex; flex-direction: column; gap: 18px; margin-bottom: 16px; }
+  #jInfo.social .post { width: 100%; background: rgba(255, 244, 230, .05); border: 1px solid rgba(255, 198, 42, .18); border-radius: 18px; overflow: hidden; padding-bottom: 4px; }
+  #jInfo.social .pcab { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; border-radius: 0; background: transparent; font-size: 19px; }
+  #jInfo.social .pcab span { display: flex; flex-direction: column; line-height: 1.2; }
   #jInfo.social .pcab small { font-size: 14px; opacity: .6; font-weight: 600; }
-  #jInfo.social .pcab.foco { background: #FFC62A; }
-  #jInfo.social .pimg { width: 100%; background: #14031E center / cover no-repeat; }
-  #jInfo.social .pimg.foto { aspect-ratio: 4 / 5; }
-  #jInfo.social .pimg.capa { height: 300px; background-size: contain; }
+  #jInfo.social .pimg { margin: 4px 16px 8px; border-radius: 14px; aspect-ratio: 4 / 5; max-height: 560px; background: #14031E center / cover no-repeat; }
   #jInfo.social .pimg.sp { filter: blur(18px) brightness(.7); }
-  #jInfo.social .pfil { padding: 12px 16px 4px; font-size: 19px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  #jInfo.social .pnota { background: #FFC62A; color: #2A063D; border-radius: 10px; padding: 2px 9px; font-weight: 800; font-size: 16px; }
-  #jInfo.social .ptxt { padding: 4px 16px 6px; font-size: 18px; line-height: 1.4; opacity: .92; white-space: pre-wrap; word-break: break-word; }
-  #jInfo.social .pacs { display: flex; gap: 8px; padding: 8px 12px 12px; }
-  #jInfo.social .pacs .opcao { margin: 0; font-size: 17px; padding: 7px 14px; }
+  #jInfo.social .ptxt { padding: 2px 16px 10px; font-size: 19px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  #jInfo.social .tag { color: #FFC62A; font-weight: 700; }
+  #jInfo.social .pfilme { display: flex; align-items: center; gap: 14px; margin: 2px 16px 8px; padding: 0 14px 0 0; border-radius: 14px; overflow: hidden;
+    background: rgba(255, 244, 230, .06); border: 1px solid rgba(255, 244, 230, .1); font-size: 19px; }
+  #jInfo.social .pfilme i { width: 120px; height: 82px; flex: none; background: #2A063D center 25% / cover no-repeat; }
+  #jInfo.social .pfilme span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+  #jInfo.social .pfilme span.pnota { flex: none; display: block; }
+  #jInfo.social .pfilme small { font-size: 14px; opacity: .65; font-weight: 600; }
+  #jInfo.social .pnota { flex: none; border: 2px solid #FFC62A; color: #FFC62A; border-radius: 14px; padding: 3px 12px; font-weight: 900; font-size: 20px; background: rgba(255, 198, 42, .08); }
+  #jInfo.social .pacs { display: flex; gap: 6px; padding: 4px 10px 8px; flex-wrap: wrap; }
+  #jInfo.social .pacs .opcao { margin: 0; font-size: 16px; padding: 7px 13px; background: transparent; }
+  #jInfo.social .cbox { padding: 16px; border-radius: 18px; background: rgba(255, 244, 230, .05); border: 1px solid rgba(255, 198, 42, .22); margin-bottom: 16px; }
+  #jInfo.social .cbox h3 { font-size: 20px; margin-bottom: 10px; }
+  #jInfo.social .cpes { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  #jInfo.social .cpes .pcab { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 12px; font-size: 17px; }
+  #jInfo.social .cpes .pcab b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #jInfo.social .cpes .opcao:not(.pcab) { margin: 0; flex: none; font-size: 15px; padding: 7px 12px; }
+  #jInfo.social .ctop { display: flex; align-items: center; margin: 0 0 4px; padding: 8px 10px; background: transparent; border-bottom: 1px solid rgba(255, 244, 230, .08); border-radius: 10px; }
+  #jInfo.social .ctop span { flex: 1; display: flex; flex-direction: column; } #jInfo.social .ctop b { color: #FFF4E6; font-size: 18px; }
+  #jInfo.social .ctop small { font-size: 13px; opacity: .6; font-weight: 600; } #jInfo.social .ctop i { font-style: normal; opacity: .6; font-size: 22px; }
+  #jInfo.social .vt { margin: 6px 0 0; font-size: 15px; padding: 6px 10px; color: #FFC62A; background: transparent; text-align: right; }
+  #jInfo.social .ctopo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 30px; color: #FFC62A; }
+  #jInfo.social .ctopo .opcao { margin: 0; font-size: 16px; padding: 7px 14px; }
   #jInfo.social .svazio { text-align: center; opacity: .8; font-size: 20px; line-height: 1.5; padding: 36px 10px; }
   #jInfo.social .svazio.pq { padding: 14px; font-size: 17px; }
-  #jInfo.social .coms { margin: 14px auto 10px; max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+  #jInfo.social .res .nada { margin: 6px 0; }
+  #jInfo.social .coms { margin: 14px auto 10px; display: flex; flex-direction: column; gap: 10px; }
   #jInfo.social .com { display: flex; align-items: flex-start; gap: 10px; font-size: 17px; line-height: 1.35; }
   #jInfo.social .com > div:nth-child(2) { flex: 1; word-break: break-word; }
   #jInfo.social .com small { display: block; font-size: 13px; opacity: .55; }
   #jInfo.social .com .xc { margin: 0; padding: 2px 10px; font-size: 15px; }
+  #jInfo.social .avi { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; border-radius: 14px; }
+  #jInfo.social .avi.novo { background: rgba(255, 198, 42, .08); }
+  #jInfo.social .avi .pcab { flex: 1; min-width: 0; border-radius: 12px; font-size: 17px; }
+  #jInfo.social .avi .pcab span { display: block; font-weight: 500; } #jInfo.social .avi .pcab b { font-weight: 800; } #jInfo.social .avi .pcab small { display: block; }
+  #jInfo.social .avi .opcao:not(.pcab) { margin: 0; font-size: 15px; padding: 7px 12px; }
   #jInfo.social .pcabg { display: flex; align-items: center; gap: 22px; margin-bottom: 8px; }
   #jInfo.social .pcabg > .av, #jInfo.social .pcabg > .av0 { width: 110px; height: 110px; font-size: 54px; border: 3px solid #FFC62A; border-radius: 50%; object-fit: cover; }
   #jInfo.social .pcabg h2 { margin: 0; }
   #jInfo.social .pnome { opacity: .8; font-size: 18px; margin-top: 2px; }
   #jInfo.social .pnum { display: flex; gap: 22px; font-size: 18px; margin-top: 8px; }
   #jInfo.social .pnum b { color: #FFC62A; font-size: 22px; }
+  #jInfo.social .sacoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; }
+  #jInfo.social .sacoes .opcao { margin: 0; font-size: 19px; padding: 9px 18px; }
   #jInfo.social .grp { font-size: 19px; }
   #jInfo.social .pgrade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
   #jInfo.social .pgt { margin: 0; aspect-ratio: 4 / 5; border-radius: 12px; padding: 8px; background: #2A063D center / cover no-repeat; position: relative;
     display: flex; align-items: flex-end; justify-content: space-between; font-size: 15px; }
-  #jInfo.social .pgt .pnota { position: absolute; right: 6px; top: 6px; font-size: 13px; }
+  #jInfo.social .pgt .pnota { position: absolute; right: 6px; top: 6px; font-size: 13px; padding: 1px 7px; background: #FFC62A; color: #2A063D; border: 0; }
   #jInfo.social .ped { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   #jInfo.social .ped .pcab { flex: 1; border-radius: 12px; background: rgba(255, 244, 230, .06); }
   #jInfo.social .ped .opcao:not(.pcab) { margin: 0; font-size: 17px; padding: 8px 14px; }
-  #jInfo.social .pes { border-radius: 14px; background: rgba(255, 244, 230, .06); margin: 0; }
   #jInfo.social .pfsel { display: flex; align-items: center; gap: 14px; }
   #jInfo.social .pfsel i { width: 54px; height: 80px; border-radius: 8px; background: #2A063D center / cover; flex: none; }
   #jInfo.social .pfsel span { display: flex; flex-direction: column; } #jInfo.social .pfsel small { font-size: 15px; opacity: .65; }
@@ -642,30 +683,57 @@
   #jInfo.social .pfoto img { width: 90px; height: 112px; object-fit: cover; border-radius: 10px; }
   #jInfo.social .spt { font-size: 18px; margin: 8px 0 14px; }
   #jInfo.social .pl { font-size: 18px; font-weight: 700; margin: 10px 0 6px; opacity: .85; }
-  html.cel #jInfo.social { top: 0; left: 0; transform: none; width: 100vw !important; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0;
-    padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); }
-  html.cel #jInfo.social .stopo h2 .ic { width: 26px; height: 26px; }
-  html.cel #jInfo.social .sacoes { gap: 6px; margin: 4px 0 10px; }
-  html.cel #jInfo.social .sacoes .opcao, html.cel #jInfo.social .sabas .opcao { font-size: 13.5px; padding: 8px 11px; gap: 6px; }
-  html.cel #jInfo.social .opcao .av, html.cel #jInfo.social .av0 { width: 26px; height: 26px; font-size: 14px; }
-  html.cel #jInfo.social .sabas { margin-bottom: 12px; padding-bottom: 10px; }
-  html.cel #jInfo.social .sabas .opcao { flex: 1; justify-content: center; }
-  html.cel #jInfo.social .feed { gap: 14px; margin: 0 -14px 12px; }
-  html.cel #jInfo.social .post { border-radius: 0; border-left: 0; border-right: 0; }
-  html.cel #jInfo.social .pcab { font-size: 14px; padding: 9px 12px; } html.cel #jInfo.social .pcab small { font-size: 11.5px; }
+  /* rodapé do celular: Clube Pipoca no centro, em destaque */
+  #cNav .ni.cen { color: #2A063D; background: #FFC62A; border-radius: 18px; margin-top: -16px; padding-top: 10px; box-shadow: 0 6px 20px rgba(255, 198, 42, .35); font-weight: 800; }
+  #cNav .ni.cen.ativa { background: #FFD24D; }
+  #cSino { position: relative; }
+  #cSino.tem:after { content: ""; position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: #FF3B5C; box-shadow: 0 0 0 2px #1C0429; }
+  html.cel.soc #cNav { z-index: 33; }
+  html.cel #jInfo.social { top: 0; left: 0; right: 0; bottom: calc(68px + env(safe-area-inset-bottom)); transform: none; width: 100vw !important; max-width: none; height: auto;
+    max-height: none; border-radius: 0; border: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 22px; }
+  html.cel #jInfo.social .cban { min-height: 116px; margin: -2px -12px 10px; border-radius: 0; padding: 8px 12px; gap: 8px; background-size: auto 100%; background-position: 120% center; }
+  html.cel #jInfo.social .cban:before { background: linear-gradient(90deg, #1C0429 46%, rgba(28, 4, 41, .6) 66%, rgba(28, 4, 41, .1)); }
+  html.cel #jInfo.social .cban img { width: 74px; height: 66px; }
+  html.cel #jInfo.social .cban h2 { font-size: 31px; margin-bottom: 4px; letter-spacing: -.5px; }
+  html.cel #jInfo.social .cban p { font-size: 12px; max-width: 190px; }
+  html.cel #jInfo.social .cabas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px 12px; padding: 8px 12px 4px; gap: 7px; }
+  html.cel #jInfo.social .cabas::-webkit-scrollbar { display: none; }
+  html.cel #jInfo.social .cabas .opcao { flex: none; flex-direction: column; gap: 3px; font-size: 12px; padding: 8px 10px; min-width: 70px; border-radius: 14px; }
+  html.cel #jInfo.social .cabas .opcao .ic { width: 20px; height: 20px; }
+  html.cel #jInfo.social .cabas .opcao.atual { background: #FFC62A; color: #2A063D; }
+  html.cel #jInfo.social .cabas .opcao:not(.atual).foco { background: rgba(255, 244, 230, .05); }
+  html.cel #jInfo.social .opcao .av, html.cel #jInfo.social .av0 { width: 34px; height: 34px; font-size: 17px; }
+  html.cel #jInfo.social .cgrid { display: block; }
+  html.cel #jInfo.social .comp { grid-template-columns: 42px 1fr; padding: 12px; gap: 10px; margin-bottom: 14px; }
+  html.cel #jInfo.social .comp > .av, html.cel #jInfo.social .comp > .av0 { width: 42px; height: 42px; }
+  html.cel #jInfo.social .cpens { font-size: 13.5px; padding: 10px 14px; }
+  html.cel #jInfo.social .cbts { gap: 2px; flex-wrap: nowrap; }
+  html.cel #jInfo.social .cbts .opcao { font-size: 12.5px; padding: 7px 7px; white-space: nowrap; }
+  html.cel #jInfo.social .cbts .opcao.sg { padding: 8px 14px; }
+  html.cel #jInfo.social .feed { gap: 12px; }
+  html.cel #jInfo.social .pcab { font-size: 14.5px; padding: 10px 12px; gap: 10px; } html.cel #jInfo.social .pcab small { font-size: 11.5px; }
   html.cel #jInfo.social .pcab.foco { background: transparent; }
-  html.cel #jInfo.social .pimg.capa { height: 220px; }
-  html.cel #jInfo.social .pfil { font-size: 15px; padding: 10px 12px 2px; } html.cel #jInfo.social .pnota { font-size: 13px; }
-  html.cel #jInfo.social .ptxt { font-size: 14.5px; padding: 4px 12px 4px; }
-  html.cel #jInfo.social .pacs { padding: 6px 8px 10px; } html.cel #jInfo.social .pacs .opcao { font-size: 14px; padding: 6px 11px; }
+  html.cel #jInfo.social .ptxt { font-size: 14.5px; padding: 0 12px 8px; }
+  html.cel #jInfo.social .pimg { margin: 2px 12px 8px; }
+  html.cel #jInfo.social .pfilme { margin: 0 12px 6px; font-size: 14.5px; gap: 10px; padding-right: 10px; }
+  html.cel #jInfo.social .pfilme i { width: 84px; height: 60px; } html.cel #jInfo.social .pfilme small { font-size: 11.5px; }
+  html.cel #jInfo.social .pnota { font-size: 15px; padding: 2px 9px; border-radius: 11px; }
+  html.cel #jInfo.social .pacs { padding: 2px 4px 6px; gap: 0; justify-content: space-between; flex-wrap: nowrap; }
+  html.cel #jInfo.social .pacs .opcao { font-size: 12.5px; padding: 7px 8px; white-space: nowrap; }
+  html.cel #jInfo.social .cbox { padding: 12px; margin-bottom: 12px; } html.cel #jInfo.social .cbox h3 { font-size: 16px; }
+  html.cel #jInfo.social .cpes .pcab { font-size: 14px; } html.cel #jInfo.social .cpes .opcao:not(.pcab) { font-size: 12.5px; padding: 7px 10px; }
+  html.cel #jInfo.social .ctop b { font-size: 15px; } html.cel #jInfo.social .ctop small { font-size: 11.5px; }
+  html.cel #jInfo.social .ctopo { font-size: 20px; }
   html.cel #jInfo.social .svazio { font-size: 15px; padding: 26px 6px; }
   html.cel #jInfo.social .com { font-size: 14px; }
+  html.cel #jInfo.social .avi .pcab { font-size: 13.5px; } html.cel #jInfo.social .avi .opcao:not(.pcab) { font-size: 12.5px; padding: 7px 9px; }
   html.cel #jInfo.social .pcabg { gap: 14px; } html.cel #jInfo.social .pcabg > .av, html.cel #jInfo.social .pcabg > .av0 { width: 74px; height: 74px; font-size: 36px; }
   html.cel #jInfo.social .pnome { font-size: 13.5px; } html.cel #jInfo.social .pnum { gap: 12px; font-size: 12.5px; } html.cel #jInfo.social .pnum b { font-size: 15px; }
-  html.cel #jInfo.social .pgrade { grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -14px 12px; }
+  html.cel #jInfo.social .sacoes .opcao { font-size: 13.5px; padding: 8px 12px; }
+  html.cel #jInfo.social .pgrade { grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 -12px 12px; }
   html.cel #jInfo.social .pgt { border-radius: 0; font-size: 12px; }
   html.cel #jInfo.social .ped .opcao:not(.pcab) { font-size: 13px; padding: 7px 10px; }
-  html.cel #jInfo.social .pl { font-size: 14px; }
+  html.cel #jInfo.social .pl { font-size: 14px; } html.cel #jInfo.social .spt { font-size: 14px; }
   html.cel #jInfo.social .pfoto img { width: 64px; height: 80px; }
 </style>
 </head>
@@ -707,7 +775,7 @@
 </div>
 <div id="cel">
   <div id="cTopo"><button id="cMenu" type="button" aria-label="Menu"></button><div id="cHero"><div id="cFaixa"></div></div>
-    <div class="dir"><button id="cBusca" type="button" aria-label="Buscar"></button><button id="cPerfil" type="button" aria-label="Perfil"></button></div></div>
+    <div class="dir"><button id="cSino" type="button" aria-label="Avisos"></button><button id="cPerfil" type="button" aria-label="Perfil"></button></div></div>
   <div id="cAbas"></div>
   <div id="cAcoes"><button id="cSortear" type="button"></button><button id="cTrocar" type="button"></button></div>
   <div id="cInfo"></div>
@@ -777,6 +845,10 @@ var ICONES = {
   sobre: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/>',
   explorar: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
   minha: '<path d="M4.5 9.5h15l-1.8 10.5H6.3z"/><path d="M7.5 9.5a2.2 2.2 0 0 1 1.4-4 2.6 2.6 0 0 1 5-.5 2.3 2.3 0 0 1 3.6 4.5"/><path d="M10 13v4M14 13v4"/>',
+  clube: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 13.9c3 .1 5.4 2.1 5.4 5.1"/>',
+  sino: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.6a2 2 0 0 0 4 0"/>',
+  tag: '<path d="M9.5 3.5L7.5 20.5M16.5 3.5l-2 17M4 9h16.5M3.5 15H20"/>',
+  cinefilo: '<circle cx="12" cy="9" r="5"/><path d="M8.6 13l-1.6 7.5 5-2.6 5 2.6-1.6-7.5"/>',
   feed: '<path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/>',
   depois: '<path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/>',
   inicio: '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
@@ -787,10 +859,10 @@ var ICONES = {
   notas: '<path d="M5 9.5l1.7 11h10.6L19 9.5z"/><path d="M9.6 9.5l.5 11M14.4 9.5l-.5 11"/><path d="M5.6 9.5a2.4 2.4 0 0 1 2.1-4 2.7 2.7 0 0 1 4.3-1.8 2.7 2.7 0 0 1 4.3 1.8 2.4 2.4 0 0 1 2.1 4"/>'
 };
 var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes",
-  buscar: "Buscar", categorias: "Categorias", notas: "Minhas notas", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Depois da Pipoca" };
+  buscar: "Buscar", categorias: "Categorias", notas: "Depois da Pipoca", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Clube Pipoca" };
 function rotulo(a) { return a === "conta" ? (usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar") : ROTULO[a] || a; }
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
-var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Minhas notas", emalta: "Em alta no Pipocou" };
+var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Depois da Pipoca — suas críticas", emalta: "Em alta no Pipocou" };
 // abas organizadas em grupos, como nos streamings (a ordem da fileira de abas segue os grupos)
 var GRUPOS = [["alta", "⭐ Em alta"], ["generos", "🎭 Gêneros"], ["especiais", "🎟️ Especiais"], ["minhas", "🍿 Minhas abas"]];
 var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar: "alta",
@@ -863,7 +935,7 @@ function sincronizar() {
     sb.from("perfis").select("*").eq("id", usuario.id).maybeSingle()
   ]).then(function (r) {
     var nuvem = (r[0].data && r[0].data.conteudo) || null, avs = r[1].data || [];
-    perfil = r[2].data || perfil;
+    perfil = r[2].data || perfil; setTimeout(atualizarAvisos, 800);
     if (nuvem && !primeira) {                        // aparelho já ligado à conta: a nuvem manda
       CHAVES_NUVEM.forEach(function (k) { if (nuvem[k] != null) gravar(k, nuvem[k]); });
     } else if (nuvem) {                              // primeiro login neste aparelho: junta o que tinha aqui com a conta
@@ -1167,15 +1239,17 @@ function abrirParearTV() {
 function montarChipsCel() {
   var minha = vista === "tema" && (filtro === "favoritos" || filtro === "assistidos" || filtro === "notas");
   el("cFiltros").style.display = minha ? "" : "none";
-  var filtros = [["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["notas", "Minhas notas"]];
-  var navAt = vista === "inicio" && filtro === "todos" ? "inicio" : minha ? "minha" : "explorar";
-  el("cNav").innerHTML = [["inicio", "Início"], ["explorar", "Explorar"], ["minha", "Minha Pipoca"], ["depois", "Depois da Pipoca"], ["conta", "Perfil"]].map(function (b) {
-    return '<div class="ni' + (b[0] === navAt ? " ativa" : "") + '" data-a="' + b[0] + '">' + icone(b[0]) + "<span>" + b[1] + "</span></div>";
+  var filtros = [["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["notas", "Depois da Pipoca"]];
+  var navAt = modo === "info" && el("jInfo").classList.contains("social") ? "clube" : vista === "inicio" && filtro === "todos" ? "inicio" : minha ? "minha" : "explorar";
+  el("cNav").innerHTML = [["inicio", "Início"], ["explorar", "Explorar"], ["clube", "Clube Pipoca"], ["minha", "Minha Pipoca"], ["conta", "Perfil"]].map(function (b) {
+    return '<div class="ni' + (b[0] === navAt ? " ativa" : "") + (b[0] === "clube" ? " cen" : "") + '" data-a="' + b[0] + '">' + icone(b[0]) + "<span>" + b[1] + "</span></div>";
   }).join("");
   Array.prototype.forEach.call(el("cNav").children, function (d) {
     d.onclick = function () {
-      var a = d.getAttribute("data-a"); if (modo !== "grade" || sorteando) return;
-      acaoCel(a === "explorar" ? "categorias" : a === "minha" ? "favoritos" : a === "depois" ? "feed" : a);
+      var a = d.getAttribute("data-a"); if (sorteando) return;
+      if (a === "clube") return abrirClube("feed");
+      if (modo !== "grade") fecharJanela();
+      acaoCel(a === "explorar" ? "categorias" : a === "minha" ? "favoritos" : a);
     };
   });
   el("cPerfil").classList.toggle("on", !!usuario);
@@ -1218,7 +1292,7 @@ function acaoCel(a) {
   if (a === "buscar") return abrirBusca("");
   if (a === "categorias") return abrirCategorias();
   if (a === "conta") return abrirConta();
-  if (a === "feed") return abrirFeed();
+  if (a === "feed") return abrirClube("feed");
   if (a === "sortear") return sortear();
   if (a === "inicio") { filtro = "todos"; return irPara("inicio"); }
   if (a === "lancamentos") { temaAtual = "lancamentos"; gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
@@ -1232,10 +1306,10 @@ function abrirGavetaCel() {
     item("conta", rotulo("conta")) +
     item("inicio", "Início", noInicio) + item("buscar", "Buscar") + item("categorias", "Categorias") +
     item("lancamentos", "Lançamentos", !noInicio && filtro === "todos" && temaAtual === "lancamentos") +
-    item("emalta", "Em alta", filtro === "emalta") + item("feed", "Depois da Pipoca") +
+    item("emalta", "Em alta", filtro === "emalta") + item("feed", "Clube Pipoca") +
     (noInicio ? "" : item("todos", temaObj().nome, filtro === "todos" && temaAtual !== "lancamentos")) +
     '<div class="gt">🍿 Minha Pipoca</div>' +
-    item("favoritos", "Favoritos", filtro === "favoritos") + item("assistidos", "Assistidos", filtro === "assistidos") + item("notas", "Minhas notas", filtro === "notas") +
+    item("favoritos", "Favoritos", filtro === "favoritos") + item("assistidos", "Assistidos", filtro === "assistidos") + item("notas", "Depois da Pipoca", filtro === "notas") +
     '<div class="gs"></div>' + item("sortear", "Sorteio de filme") + item("trocar", "Trocar filmes") + item("adicionar", "Adicionar") + item("ajuda", "Como usar");
   var g = el("cGav"); g.querySelector(".gv").innerHTML = h; g.className = "abre";
   setTimeout(function () { g.className = "abre mostra"; }, 10);
@@ -1481,7 +1555,7 @@ function aplicar(cfg) {
   montarBotoes();
   el("gavVeu").onclick = function () { fecharGaveta(); };
   el("cMenu").innerHTML = icone("gaveta"); el("cMenu").onclick = abrirGavetaCel;
-  el("cBusca").innerHTML = icone("buscar"); el("cBusca").onclick = function () { if (modo === "grade" && !sorteando) abrirBusca(""); };
+  el("cSino").innerHTML = icone("sino"); el("cSino").onclick = function () { if (!sorteando) abrirNotificacoes(); };
   el("cPerfil").innerHTML = icone("conta"); el("cPerfil").onclick = function () { if (modo === "grade" && !sorteando) abrirConta(); };
   montarGrade();
 }
@@ -1740,17 +1814,25 @@ function vizinhoLinhas(lista, atual, dx, dy) {    // telas em lista (feed): anda
       if (k === atual || d <= 5 || Math.abs((b.top + b.bottom) / 2 - (a.top + a.bottom) / 2) > a.height / 2) return;
       if (d < nota) { nota = d; melhor = k; }
     });
+    if (melhor < 0) lista.forEach(function (it, k) {   // nada na mesma linha: vai para a coluna do lado, na altura mais perto
+      var b = r[k], d = ((b.left + b.right) / 2 - ac) * dx;
+      if (k === atual || d <= a.width / 2 || !b.height) return;
+      var v = Math.abs((b.top + b.bottom) / 2 - (a.top + a.bottom) / 2);
+      if (v < nota) { nota = v; melhor = k; }
+    });
     return melhor;
   }
-  var lim = null;
-  lista.forEach(function (it, k) {           // a linha mais perto na direção
-    var b = r[k]; if (k === atual || !b.height) return;
+  var lim = null, col = lista.filter(function (it, k) { var b = r[k]; return k !== atual && b.right > a.left + 4 && b.left < a.right - 4 &&
+    (dy > 0 ? b.top >= a.bottom - 4 : b.bottom <= a.top + 4); }).length > 0;
+  function naColuna(b) { return !col || (b.right > a.left + 4 && b.left < a.right - 4); }
+  lista.forEach(function (it, k) {           // a linha mais perto na direção (na mesma coluna, se houver)
+    var b = r[k]; if (k === atual || !b.height || !naColuna(b)) return;
     var d = dy > 0 ? b.top - (a.bottom - 4) : (a.top + 4) - b.bottom;
     if (d >= 0 && (lim === null || d < lim)) lim = d;
   });
   if (lim === null) return -1;
   lista.forEach(function (it, k) {           // nessa linha, o item mais perto na horizontal
-    var b = r[k]; if (k === atual || !b.height) return;
+    var b = r[k]; if (k === atual || !b.height || !naColuna(b)) return;
     var d = dy > 0 ? b.top - (a.bottom - 4) : (a.top + 4) - b.bottom;
     if (d < 0 || d > lim + 12) return;
     var h = Math.abs(b.left - a.left);
@@ -1776,7 +1858,7 @@ function ok() {
   if (it.acao === "emalta") { filtro = "emalta"; return irPara("tema"); }
   if (it.acao === "adicionar") return abrirAdicionar();
   if (it.acao === "ajuda") return abrirTutorial();
-  if (it.acao === "feed") return abrirFeed();
+  if (it.acao === "feed") return abrirClube("feed");
   if (it.acao === "trocar") return trocarFilmes();
   if (it.acao === "buscar") return abrirBusca("");
   if (it.acao === "categorias") return abrirCategorias();
@@ -1960,7 +2042,7 @@ function acaoAdicionar(it) {
 var aoOkInfo = null, voltarA = null;      // ação do OK numa janela "info" especial; para onde o Voltar leva
 function abrirJanela(j, lista, inicio, nome) {
   ["jFilme", "jAdd", "jInfo"].forEach(function (id) { el(id).style.display = "none"; });
-  if (j.id === "jInfo") { j.style.width = ""; j.style.maxHeight = ""; j.style.overflowY = ""; j.scrollTop = 0; j.classList.remove("social"); }
+  if (j.id === "jInfo") { j.style.width = ""; j.style.maxHeight = ""; j.style.overflowY = ""; j.scrollTop = 0; j.classList.remove("social"); document.documentElement.classList.remove("soc"); }
   aoOkInfo = null; voltarA = null;
   el("veu").style.display = "block"; j.style.display = j.id === "jFilme" ? "grid" : "block";
   jItens = lista; jFoco = inicio; modo = nome; marcarJanela();
@@ -2028,31 +2110,36 @@ function okJanela() {
 function fecharJanela() {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   el("veu").style.display = "none"; el("jFilme").style.display = "none"; el("jAdd").style.display = "none"; el("jInfo").style.display = "none";
-  modo = "grade"; jItens = []; aoOkInfo = null; voltarA = null; if (typeof pararPareamento === "function") pararPareamento();
+  var eraSoc = document.documentElement.classList.contains("soc"); document.documentElement.classList.remove("soc");
+  modo = "grade"; jItens = []; aoOkInfo = null; voltarA = null; if (eraSoc && cel) montarChipsCel(); if (typeof pararPareamento === "function") pararPareamento();
 }
 
-// ---------- Depois da Pipoca: feed social (seguir pessoas, posts com foto, nota e review) ----------
-var feedAba = "seguindo", socialTok = 0;
+// ---------- Clube Pipoca: comunidade (seguir cinéfilos, posts com foto, nota e review, tópicos, notificações) ----------
+var clubeAba = "feed", clubeTopico = null, socialTok = 0, seguidos = {}, notifN = 0;
 function precisaLogin() {
   if (usuario && sb) return false;
-  aviso("Entre na sua conta para usar o <b>Depois da Pipoca</b>.", 3000); abrirConta(); return true;
+  aviso("Entre na sua conta para participar do <b>Clube Pipoca</b>.", 3000); abrirConta(); return true;
 }
 function quandoFoi(t) {
   var s = (Date.now() - new Date(t).getTime()) / 1000;
   if (s < 60) return "agora";
   if (s < 3600) return "há " + Math.floor(s / 60) + " min";
-  if (s < 86400) return "há " + Math.floor(s / 3600) + " h";
-  if (s < 604800) return "há " + Math.floor(s / 86400) + " d";
+  if (s < 86400) { var h = Math.floor(s / 3600); return "há " + h + (h === 1 ? " hora" : " horas"); }
+  if (s < 604800) { var d = Math.floor(s / 86400); return "há " + d + (d === 1 ? " dia" : " dias"); }
   return new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 function avSocial(av) { return avatarHtml(av) || '<span class="av av0">👤</span>'; }
+function nomeDe(u) { return u.nome || "@" + u.apelido; }
 function itensSocial(j) { return Array.prototype.slice.call(j.querySelectorAll(".opcao, input:not([type=file]), textarea")); }
-function telaSocial(h, inicio, largura) {            // abre (ou redesenha) a janela grande do Depois da Pipoca
-  var j = el("jInfo"); j.innerHTML = h;
+function telaSocial(h, inicio, largura) {            // abre (ou redesenha) a janela grande do Clube Pipoca
+  var j = el("jInfo"), topo = j.classList.contains("social") && modo === "info" ? j.scrollTop : 0;
+  j.innerHTML = h;
   var lista = itensSocial(j);
   abrirJanela(j, lista, Math.max(0, Math.min(inicio || 0, lista.length - 1)), "info");
-  j.classList.add("social");
+  j.classList.add("social"); document.documentElement.classList.add("soc");
   if (!cel) { j.style.width = (largura || 1000) + "px"; j.style.maxHeight = "900px"; j.style.overflowY = "auto"; }
+  if (telaSocial.manter) { j.scrollTop = topo; telaSocial.manter = false; }
+  if (cel) montarChipsCel();
   return j;
 }
 function refazerItens(j, foi) {                       // lista mudou sem fechar a janela (resultado de busca)
@@ -2080,6 +2167,27 @@ function buscarFilmes(q, max) {
   r.sort(function (a, b) { return a.r - b.r || (parseFloat(b.f.imdb) || 0) - (parseFloat(a.f.imdb) || 0); });
   return r.slice(0, max).map(function (a) { return a.f; });
 }
+function hashtags(t) { return (String(t || "").match(/#[0-9A-Za-zÀ-ÿ_]{2,30}/g) || []); }
+function textoPost(t) { return esc(t).replace(/#([0-9A-Za-zÀ-ÿ_]{2,30})/g, '<span class="tag">#$1</span>'); }
+
+// quem eu sigo: { id: true (aprovado) | false (pedido) }
+function carregarSeguidos() {
+  return sb.from("seguidores").select("seguido,aprovado").eq("seguidor", usuario.id).then(function (r) {
+    seguidos = {}; (r.data || []).forEach(function (x) { seguidos[x.seguido] = !!x.aprovado; }); return seguidos;
+  });
+}
+function textoSeguir(uid) { return seguidos[uid] === true ? "✓ Seguindo" : seguidos[uid] === false ? "⏳ Pedido enviado" : "＋ Seguir"; }
+function alternarSeguir(u, it, depois) {           // segue / deixa de seguir direto do botão
+  var uid = u.id, tinha = uid in seguidos;
+  var q = tinha ? sb.from("seguidores").delete().eq("seguidor", usuario.id).eq("seguido", uid) : sb.from("seguidores").insert({ seguido: uid });
+  q.then(function (r) {
+    if (r.error) return aviso("Não deu agora. Tente de novo.", 2500);
+    if (tinha) delete seguidos[uid]; else seguidos[uid] = !!u.publico;
+    if (!tinha && !u.publico) aviso("Pedido enviado. Quando <b>@" + esc(u.apelido) + "</b> aceitar, os posts aparecem para você.", 3500);
+    if (it) { it.textContent = textoSeguir(uid); it.classList.toggle("sg", !(uid in seguidos)); }
+    if (depois) depois();
+  });
+}
 
 // posts + autor + foto (link temporário da pasta privada) + curtidas + comentários
 function carregarPosts(consulta) {
@@ -2090,7 +2198,7 @@ function carregarPosts(consulta) {
     var ids = ps.map(function (p) { return p.id; }), us = [], fotos = [];
     ps.forEach(function (p) { if (us.indexOf(p.user_id) < 0) us.push(p.user_id); if (p.foto) fotos.push(p.foto); });
     return Promise.all([
-      sb.from("perfis").select("id,apelido,nome,avatar").in("id", us),
+      sb.from("perfis").select("id,apelido,nome,avatar,publico").in("id", us),
       sb.from("curtidas").select("post_id,user_id").in("post_id", ids),
       sb.from("comentarios").select("post_id").in("post_id", ids),
       fotos.length ? sb.storage.from("posts").createSignedUrls(fotos, 3600) : Promise.resolve({ data: [] })
@@ -2099,7 +2207,7 @@ function carregarPosts(consulta) {
       (rs[0].data || []).forEach(function (x) { pf[x.id] = x; });
       (rs[3].data || []).forEach(function (x) { if (x.signedUrl) fu[x.path] = x.signedUrl; });
       ps.forEach(function (p) {
-        p.autor = pf[p.user_id] || { apelido: "pipoqueiro" };
+        p.autor = pf[p.user_id] || { id: p.user_id, apelido: "pipoqueiro" };
         p.fotoUrl = p.foto ? fu[p.foto] || "" : "";
         p.curt = 0; p.euCurti = false; p.com = 0;
         (rs[1].data || []).forEach(function (c) { if (c.post_id === p.id) { p.curt++; if (c.user_id === usuario.id) p.euCurti = true; } });
@@ -2110,16 +2218,19 @@ function carregarPosts(consulta) {
   });
 }
 function postHtml(p, i, inteiro) {
-  var img = p.fotoUrl || (p.capa ? url(p.capa) : ""), esconde = p.spoiler && !inteiro;
+  var f = filmePorChave(p.filme), capa = p.capa ? url(p.capa) : f && f.capa ? url(f.capa) : "", esconde = p.spoiler && !inteiro, salvo = !!favoritos[p.filme];
   return '<div class="post">' +
     '<div class="opcao pcab" data-acao="perfil" data-u="' + esc(p.user_id) + '">' + avSocial(p.autor.avatar) +
-      '<span><b>@' + esc(p.autor.apelido) + "</b><small>" + quandoFoi(p.criado) + "</small></span></div>" +
-    (img ? '<div class="pimg ' + (p.fotoUrl ? "foto" : "capa") + (esconde && p.fotoUrl ? " sp" : "") + '" style="background-image:url(&quot;' + esc(img) + '&quot;)"></div>' : "") +
-    '<div class="pfil">🎬 <b>' + esc(p.nome_filme) + "</b>" + (p.nota != null ? '<span class="pnota">🍿 ' + fmtNota(+p.nota) + "</span>" : "") + "</div>" +
-    (p.texto ? '<div class="ptxt">' + (esconde ? "⚠️ <i>Tem spoiler — abra o post para ler.</i>" : (p.spoiler ? "⚠️ <i>Spoiler:</i> " : "") + esc(p.texto)) + "</div>" : "") +
+      "<span><b>" + esc(nomeDe(p.autor)) + "</b><small>" + (p.autor.nome ? "@" + esc(p.autor.apelido) + " · " : "") + quandoFoi(p.criado) + "</small></span></div>" +
+    (p.texto ? '<div class="ptxt">' + (esconde ? "⚠️ <i>Tem spoiler — abra o post para ler.</i>" : (p.spoiler ? "⚠️ <i>Spoiler:</i> " : "") + textoPost(p.texto)) + "</div>" : "") +
+    (p.fotoUrl ? '<div class="pimg' + (esconde ? " sp" : "") + '" style="background-image:url(&quot;' + esc(p.fotoUrl) + '&quot;)"></div>' : "") +
+    '<div class="' + (f ? "opcao " : "") + 'pfilme" data-acao="filme" data-p="' + i + '"><i' + (capa ? ' style="background-image:url(&quot;' + esc(capa) + '&quot;)"' : "") + "></i>" +
+      "<span><b>" + esc(p.nome_filme) + "</b><small>" + esc((f && f.ano) || "") + (f ? (f.ano ? " · " : "") + "ver filme" : "") + "</small></span>" +
+      (p.nota != null ? '<span class="pnota">🍿 ' + fmtNota(+p.nota) + "</span>" : "") + "</div>" +
     '<div class="pacs"><div class="opcao" data-acao="curtir" data-p="' + i + '">' + (p.euCurti ? "❤️" : "🤍") + " " + p.curt + "</div>" +
       '<div class="opcao" data-acao="abrir" data-p="' + i + '">💬 ' + p.com + "</div>" +
-      (filmePorChave(p.filme) ? '<div class="opcao" data-acao="filme" data-p="' + i + '">▶ Ver filme</div>' : "") + "</div></div>";
+      '<div class="opcao" data-acao="compartilhar" data-p="' + i + '">↗ Compartilhar</div>' +
+      (f ? '<div class="opcao" data-acao="salvar" data-p="' + i + '">' + (salvo ? "🔖 Salvo" : "🔖 Salvar") + "</div>" : "") + "</div></div>";
 }
 function curtir(p, it) {
   var era = p.euCurti;
@@ -2129,50 +2240,258 @@ function curtir(p, it) {
     if (r.error) { p.euCurti = era; p.curt += era ? 1 : -1; mostra(); aviso("Não deu para curtir agora.", 2000); }
   });
 }
+function compartilhar(p) {
+  var txt = "🍿 " + p.nome_filme + (p.nota != null ? " — nota " + fmtNota(+p.nota) : "") + (p.texto && !p.spoiler ? "\n“" + p.texto.slice(0, 200) + "”" : "") +
+    "\nVi no Clube Pipoca do Pipocou!", link = "https://studioflush.github.io/filmes-tv/";
+  if (navigator.share) { navigator.share({ title: "Pipocou!", text: txt, url: link }).catch(function () {}); return; }
+  var ok = function () { aviso("Texto copiado — é só colar onde quiser.", 2500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt + "\n" + link).then(ok, function () { aviso("Não deu para copiar aqui.", 2000); });
+  else aviso("Compartilhe pelo celular ou computador.", 2500);
+}
+function salvarFilme(p, it) {
+  var k = p.filme;
+  if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now();
+  gravar("favoritos", favoritos);
+  it.textContent = favoritos[k] ? "🔖 Salvo" : "🔖 Salvar";
+  aviso(favoritos[k] ? "🔖 <b>" + esc(p.nome_filme) + "</b> salvo nos seus Favoritos" : "Tirado dos Favoritos", 2200);
+}
 function acaoSocial(it, lista, volta) {
   if (it.tagName === "INPUT" || it.tagName === "TEXTAREA") { it.focus(); return; }
   var a = it.getAttribute("data-acao"), p = lista[+it.getAttribute("data-p")];
-  if (a === "aba") return abrirFeed(it.getAttribute("data-aba"));
+  if (a === "aba") return abrirClube(it.getAttribute("data-aba"));
+  if (a === "topico") return abrirClube("topico", it.getAttribute("data-t"));
   if (a === "publicar") return abrirPublicar(null, volta);
-  if (a === "pessoas") return abrirPessoas(volta);
+  if (a === "pubfoto") { abrirPublicar(null, volta); var arq = el("pArq"); if (arq) arq.click(); return; }
+  if (a === "pubtopico") return abrirPublicar(null, volta, "#");
+  if (a === "notif") return abrirNotificacoes(volta);
   if (a === "eu") return abrirPerfilSocial(usuario.id, volta);
   if (a === "perfil") return abrirPerfilSocial(it.getAttribute("data-u"), volta);
-  if (a === "curtir" && p) return curtir(p, it);
-  if (a === "abrir" && p) return abrirPost(p, volta);
-  if (a === "filme" && p) { var f = filmePorChave(p.filme); if (f) { abrirJanelaFilme(f, "", true); voltarA = volta; } }
+  if (!p) return;
+  if (a === "curtir") return curtir(p, it);
+  if (a === "abrir") return abrirPost(p, volta);
+  if (a === "compartilhar") return compartilhar(p);
+  if (a === "salvar") return salvarFilme(p, it);
+  if (a === "filme") { var f = filmePorChave(p.filme); if (f) { abrirJanelaFilme(f, "", true); voltarA = volta; } }
 }
 
-// ---------- feed ----------
-function abrirFeed(aba) {
+// ---------- tela principal do Clube ----------
+var ABAS_CLUBE = [["feed", "Feed", "inicio"], ["seguindo", "Seguindo", "clube"], ["descobrir", "Descobrir", "explorar"], ["topicos", "Tópicos", "tag"], ["cinefilos", "Cinéfilos", "cinefilo"]];
+function cabecalhoClube() {
+  return '<div class="cban" style="background-image:url(&quot;' + url("tema/clube/arte.jpg") + '&quot;)"><img src="' + url("tema/clube/icone.jpg") + '" alt="">' +
+    '<div class="ctit"><h2>Clube <em>Pipoca</em></h2><p>A comunidade do Pipocou! para quem ama filmes.</p></div></div>' +
+    '<div class="cabas">' + ABAS_CLUBE.map(function (a) {
+      return '<div class="opcao' + (clubeAba === a[0] || (clubeAba === "topico" && a[0] === "topicos") ? " atual" : "") + '" data-acao="aba" data-aba="' + a[0] + '">' + icone(a[2]) + "<span>" + a[1] + "</span></div>";
+    }).join("") + '<div class="opcao csino" data-acao="notif">' + icone("sino") + "<span>Avisos</span>" + (notifN ? '<em class="dot">' + notifN + "</em>" : "") + "</div>" +
+    '<div class="opcao" data-acao="eu">' + avSocial(perfil && perfil.avatar) + "<span>Meu perfil</span></div></div>";
+}
+function caixaPublicar() {
+  return '<div class="comp">' + avSocial(perfil && perfil.avatar) + '<div class="opcao cpens" data-acao="publicar">No que você está pensando, cinéfilo?</div>' +
+    '<div class="cbts"><div class="opcao" data-acao="publicar">🎬 Opinião</div>' + (noApp ? "" : '<div class="opcao" data-acao="pubfoto">🖼️ Foto</div>') +
+    '<div class="opcao" data-acao="pubtopico"># Tópico</div><div class="opcao sg" data-acao="publicar">Publicar</div></div></div>';
+}
+function caixaCinefilos(us) {
+  if (!us.length) return "";
+  return '<div class="cbox"><h3>👥 Cinéfilos para seguir</h3>' + us.map(function (u, i) {
+    return '<div class="cpes"><div class="opcao pcab" data-acao="perfil" data-u="' + esc(u.id) + '">' + avSocial(u.avatar) + "<span><b>" + esc(nomeDe(u)) + "</b><small>@" +
+      esc(u.apelido) + (u.publico ? "" : " 🔒") + '</small></span></div><div class="opcao' + (u.id in seguidos ? "" : " sg") + '" data-acao="seguirc" data-c="' + i + '">' + textoSeguir(u.id) + "</div></div>";
+  }).join("") + '<div class="opcao vt" data-acao="aba" data-aba="cinefilos">Ver todos os cinéfilos ›</div></div>';
+}
+function caixaTopicos(ts, max) {
+  if (!ts.length) return "";
+  return '<div class="cbox"><h3>🔥 Tópicos em alta</h3>' + ts.slice(0, max).map(function (t) {
+    return '<div class="opcao ctop" data-acao="topico" data-t="' + esc(t.k) + '"><span><b>' + esc(t.t) + "</b><small>" + t.n + (t.n === 1 ? " publicação" : " publicações") + "</small></span><i>›</i></div>";
+  }).join("") + (max < ts.length ? '<div class="opcao vt" data-acao="aba" data-aba="topicos">Ver todos ›</div>' : "") + "</div>";
+}
+function contarTopicos() {
+  return sb.from("posts").select("texto").not("texto", "is", null).order("criado", { ascending: false }).limit(300).then(function (r) {
+    var c = {};
+    (r.data || []).forEach(function (p) {
+      var vistos = {};
+      hashtags(p.texto).forEach(function (h) { var k = semAcento(h.slice(1)).replace(/ /g, ""); if (vistos[k]) return; vistos[k] = 1; c[k] = c[k] || { k: k, t: h, n: 0 }; c[k].n++; });
+    });
+    return Object.keys(c).map(function (k) { return c[k]; }).sort(function (a, b) { return b.n - a.n; });
+  });
+}
+function sugestoes(max) {
+  return sb.from("perfis").select("id,apelido,nome,avatar,publico").neq("id", usuario.id).order("criado", { ascending: false }).limit(40).then(function (r) {
+    return (r.data || []).filter(function (u) { return !(u.id in seguidos); }).sort(function (a, b) { return (b.publico ? 1 : 0) - (a.publico ? 1 : 0); }).slice(0, max);
+  });
+}
+function abrirClube(aba, topico) {
   if (precisaLogin()) return;
-  feedAba = aba || feedAba;
-  var tok = ++socialTok, lista = [], fAba = feedAba === "seguindo" ? 3 : 4;
-  var topo = '<div class="stopo"><h2>' + icone("depois") + " Depois da Pipoca</h2>" +
-    '<div class="sacoes"><div class="opcao" data-acao="publicar">＋ Publicar</div><div class="opcao" data-acao="pessoas">🔎 Pessoas</div>' +
-    '<div class="opcao" data-acao="eu">' + avSocial(perfil && perfil.avatar) + " Meu perfil</div></div></div>" +
-    '<div class="sabas"><div class="opcao' + (feedAba === "seguindo" ? " atual" : "") + '" data-acao="aba" data-aba="seguindo">Seguindo</div>' +
-    '<div class="opcao' + (feedAba === "descobrir" ? " atual" : "") + '" data-acao="aba" data-aba="descobrir">Descobrir</div></div>';
-  function desenhar(corpo) {
-    telaSocial(topo + '<div class="feed">' + corpo + '</div><div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', fAba);
-    aoOkInfo = function (it) { acaoSocial(it, lista, function () { abrirFeed(); }); };
+  clubeAba = aba || clubeAba; if (topico) clubeTopico = topico;
+  if (clubeAba === "cinefilos") return abrirCinefilos();
+  if (clubeAba === "topicos") return abrirTopicos();
+  var tok = ++socialTok, lista = [], sug = [], tops = [], abaI = ["feed", "seguindo", "descobrir"].indexOf(clubeAba);
+  function volta() { abrirClube(); }
+  function desenhar(posts, manter) {
+    var meio = (clubeAba === "topico" ? '<div class="ctopo"><b>' + esc((tops.filter(function (t) { return t.k === clubeTopico; })[0] || { t: "#" + clubeTopico }).t) +
+      '</b><div class="opcao" data-acao="aba" data-aba="topicos">Todos os tópicos</div></div>' : caixaPublicar()) + '<div class="feed">' + posts + "</div>";
+    var lado = caixaCinefilos(sug) + caixaTopicos(tops, 4);
+    telaSocial.manter = !!manter;
+    telaSocial(cabecalhoClube() + (cel ? meio.replace("<!--lado-->", lado) : '<div class="cgrid"><div class="cmeio">' + meio + '</div><div class="clado">' + lado + "</div></div>") +
+      '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', Math.max(0, abaI), 1440);
+    aoOkInfo = function (it) {
+      var a = it.getAttribute("data-acao");
+      if (a === "seguirc") return alternarSeguir(sug[+it.getAttribute("data-c")], it);
+      acaoSocial(it, lista, volta);
+    };
   }
   desenhar('<div class="svazio">Carregando…</div>');
-  var consulta = feedAba === "seguindo"
-    ? sb.from("seguidores").select("seguido").eq("seguidor", usuario.id).eq("aprovado", true).then(function (r) {
-        var ids = (r.data || []).map(function (x) { return x.seguido; }); ids.push(usuario.id);
-        return sb.from("posts").select("*").in("user_id", ids).order("criado", { ascending: false }).limit(40);
-      })
-    : sb.from("posts").select("*").order("criado", { ascending: false }).limit(40);
-  carregarPosts(consulta).then(function (ps) {
+  var consulta = carregarSeguidos().then(function () {
+    var q = sb.from("posts").select("*").order("criado", { ascending: false }).limit(50);
+    if (clubeAba === "seguindo") {
+      var ids = Object.keys(seguidos).filter(function (k) { return seguidos[k]; }); ids.push(usuario.id);
+      q = q.in("user_id", ids);
+    } else if (clubeAba === "descobrir") {
+      var fora = Object.keys(seguidos).concat([usuario.id]);
+      q = q.not("user_id", "in", "(" + fora.join(",") + ")");
+    } else if (clubeAba === "topico") q = q.ilike("texto", "%#" + clubeTopico + "%");
+    return q;
+  });
+  Promise.all([carregarPosts(consulta), contarTopicos(), consulta.then(function () { return sugestoes(cel ? 4 : 5); })]).then(function (rs) {
     if (!aberta(tok)) return;
-    lista = ps;
-    desenhar(ps.length ? ps.map(function (p, i) { return postHtml(p, i); }).join("") : feedAba === "seguindo"
-      ? '<div class="svazio">Aqui aparecem os posts de quem você segue.<br>Ache seus amigos em <b>🔎 Pessoas</b> ou veja o <b>Descobrir</b>.</div>'
-      : '<div class="svazio">Ninguém publicou ainda. Seja o primeiro: <b>＋ Publicar</b>.</div>');
+    lista = rs[0]; tops = rs[1]; sug = rs[2];
+    var vazio = clubeAba === "seguindo" ? "Aqui aparecem os posts de quem você segue.<br>Ache seus amigos em <b>Cinéfilos</b>."
+      : clubeAba === "descobrir" ? "Nada novo para descobrir agora. Volte mais tarde!" : clubeAba === "topico" ? "Ninguém falou disso ainda." : "Ninguém publicou ainda. Seja o primeiro: <b>Publicar</b>.";
+    var h = lista.length ? lista.map(function (p, i) { return postHtml(p, i) + (i === 0 ? "<!--lado-->" : ""); }).join("") : '<div class="svazio">' + vazio + "</div><!--lado-->";
+    desenhar(h);
+    atualizarAvisos();
   }).catch(function (e) {
     console.warn(e);
     if (aberta(tok)) desenhar('<div class="svazio">Não deu para carregar agora. Confira a internet e tente de novo.</div>');
   });
+}
+
+// ---------- tópicos ----------
+function abrirTopicos() {
+  var tok = ++socialTok, tops = [];
+  function desenhar(corpo) {
+    telaSocial(cabecalhoClube() + '<div class="cmeio so">' + corpo + '</div><div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', 3);
+    aoOkInfo = function (it) { acaoSocial(it, [], function () { abrirClube("topicos"); }); };
+  }
+  desenhar('<div class="svazio">Carregando…</div>');
+  contarTopicos().then(function (ts) {
+    if (!aberta(tok)) return;
+    tops = ts;
+    desenhar(ts.length ? caixaTopicos(ts, 40) : '<div class="svazio">Ainda não há tópicos. Use <b>#</b> no seu post (ex.: #Oscar, #Nacionais) e ele aparece aqui.</div>');
+  });
+}
+
+// ---------- cinéfilos: achar e seguir pessoas ----------
+function abrirCinefilos() {
+  var tok = ++socialTok, achados = [], espera = null, q0 = "";
+  telaSocial(cabecalhoClube() + '<div class="cmeio so"><div class="sub">Ache seus amigos pelo @ ou pelo nome e toque em <b>Seguir</b>.</div>' +
+    '<input id="sPessoa" type="text" maxlength="30" autocomplete="off" placeholder="🔎 @apelido ou nome"><div class="res"></div></div>' +
+    '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', 4);
+  aoOkInfo = function (it) {
+    if (it.tagName === "INPUT") { it.focus(); return; }
+    var a = it.getAttribute("data-acao"), u = achados[+it.getAttribute("data-r")];
+    if (a === "seguirc" && u) return alternarSeguir(u, it);
+    if (a === "verp" && u) { q0 = el("sPessoa").value; return abrirPerfilSocial(u.id, function () { abrirCinefilos(); var c = el("sPessoa"); if (c && q0) { c.value = q0; listar(); } }); }
+    acaoSocial(it, [], function () { abrirClube("cinefilos"); });
+  };
+  function listar() {
+    var j = el("jInfo"), q = el("sPessoa").value.trim().replace(/^@/, "").replace(/[%_,()*]/g, "");
+    var consulta = q.length < 2 ? sb.from("perfis").select("id,apelido,nome,avatar,publico").neq("id", usuario.id).order("criado", { ascending: false }).limit(30)
+      : sb.from("perfis").select("id,apelido,nome,avatar,publico").or("apelido.ilike.%" + q + "%,nome.ilike.%" + q + "%").neq("id", usuario.id).limit(30);
+    Promise.all([consulta, carregarSeguidos()]).then(function (rs) {
+      if (!aberta(tok)) return;
+      achados = rs[0].data || [];
+      var box = j.querySelector(".res"), foi = jItens[jFoco];
+      box.innerHTML = (q.length < 2 ? '<div class="nada">' + (achados.length ? "Cinéfilos no Pipocou!:" : "Ninguém por aqui ainda — chame seus amigos!") + "</div>"
+        : !achados.length ? '<div class="nada">Ninguém com esse nome.</div>' : "") +
+        achados.map(function (u, i) {
+          return '<div class="cpes"><div class="opcao pcab" data-acao="verp" data-r="' + i + '">' + avSocial(u.avatar) + "<span><b>" + esc(nomeDe(u)) + "</b><small>@" + esc(u.apelido) +
+            (u.publico ? "" : " 🔒") + '</small></span></div><div class="opcao' + (u.id in seguidos ? "" : " sg") + '" data-acao="seguirc" data-r="' + i + '">' + textoSeguir(u.id) + "</div></div>";
+        }).join("");
+      refazerItens(j, foi);
+    });
+  }
+  el("sPessoa").oninput = function () { clearTimeout(espera); espera = setTimeout(listar, 300); };
+  listar();
+}
+
+// ---------- avisos (sino): pedidos para seguir, novos seguidores, curtidas e comentários nos meus posts ----------
+function chaveAvisos() { return "avisosVistos_" + (usuario ? usuario.id : ""); }
+function buscarAvisos() {
+  return Promise.all([
+    sb.from("seguidores").select("seguidor,aprovado,criado").eq("seguido", usuario.id).order("criado", { ascending: false }).limit(30),
+    sb.from("posts").select("id,nome_filme").eq("user_id", usuario.id).order("criado", { ascending: false }).limit(60)
+  ]).then(function (rs) {
+    var segs = rs[0].data || [], meus = rs[1].data || [], ids = meus.map(function (p) { return p.id; });
+    return Promise.all([
+      ids.length ? sb.from("curtidas").select("post_id,user_id,criado").in("post_id", ids).neq("user_id", usuario.id).order("criado", { ascending: false }).limit(30) : Promise.resolve({ data: [] }),
+      ids.length ? sb.from("comentarios").select("post_id,user_id,texto,criado").in("post_id", ids).neq("user_id", usuario.id).order("criado", { ascending: false }).limit(30) : Promise.resolve({ data: [] })
+    ]).then(function (r2) {
+      var nomeP = {}; meus.forEach(function (p) { nomeP[p.id] = p.nome_filme; });
+      var av = segs.map(function (s) { return { tipo: s.aprovado ? "segue" : "pedido", u: s.seguidor, criado: s.criado }; })
+        .concat((r2[0].data || []).map(function (c) { return { tipo: "curtiu", u: c.user_id, criado: c.criado, post: c.post_id, filme: nomeP[c.post_id] }; }))
+        .concat((r2[1].data || []).map(function (c) { return { tipo: "comentou", u: c.user_id, criado: c.criado, post: c.post_id, filme: nomeP[c.post_id], texto: c.texto }; }));
+      av.sort(function (a, b) { return new Date(b.criado) - new Date(a.criado); });
+      return av.slice(0, 40);
+    });
+  });
+}
+function atualizarAvisos() {
+  if (!usuario || !sb) { notifN = 0; marcarSino(); return; }
+  buscarAvisos().then(function (av) {
+    var visto = +(localStorage.getItem(chaveAvisos()) || 0);
+    notifN = av.filter(function (a) { return a.tipo === "pedido" || new Date(a.criado).getTime() > visto; }).length;
+    marcarSino();
+  }).catch(function () {});
+}
+function marcarSino() {
+  var s = el("cSino"); if (s) s.classList.toggle("tem", notifN > 0);
+  Array.prototype.forEach.call(document.querySelectorAll("#jInfo .csino"), function (b) {
+    var d = b.querySelector(".dot"); if (notifN && !d) { d = document.createElement("em"); d.className = "dot"; b.appendChild(d); }
+    if (d) { if (notifN) d.textContent = notifN; else d.remove(); }
+  });
+}
+function abrirNotificacoes(volta) {
+  if (precisaLogin()) return;
+  var tok = ++socialTok, av = [], pf = {};
+  function aqui() { abrirNotificacoes(volta); }
+  function desenhar(corpo) {
+    telaSocial("<h2>" + icone("sino") + " Avisos</h2>" + corpo + '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', 0, 820);
+    voltarA = volta || function () { abrirClube(); };
+    aoOkInfo = function (it) {
+      var a = it.getAttribute("data-acao"), x = av[+it.getAttribute("data-r")];
+      if (!x) return;
+      if (a === "aceitar" || a === "recusar") {
+        (a === "aceitar" ? sb.from("seguidores").update({ aprovado: true }).eq("seguidor", x.u).eq("seguido", usuario.id)
+          : sb.from("seguidores").delete().eq("seguidor", x.u).eq("seguido", usuario.id)).then(function (r) { if (r.error) aviso("Não deu agora.", 2000); carregar(); });
+        return;
+      }
+      if (a === "verp") return abrirPerfilSocial(x.u, aqui);
+      if (a === "verpost") {
+        carregarPosts(sb.from("posts").select("*").eq("id", x.post)).then(function (ps) { if (ps[0]) abrirPost(ps[0], aqui); });
+      }
+    };
+  }
+  function carregar() {
+    buscarAvisos().then(function (lista) {
+      av = lista;
+      var us = []; av.forEach(function (a) { if (us.indexOf(a.u) < 0) us.push(a.u); });
+      return (us.length ? sb.from("perfis").select("id,apelido,nome,avatar").in("id", us) : Promise.resolve({ data: [] })).then(function (r) {
+        if (!aberta(tok)) return;
+        pf = {}; (r.data || []).forEach(function (x) { pf[x.id] = x; });
+        var visto = +(localStorage.getItem(chaveAvisos()) || 0);
+        desenhar(av.length ? '<div class="avisos">' + av.map(function (a, i) {
+          var u = pf[a.u] || { apelido: "pipoqueiro" }, novo = new Date(a.criado).getTime() > visto;
+          var txt = a.tipo === "pedido" ? "quer seguir você" : a.tipo === "segue" ? "começou a seguir você" :
+            a.tipo === "curtiu" ? "curtiu seu post sobre <b>" + esc(a.filme || "um filme") + "</b>" : "comentou: “" + esc((a.texto || "").slice(0, 80)) + "”";
+          return '<div class="avi' + (novo ? " novo" : "") + '"><div class="opcao pcab" data-acao="' + (a.post ? "verpost" : "verp") + '" data-r="' + i + '">' + avSocial(u.avatar) +
+            "<span><b>" + esc(nomeDe(u)) + "</b> " + txt + "<small>" + quandoFoi(a.criado) + "</small></span></div>" +
+            (a.tipo === "pedido" ? '<div class="opcao sg" data-acao="aceitar" data-r="' + i + '">Aceitar</div><div class="opcao" data-acao="recusar" data-r="' + i + '">Recusar</div>' : "") + "</div>";
+        }).join("") + "</div>" : '<div class="svazio">Nenhum aviso ainda. Quando alguém seguir você, curtir ou comentar seus posts, aparece aqui.</div>');
+        localStorage.setItem(chaveAvisos(), String(Date.now()));
+        notifN = av.filter(function (a) { return a.tipo === "pedido"; }).length; marcarSino();
+      });
+    }).catch(function (e) { console.warn(e); if (aberta(tok)) desenhar('<div class="svazio">Não deu para carregar agora.</div>'); });
+  }
+  desenhar('<div class="svazio">Carregando…</div>');
+  carregar();
 }
 
 // ---------- um post: comentários, curtir, apagar, denunciar ----------
@@ -2327,39 +2646,6 @@ function abrirPerfilSocial(uid, volta) {
   carregar(0);
 }
 
-// ---------- achar pessoas ----------
-function abrirPessoas(volta) {
-  if (precisaLogin()) return;
-  var tok = ++socialTok, achados = [], espera = null;
-  telaSocial('<h2>🔎 Pessoas</h2><div class="sub">Procure pelo @ do perfil ou pelo nome.</div>' +
-    '<input id="sPessoa" type="text" maxlength="30" autocomplete="off" placeholder="@apelido ou nome"><div class="res"></div>' +
-    '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', 0, 760);
-  voltarA = volta;
-  aoOkInfo = function (it) {
-    if (it.tagName === "INPUT") { it.focus(); return; }
-    var u = achados[+it.getAttribute("data-r")];
-    if (u) { var q = el("sPessoa").value; abrirPerfilSocial(u.id, function () { abrirPessoas(volta); var c = el("sPessoa"); if (c) { c.value = q; listar(); } }); }
-  };
-  function listar() {
-    var j = el("jInfo"), q = el("sPessoa").value.trim().replace(/^@/, "").replace(/[%_,()]/g, "");
-    var consulta = q.length < 2 ? sb.from("perfis").select("id,apelido,nome,avatar,publico").eq("publico", true).neq("id", usuario.id).order("criado", { ascending: false }).limit(12)
-      : sb.from("perfis").select("id,apelido,nome,avatar,publico").or("apelido.ilike.%" + q + "%,nome.ilike.%" + q + "%").neq("id", usuario.id).limit(15);
-    consulta.then(function (r) {
-      if (!aberta(tok)) return;
-      achados = r.data || [];
-      var box = j.querySelector(".res"), foi = jItens[jFoco];
-      box.innerHTML = (q.length < 2 ? '<div class="nada">' + (achados.length ? "Perfis públicos:" : "Digite o @ de um amigo.") + "</div>" : !achados.length ? '<div class="nada">Ninguém com esse nome.</div>' : "") +
-        achados.map(function (u, i) {
-          return '<div class="opcao pcab pes" data-r="' + i + '">' + avSocial(u.avatar) + "<span><b>@" + esc(u.apelido) + "</b><small>" +
-            esc(u.nome || "") + (u.publico ? "" : " 🔒") + "</small></span></div>";
-        }).join("");
-      refazerItens(j, foi);
-    });
-  }
-  el("sPessoa").oninput = function () { clearTimeout(espera); espera = setTimeout(listar, 300); };
-  listar();
-}
-
 // ---------- publicar: filme + foto + nota + review ----------
 function reduzirFotoPost(arq) {                 // até 1080 px no lado maior, jpeg (leve para o celular)
   return new Promise(function (ok, erro) {
@@ -2375,15 +2661,16 @@ function reduzirFotoPost(arq) {                 // até 1080 px no lado maior, j
     img.src = u;
   });
 }
-function abrirPublicar(f, volta) {
+function abrirPublicar(f, volta, txt0) {
   if (precisaLogin()) return;
   ++socialTok;
   var st = { f: f, foto: null, fotoUrl: "", spoiler: false, enviando: false, achados: [] };
   if (f) { var k0 = chave(f); st.nota = notas[k0] ? fmtNota(notas[k0].n) : ""; st.txt = opinioes[k0] ? opinioes[k0].t : ""; } else { st.nota = ""; st.txt = ""; }
+  if (txt0) st.txt = (st.txt ? st.txt + " " : "") + txt0;
   function guardar() { var n = el("pNota"), t = el("pTxt"); if (n) st.nota = n.value; if (t) st.txt = t.value; }
   function desenhar(foco) {
     var capa = st.f && st.f.capa ? url(st.f.capa) : "";
-    telaSocial("<h2>📸 Novo post</h2><div class='sub'>Conte o que você está assistindo. Quem segue você vê no Depois da Pipoca.</div>" +
+    telaSocial("<h2>📸 Novo post</h2><div class='sub'>Conte o que você está assistindo. Quem segue você vê no Clube Pipoca. Use # para criar um tópico (ex.: #Oscar).</div>" +
       (st.f ? '<div class="opcao pfsel" data-acao="trocarfilme"><i' + (capa ? ' style="background-image:url(&quot;' + esc(capa) + '&quot;)"' : "") + "></i><span><b>" +
               esc(st.f.nome) + "</b><small>Trocar filme</small></span></div>"
             : '<input id="pBusca" type="text" maxlength="40" autocomplete="off" placeholder="Qual filme? Digite o nome"><div class="res"></div>') +
@@ -2440,8 +2727,8 @@ function abrirPublicar(f, volta) {
     }).then(function (r) {
       if (r.error) throw r.error;
       if (st.fotoUrl) URL.revokeObjectURL(st.fotoUrl);
-      aviso("🍿 Publicado no <b>Depois da Pipoca</b>!", 2500);
-      abrirFeed("seguindo");
+      aviso("🍿 Publicado no <b>Clube Pipoca</b>!", 2500);
+      abrirClube("feed");
     }).catch(function (e) {
       console.warn(e); st.enviando = false;
       if (caminho) sb.storage.from("posts").remove([caminho]).then(function () {});
