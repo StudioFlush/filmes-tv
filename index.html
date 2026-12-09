@@ -275,14 +275,14 @@
   .hero .dots i.on { width: 30px; background: #FFC62A; }
   .linha { overflow: hidden; padding: 12px 8px; margin: -12px -8px; }
   .trilho { position: relative; display: flex; gap: 16px; transition: transform .3s ease; }
-  .cat { flex: none; width: 200px; height: 112px; border-radius: 16px; position: relative; overflow: hidden; cursor: pointer;
+  .hsec .cat { flex: none; width: 200px; height: 112px; border-radius: 16px; position: relative; overflow: hidden; cursor: pointer;
     background: #2A063D center 22% / cover no-repeat; border: 2px solid rgba(255, 244, 230, .15); transition: transform .15s; }
-  .cat:after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(20,3,30,.95), rgba(20,3,30,.25) 75%); }
-  .cat b { position: absolute; left: 6px; right: 6px; bottom: 10px; text-align: center; font-size: 19px; font-weight: 800; z-index: 1; line-height: 1.1; }
-  .cat .ic { position: absolute; top: 8px; left: 10px; font-size: 22px; z-index: 1; }
-  .cat.todas { background: rgba(42, 6, 61, .8); border-style: dashed; border-color: rgba(255, 198, 42, .6); }
-  .cat.todas b { color: #FFC62A; bottom: 40px; }
-  .cat.foco, .hp.foco { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px rgba(255, 198, 42, .7); transform: scale(1.06); z-index: 2; }
+  .hsec .cat:after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(20,3,30,.95), rgba(20,3,30,.25) 75%); }
+  .hsec .cat b { position: absolute; left: 6px; right: 6px; bottom: 10px; text-align: center; font-size: 19px; font-weight: 800; z-index: 1; line-height: 1.1; }
+  .hsec .cat .ic { position: absolute; top: 8px; left: 10px; font-size: 22px; z-index: 1; }
+  .hsec .cat.todas { background: rgba(42, 6, 61, .8); border-style: dashed; border-color: rgba(255, 198, 42, .6); }
+  .hsec .cat.todas b { color: #FFC62A; bottom: 40px; }
+  .hsec .cat.foco, .hp.foco { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px rgba(255, 198, 42, .7); transform: scale(1.06); z-index: 2; }
   .hp { flex: none; width: 190px; height: 268px; border-radius: 16px; position: relative; cursor: pointer; background: #2A063D center top / cover no-repeat;
     border: 2px solid rgba(255, 244, 230, .14); transition: transform .15s; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
   .hp .sc { position: absolute; top: 8px; right: 8px; background: rgba(20, 3, 30, .88); border: 1.5px solid #FFC62A; border-radius: 14px; padding: 1px 9px;
@@ -323,15 +323,15 @@
   html.cel .linha { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 4px 2px; margin: -4px -2px; }
   html.cel .linha::-webkit-scrollbar { display: none; }
   html.cel .trilho { gap: 10px; transform: none !important; }
-  html.cel .cat { width: 122px; height: 72px; border-radius: 12px; border-width: 1px; }
-  html.cel .cat b { font-size: 13px; bottom: 7px; } html.cel .cat .ic { font-size: 15px; top: 5px; left: 7px; }
-  html.cel .cat.todas b { bottom: 26px; }
+  html.cel .hsec .cat { width: 122px; height: 72px; border-radius: 12px; border-width: 1px; }
+  html.cel .hsec .cat b { font-size: 13px; bottom: 7px; } html.cel .hsec .cat .ic { font-size: 15px; top: 5px; left: 7px; }
+  html.cel .hsec .cat.todas b { bottom: 26px; }
   html.cel .hp { width: 112px; height: 158px; border-radius: 10px; border-width: 1px; }
   html.cel .hp .sc { font-size: 11px; padding: 0 6px; top: 5px; right: 5px; border-width: 1px; }
   html.cel .hp .fv { font-size: 13px; top: 4px; left: 6px; }
   html.cel .hp .nm { font-size: 11px; padding: 18px 6px 6px; }
   html.cel .hp.mais { font-size: 13px; }
-  html.cel .cat.foco, html.cel .hp.foco { box-shadow: none; transform: none; border-color: rgba(255, 244, 230, .14); }
+  html.cel .hsec .cat.foco, html.cel .hp.foco { box-shadow: none; transform: none; border-color: rgba(255, 244, 230, .14); }
 
   /* ---------- gaveta (☰) ---------- */
   #gavVeu { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 1, 16, .62); z-index: 20; display: none; }
@@ -353,7 +353,6 @@
   html.cel #cTopo { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 24; margin: 0 -22px 14px; padding: 10px 16px;
     background: rgba(28, 4, 41, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 198, 42, .12); }
   html.cel #cTopo #cHero { flex: 1; height: 52px; margin: 0; padding: 0; width: auto; }
-  html.cel #cSortear { display: none; }
   .atal { display: none; }
   html.cel .atal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: -6px 0 22px; }
   html.cel .atal .hf { height: 74px; border-radius: 14px; background: rgba(60, 10, 85, .55); border: 1px solid rgba(255, 198, 42, .25); cursor: pointer;
@@ -370,7 +369,7 @@
     display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 0 16px rgba(255, 198, 42, .5); }
   .hsec h3 .vt { display: none; }
   html.cel .hsec h3 .vt { display: block; margin-left: auto; font-size: 13px; font-weight: 600; opacity: .85; cursor: pointer; }
-  html.cel .hp.mais, html.cel .cat.todas { display: none; }
+  html.cel .hp.mais, html.cel .hsec .cat.todas { display: none; }
   #cNav { display: none; }
   html.cel #cNav { display: flex; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 720px; z-index: 25;
     background: rgba(24, 3, 35, .96); border-top: 1px solid rgba(255, 198, 42, .2); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
@@ -396,6 +395,50 @@
   #cGav .gi.conta { border: 1.5px solid rgba(255, 198, 42, .55); margin-bottom: 8px; }
   #cGav .gt { font-size: 14px; font-weight: 800; color: #FFC62A; margin: 14px 14px 6px; }
   #cGav .gs { height: 1px; background: rgba(255, 244, 230, .12); margin: 10px 8px; }
+
+  /* ---------- janela Categorias em blocos com imagem ---------- */
+  #jInfo .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  #jInfo .ctile { position: relative; height: 92px; border-radius: 16px; overflow: hidden; padding: 0 12px 9px; margin: 0;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; white-space: normal;
+    background: #3A0A55 center 22% / cover no-repeat; border: 2px solid rgba(255, 244, 230, .15); }
+  #jInfo .ctile:before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(20,3,30,.97) 18%, rgba(20,3,30,.5)); }
+  #jInfo .ctile > * { position: relative; }
+  #jInfo .ctile .ci { position: absolute; top: 7px; right: 10px; font-size: 20px; }
+  #jInfo .ctile b { font-size: 17px; line-height: 1.1; font-weight: 800; color: #FFF4E6; }
+  #jInfo .ctile small { font-size: 13px; opacity: .75; font-weight: 600; color: #FFF4E6; margin-top: 2px; }
+  #jInfo .ctile.atual { border-color: #FFC62A; }
+  #jInfo .ctile.atual b { color: #FFC62A; }
+  #jInfo .ctile.foco { background-color: #3A0A55; border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 20px rgba(255, 198, 42, .6); transform: scale(1.04); }
+  html.cel #jInfo .cats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  html.cel #jInfo .ctile { height: 72px; padding: 0 10px 7px; border-width: 1px; border-radius: 12px; }
+  html.cel #jInfo .ctile b { font-size: 14px; } html.cel #jInfo .ctile small { font-size: 11px; }
+  html.cel #jInfo .ctile .ci { font-size: 15px; top: 5px; right: 7px; }
+  html.cel #jInfo .ctile.foco { box-shadow: none; transform: none; border-color: rgba(255, 244, 230, .15); }
+  html.cel #jInfo .ctile.atual.foco { border-color: #FFC62A; }
+  /* ---------- Sortear / Trocar dentro da categoria (celular) ---------- */
+  #cAcoes, #cInfo { display: none; }
+  html.cel #cAcoes { display: flex; gap: 10px; margin: 14px 0 6px; }
+  html.cel #cAcoes #cSortear { flex: 1.25; width: auto; margin: 0; }
+  #cTrocar { flex: 1; height: 48px; border-radius: 24px; border: 1.5px solid rgba(255, 198, 42, .65); background: rgba(42, 6, 61, .6); color: #FFC62A;
+    font: inherit; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  #cTrocar svg, #cSortear svg { width: 20px; height: 20px; }
+  html.cel #cInfo { display: block; font-size: 13px; color: rgba(255, 244, 230, .75); text-align: center; margin: 2px 0 14px; }
+  html.cel #cInfo b { color: #FFC62A; }
+  /* ---------- topo do celular e avatar ---------- */
+  #cTopo button svg { width: 24px; height: 24px; }
+  #cPerfil { overflow: hidden; }
+  #cPerfil .av { width: 100%; height: 100%; font-size: 24px; }
+  .av { display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; border-radius: 50%; flex: none;
+    object-fit: cover; line-height: 1; overflow: hidden; }
+  .botao.tconta .av { width: 36px; height: 36px; font-size: 21px; border: 2px solid #2A063D; }
+  #jInfo h2 .av { width: 54px; height: 54px; font-size: 30px; vertical-align: middle; margin-right: 10px; border: 2px solid #FFC62A; }
+  html.cel #jInfo h2 .av { width: 40px; height: 40px; font-size: 22px; }
+  #jInfo .avs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 14px 0 4px; }
+  #jInfo .avo { height: 86px; padding: 0; justify-content: center; border-radius: 50%; width: 86px; margin: 0 auto; font-size: 44px; border: 3px solid transparent; }
+  #jInfo .avo.atual { border-color: #FFC62A; }
+  html.cel #jInfo .avs { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  html.cel #jInfo .avo { width: 58px; height: 58px; font-size: 30px; }
+  html.cel #jInfo .avo.foco { background-color: inherit; }
   /* ---------- celular / tela estreita (só no navegador; a TV usa o palco acima) ---------- */
   #cel { display: none; }
   html.cel, html.cel body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100%; }
@@ -454,16 +497,20 @@
   html.cel #jFilme .sin { font-size: 13px; }
   html.cel #jFilme .sin .txt { -webkit-line-clamp: 7; }
   html.cel #jFilme .meta .minha { font-size: 12px; padding: 0 7px; }
-  html.cel #jFilme .ops .opcao { font-size: 15px; }
+  html.cel #jFilme .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  html.cel #jFilme .ops .opcao { font-size: 14px; margin: 0; padding: 11px 8px; justify-content: center; text-align: center; }
+  html.cel #jFilme .ops [data-acao=assistir], html.cel #jFilme .ops [data-acao=fechar] { grid-column: 1 / -1; font-size: 15px; }
   html.cel #jInfo .grp { font-size: 13px; margin: 12px 0 7px; }
   html.cel #jInfo .cats { gap: 7px; }
   html.cel #jInfo .cat { height: 34px; padding: 0 12px; font-size: 13px; gap: 5px; cursor: pointer; }
   html.cel #jInfo .cat small { font-size: 11px; }
   html.cel #jInfo .cat.foco:not(.atual) { border-color: rgba(255, 244, 230, .15); box-shadow: none; background: rgba(0,0,0,.35); }
   html.cel #jInfo .cat.foco.atual { box-shadow: none; background: rgba(255, 198, 42, .14); color: #FFC62A; }
-  html.cel #jInfo .rs { font-size: 13px; gap: 10px; padding: 5px 8px; }
-  html.cel #jInfo .rs i { width: 32px; height: 42px; }
-  html.cel #jInfo .rs .m { font-size: 11px; gap: 6px; }
+  html.cel #jInfo .rs { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; row-gap: 3px; align-items: center; font-size: 14px; padding: 6px 8px; }
+  html.cel #jInfo .rs i { width: 34px; height: 46px; grid-row: 1 / 3; }
+  html.cel #jInfo .rs .n { white-space: normal; line-height: 1.2; align-self: end; }
+  html.cel #jInfo .rs .m { margin-left: 0; font-size: 11px; gap: 7px; align-self: start; }
+  html.cel #jInfo .rs .m img { height: 15px; }
   html.cel #jInfo .rs .m img { height: 14px; }
   html.cel #jInfo .rs.foco { background: rgba(255, 244, 230, .07); }
   html.cel #jInfo .nada { font-size: 13px; }
@@ -560,7 +607,8 @@
   <div id="cTopo"><button id="cMenu" type="button" aria-label="Menu"></button><div id="cHero"><div id="cFaixa"></div></div>
     <button id="cBusca" type="button" aria-label="Buscar"></button><button id="cPerfil" type="button" aria-label="Perfil"></button></div>
   <div id="cAbas"></div>
-  <button id="cSortear" type="button"></button>
+  <div id="cAcoes"><button id="cSortear" type="button"></button><button id="cTrocar" type="button"></button></div>
+  <div id="cInfo"></div>
   <div id="cFiltros"></div>
   <div id="cHome"></div>
   <div id="cGrade"></div>
@@ -605,6 +653,7 @@ var LAYOUT_PADRAO = {
     { acao: "ajuda",       x: 20, y: 606, w: 260, h: 46, cls: "lado" },
     { acao: "buscar",      x: 330, y: 18, w: 600, h: 56, cls: "tbusca", rot: "Buscar filmes pelo nome…" },
     { acao: "trocar",      x: 950, y: 18, w: 220, h: 56, cls: "tchip soTema" },
+    { acao: "sortear",     x: 1190, y: 18, w: 220, h: 56, cls: "tchip", rot: "Sortear" },
     { acao: "conta",       x: 1432, y: 18, w: 220, h: 56, cls: "tconta" }
   ],
   corFita: "#D7263D", corBorda: "#FFF4E6"
@@ -754,6 +803,77 @@ if (sb) sb.auth.onAuthStateChange(function (ev, sessao) {
   }, 0);
 });
 
+
+// ---------- foto / avatar do perfil ----------
+var AVATARES = [["🍿", "#FFC62A"], ["🎬", "#7B2FBE"], ["🎥", "#2E9AD6"], ["🦸", "#E8424B"], ["🧛", "#5A1A7A"], ["👽", "#1FB58F"],
+  ["🤖", "#6C7A89"], ["🦖", "#3E9B4F"], ["🧙", "#4B3BA8"], ["🐱", "#F28C28"], ["🎃", "#E66A1F"], ["🍫", "#8B4A2B"]];
+function avatarHtml(av) {
+  if (!av) return "";
+  if (av.indexOf("e:") === 0) {
+    var p = av.split(":"), cor = /^#[0-9A-Fa-f]{6}$/.test(p[2] || "") ? p[2] : "#FFC62A";
+    return '<span class="av" style="background:' + cor + '">' + esc(p[1] || "🍿") + "</span>";
+  }
+  if (av.indexOf(SB_URL + "/storage/v1/object/public/avatares/") === 0) return '<img class="av" src="' + esc(av) + '" alt="">';
+  return "";
+}
+function salvarAvatar(av, msg) {
+  return sb.from("perfis").update({ avatar: av }).eq("id", usuario.id).select().single().then(function (r) {
+    if (r.error) return aviso("Não deu para salvar agora.", 2800);
+    perfil = r.data; montarBotoes(); if (cel) montarChipsCel(); aviso(msg || "Foto do perfil salva 🍿", 2200); abrirConta();
+  });
+}
+function reduzirFoto(arq) {                 // recorta no meio e reduz para 256x256 (fica leve e rápida)
+  return new Promise(function (ok, erro) {
+    var img = new Image(), u = URL.createObjectURL(arq);
+    img.onload = function () {
+      var c = document.createElement("canvas"), t = 256, l = Math.min(img.width, img.height);
+      c.width = c.height = t;
+      c.getContext("2d").drawImage(img, (img.width - l) / 2, (img.height - l) / 2, l, l, 0, 0, t, t);
+      URL.revokeObjectURL(u);
+      c.toBlob(function (b) { b ? ok(b) : erro(); }, "image/jpeg", 0.86);
+    };
+    img.onerror = function () { URL.revokeObjectURL(u); erro(); };
+    img.src = u;
+  });
+}
+function abrirAvatar() {
+  if (!usuario) return abrirConta();
+  var j = el("jInfo"), atual = perfil && perfil.avatar;
+  var h = "<h2>" + (avatarHtml(atual) || "👤") + " Foto do perfil</h2><div class='sub'>Aparece no topo do site e, se o seu perfil for público, para quem vê suas avaliações.</div>" +
+    '<div class="avs">' + AVATARES.map(function (a, i) {
+      var v = "e:" + a[0] + ":" + a[1];
+      return '<div class="opcao avo' + (v === atual ? " atual" : "") + '" data-av="' + i + '" style="background:' + a[1] + '">' + a[0] + "</div>";
+    }).join("") + "</div>" +
+    '<div class="ops">' + (noApp ? "" : '<div class="opcao" data-acao="foto">📷 Usar uma foto minha</div>') +
+    (atual ? '<div class="opcao" data-acao="tirar">Remover foto</div>' : "") + '<div class="opcao" data-acao="voltar">Voltar</div></div>' +
+    (noApp ? "<div class='passos'>Para usar uma foto sua, entre pelo celular: ela aparece aqui na TV também.</div>" : "");
+  j.innerHTML = h;
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+  abrirJanela(j, lista, Math.max(0, lista.indexOf(j.querySelector(".avo.atual"))), "info");
+  j.style.width = "900px";
+  voltarA = function () { abrirConta(); };
+  aoOkInfo = function (it) {
+    var i = it.getAttribute("data-av"), a = it.getAttribute("data-acao");
+    if (i != null) return salvarAvatar("e:" + AVATARES[+i][0] + ":" + AVATARES[+i][1]);
+    if (a === "voltar") return abrirConta();
+    if (a === "tirar") return salvarAvatar(null, "Foto do perfil removida");
+    if (a === "foto") {
+      var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+      inp.onchange = function () {
+        var arq = inp.files && inp.files[0]; if (!arq) return;
+        it.textContent = "Enviando…";
+        reduzirFoto(arq).then(function (b) {
+          var caminho = usuario.id + "/foto.jpg";
+          return sb.storage.from("avatares").upload(caminho, b, { upsert: true, contentType: "image/jpeg", cacheControl: "60" }).then(function (r) {
+            if (r.error) throw r.error;
+            salvarAvatar(sb.storage.from("avatares").getPublicUrl(caminho).data.publicUrl + "?v=" + Date.now());
+          });
+        }).catch(function () { it.textContent = "📷 Usar uma foto minha"; aviso("Não deu para usar essa foto. Tente outra (JPG ou PNG).", 3500); });
+      };
+      inp.click();
+    }
+  };
+}
 // janela "Entrar / Minha conta"
 var pareando = null;
 function abrirNovaSenha(recuperando) {
@@ -850,7 +970,8 @@ function abrirConta(codigoTV) {
     return;
   }
   var nN = Object.keys(notas).length, nO = Object.keys(opinioes).length, nF = Object.keys(favoritos).length;
-  j.innerHTML = "<h2>👤 Minha conta</h2><div class='sub'>" + esc(usuario.email || "") + "</div>" +
+  j.innerHTML = "<h2>" + (avatarHtml(perfil && perfil.avatar) || "👤") + " Minha conta</h2><div class='sub'>" + esc(usuario.email || "") + "</div>" +
+    '<div class="opcao sp" data-acao="avatar">🖼️ Trocar foto do perfil</div>' +
     "<div class='cont'><span><b>" + nN + "</b> notas</span><span><b>" + nO + "</b> opiniões</span><span><b>" + nF + "</b> favoritos</span><span><b>" + Object.keys(assistidos).length + "</b> assistidos</span></div>" +
     "<div class='lbl'>Seu @ no Pipocou! (letras, números, ponto ou _)</div><div class='linha'><input id='cApelido' type='text' maxlength='20' autocomplete='off'><div class='opcao' data-acao='apelido'>Salvar</div></div>" +
     '<div class="opcao sp" data-acao="publico"></div>' +
@@ -869,6 +990,7 @@ function abrirConta(codigoTV) {
     var a = it.getAttribute("data-acao");
     if (it.tagName === "INPUT") { it.focus(); return; }
     if (a === "senha") return abrirNovaSenha();
+    if (a === "avatar") return abrirAvatar();
     if (a === "sair") { sb.auth.signOut().then(function () { gravar("syncDe", ""); fecharJanela(); aviso("Você saiu da conta. O que está neste aparelho continua aqui.", 3500); }); return; }
     if (a === "publico") {
       var novo = !(perfil && perfil.publico);
@@ -942,6 +1064,7 @@ function montarChipsCel() {
     };
   });
   el("cPerfil").classList.toggle("on", !!usuario);
+  el("cPerfil").innerHTML = avatarHtml(perfil && perfil.avatar) || icone("conta");
   el("cFiltros").innerHTML = filtros.map(function (b) {
     var at = b[0] === "inicio" ? vista === "inicio" && filtro === "todos" : b[0] === "todos" ? vista === "tema" && filtro === "todos" : b[0] === filtro;
     return '<div class="chip' + (at ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
@@ -1048,7 +1171,7 @@ function marcarAtivos() {
 function montarHome() {
   var alvo = cel ? el("cHome") : el("homeIn");
   if (cel) {
-    montarChipsCel(); el("cHome").style.display = "block"; ["cAbas", "cGrade", "cVazio"].forEach(function (id) { el(id).style.display = "none"; });
+    montarChipsCel(); el("cHome").style.display = "block"; ["cAbas", "cGrade", "cVazio", "cAcoes", "cInfo"].forEach(function (id) { el(id).style.display = "none"; });
   } else {
     el("home").style.display = "block"; el("filmes").innerHTML = ""; ["filmes", "detalhe", "vazio", "abas"].forEach(function (id) { el(id).style.display = "none"; });
   }
@@ -1253,7 +1376,7 @@ function montarBotoes() {
   posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
     var d = document.createElement("div"); d.className = "botao menu " + (m.cls || ""); d.acao = m.acao;
-    d.innerHTML = icone(m.acao) + "<span>" + esc(m.rot || rotulo(m.acao)) + "</span>";
+    d.innerHTML = (m.acao === "conta" && avatarHtml(perfil && perfil.avatar) || icone(m.acao)) + "<span>" + esc(m.rot || rotulo(m.acao)) + "</span>";
     posicao(d, m); cx.appendChild(d);
   });
 }
@@ -1363,6 +1486,12 @@ function montarGradeCel() {
       : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
   montarChipsCel();
+  var tt = temaObj(), tot = filtro === "todos" ? (tt.local ? locaisDoTema(tt) : estoqueDoTema(tt)).length : 0;
+  el("cTrocar").style.display = filtro === "todos" && tot > visiveis.length ? "" : "none";
+  el("cInfo").style.display = filtro === "todos" ? "" : "none";
+  el("cInfo").innerHTML = "<b>" + esc((tt.icone || "") + " " + tt.nome) + "</b> · " + (tot > visiveis.length ? visiveis.length + " de " + tot + " filmes — <b>Trocar</b> mostra outros" : tot + " filmes");
+  var abaAt = el("cAbas").querySelector(".ativa");
+  if (abaAt) el("cAbas").scrollLeft = Math.max(0, abaAt.offsetLeft - (el("cAbas").clientWidth - abaAt.offsetWidth) / 2);
   itens = Array.prototype.slice.call(document.querySelectorAll("#cGrade .ccard"));
   itens.forEach(function (c, i) {
     c.filme = visiveis[i];
@@ -1372,7 +1501,7 @@ function montarGradeCel() {
 }
 function montarGrade() {
   if (vista === "inicio" && filtro === "todos") return montarHome();
-  if (cel) { el("cHome").style.display = "none"; el("cAbas").style.display = ""; el("cGrade").style.display = ""; }
+  if (cel) { el("cHome").style.display = "none"; el("cAbas").style.display = ""; el("cGrade").style.display = ""; el("cAcoes").style.display = ""; }
   else { el("home").style.display = "none"; el("detalhe").style.display = ""; el("filmes").style.display = ""; }
   todos = filtro === "todos" ? filmesDoTema(temaObj()) : filtro === "emalta" ? emAlta(24) : todosOsFilmes();
   visiveis = todos.filter(function (f) {
@@ -1560,13 +1689,14 @@ function abrirJanelaFilme(f, topo, daBusca) {
   j.querySelector(".sin").innerHTML = (op ? '<div class="op">💬 Sua opinião: “' + esc(op.t) + "”</div>" : "") +
     '<div class="txt">' + esc(f.sinopse || (f.local ? "Filme adicionado por você." : "")) + "</div>";
   var ops = [["assistir", "▶  Assistir agora"]];
-  if (f.trailer) ops.push(["trailer", "🎬  Ver trailer no YouTube"]);
-  ops.push(["nota", mn ? "🍿  Sua nota: " + fmtNota(mn.n) + " · mudar" : "🍿  Dar pipocas (sua nota)"],
-           ["opiniao", op ? "✍️  Depois da pipoca: editar" : "✍️  Depois da pipoca (opinião)"]);
+  var cu = cel;                                       // no celular: botões em 2 colunas, nomes curtos
+  if (f.trailer) ops.push(["trailer", cu ? "🎬 Trailer" : "🎬  Ver trailer no YouTube"]);
+  ops.push(["nota", mn ? (cu ? "🍿 Nota " + fmtNota(mn.n) : "🍿  Sua nota: " + fmtNota(mn.n) + " · mudar") : (cu ? "🍿 Dar nota" : "🍿  Dar pipocas (sua nota)")],
+           ["opiniao", op ? (cu ? "✍️ Editar opinião" : "✍️  Depois da pipoca: editar") : (cu ? "✍️ Opinião" : "✍️  Depois da pipoca (opinião)")]);
   ops.push(
-    ["fav", favoritos[chave(f)] ? "♥  Tirar dos favoritos" : "♡  Favoritar"],
-    ["visto", assistidos[chave(f)] ? "↺  Desmarcar como assistido" : "✓  Marcar como assistido"]);
-  if (filtro === "todos" && !daBusca) ops.push(["remover", "✕  Remover desta aba"]);
+    ["fav", favoritos[chave(f)] ? (cu ? "♥ Favorito" : "♥  Tirar dos favoritos") : (cu ? "♡ Favoritar" : "♡  Favoritar")],
+    ["visto", assistidos[chave(f)] ? (cu ? "↺ Não assisti" : "↺  Desmarcar como assistido") : (cu ? "✓ Já assisti" : "✓  Marcar como assistido")]);
+  if (filtro === "todos" && !daBusca) ops.push(["remover", cu ? "✕ Remover" : "✕  Remover desta aba"]);
   ops.push(["fechar", "Voltar"]);
   j.querySelector(".ops").innerHTML = ops.map(function (o) { return '<div class="opcao" data-acao="' + o[0] + '">' + o[1] + "</div>"; }).join("");
   abrirJanela(j, Array.prototype.slice.call(j.querySelectorAll(".opcao")), 0, "filme");
@@ -1802,22 +1932,24 @@ function acaoBusca(it) {
 
 // ---------- categorias ----------
 function abrirCategorias() {
-  var j = el("jInfo"), h = "<h2>Categorias</h2><div class='sub'>Escolha uma aba — elas também ficam na fileira lá em cima.</div>";
+  var j = el("jInfo"), h = "<h2>🎬 Categorias</h2><div class='sub'>Escolha uma categoria para ver os filmes dela.</div>";
   GRUPOS.forEach(function (g) {
     var ts = temas.filter(function (t) { return grupoDe(t) === g[0]; });
     if (!ts.length) return;
     h += '<div class="grp">' + g[1] + '</div><div class="cats">' + ts.map(function (t) {
-      var n = t.local ? locaisDoTema(t).length : estoqueDoTema(t).length;
-      return '<div class="opcao cat' + (t.id === temaAtual && filtro === "todos" ? " atual" : "") + '" data-tema="' + esc(t.id) + '">' +
-        (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + " <small>" + n + "</small></div>";
+      var fs = t.local ? locaisDoTema(t) : estoqueDoTema(t), f1 = fs.filter(function (f) { return f.capa; })[0];
+      return '<div class="opcao ctile' + (t.id === temaAtual && filtro === "todos" && vista === "tema" ? " atual" : "") + '" data-tema="' + esc(t.id) + '"' +
+        (f1 ? " style=\"background-image:url('" + url(f1.capa) + "')\"" : "") + ">" +
+        '<span class="ci">' + esc(t.icone || "🍿") + "</span><b>" + esc(t.nome) + "</b><small>" + fs.length + " filmes</small></div>";
     }).join("") + "</div>";
   });
-  h += '<div class="grp">❤️ Minha lista</div><div class="cats">' +
-    [["favoritos", "♥ Favoritos"], ["assistidos", "✓ Já assistidos"], ["notas", "🍿 Minhas notas"]].map(function (b) {
-      return '<div class="opcao cat' + (filtro === b[0] ? " atual" : "") + '" data-filtro="' + b[0] + '">' + b[1] + "</div>";
+  h += '<div class="grp">🍿 Minha Pipoca</div><div class="cats">' +
+    [["favoritos", "♥️", "Favoritos", favoritos], ["assistidos", "✅", "Já assistidos", assistidos], ["notas", "🍿", "Minhas notas", notas]].map(function (b) {
+      return '<div class="opcao ctile' + (filtro === b[0] ? " atual" : "") + '" data-filtro="' + b[0] + '"><span class="ci">' + b[1] + "</span><b>" + b[2] +
+        "</b><small>" + Object.keys(b[3]).length + "</small></div>";
     }).join("") + "</div>" + '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
   j.innerHTML = h;
-  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao")), at = j.querySelector(".cat.atual");
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao")), at = j.querySelector(".ctile.atual");
   abrirJanela(j, lista, Math.max(0, lista.indexOf(at)), "info");
   j.style.width = "1240px";
   aoOkInfo = function (it) {
@@ -2007,6 +2139,8 @@ function carregar() {
 }
 el("veu").onclick = function () { if (!sorteando) window.voltar(); };
 el("cSortear").innerHTML = icone("sortear") + "Sortear filme";
+el("cTrocar").innerHTML = icone("trocar") + "Trocar filmes";
+el("cTrocar").onclick = function () { if (modo === "grade" && !sorteando) trocarFilmes(); };
 el("cSortear").onclick = function () { if (modo === "grade" && !sorteando) sortear(); };
 window.aoVoltar = function () { if (modo === "grade" && !sorteando) carregar(); };
 if (noApp) { try { el("versao").textContent = "v" + window.Android.versao(); } catch (e) {} }
