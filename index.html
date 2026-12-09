@@ -304,11 +304,12 @@ var LAYOUT_PADRAO = {
   detalhe: { x: 70, y: 826, w: 1220, h: 50 },
   sortear: { x: 1336, y: 316, w: 270, h: 164 },
   menu: [
-    { acao: "todos",      x: 1336, y: 506, w: 270, h: 62 },
-    { acao: "favoritos",  x: 1336, y: 582, w: 270, h: 62 },
-    { acao: "assistidos", x: 1336, y: 658, w: 270, h: 62 },
-    { acao: "adicionar",  x: 1336, y: 734, w: 270, h: 62 },
-    { acao: "ajuda",      x: 1336, y: 810, w: 270, h: 62 }
+    { acao: "todos",      x: 1336, y: 500, w: 270, h: 54 },
+    { acao: "favoritos",  x: 1336, y: 564, w: 270, h: 54 },
+    { acao: "assistidos", x: 1336, y: 628, w: 270, h: 54 },
+    { acao: "trocar",     x: 1336, y: 692, w: 270, h: 54 },
+    { acao: "adicionar",  x: 1336, y: 756, w: 270, h: 54 },
+    { acao: "ajuda",      x: 1336, y: 820, w: 270, h: 54 }
   ],
   corFita: "#D7263D", corBorda: "#FFF4E6"
 };
@@ -321,9 +322,10 @@ var ICONES = {
   ajuda: '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4"/><path d="M12 17.6v.1"/>',
   play: '<path d="M7 4.5v15l12.5-7.5z"/>',
   abas: '<rect x="2.5" y="6" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 6V3.5h10V6"/>',
-  adicionar: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'
+  adicionar: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  trocar: '<path d="M20 11.5A8 8 0 0 0 5.7 6.3L3.5 8.5M3.5 3.5v5h5M4 12.5a8 8 0 0 0 14.3 5.2l2.2-2.2M20.5 20.5v-5h-5"/>'
 };
-var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar" };
+var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes" };
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
 var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos" };
 
@@ -464,13 +466,49 @@ function montarAbas() {
     el("palco").style.backgroundImage = "url('" + fundo + "')";
   }
 }
-function filmesDoTema(t) {
-  return (t.filmes || []).filter(function (f) { return f && f.nome && !oculto(t, f); })
-    .concat(meus.filter(function (m) { return (m.tema || temas[0].id) === t.id; }).map(function (f) { f.local = true; return f; }));
+var selecao = ler("selecao", {});       // por aba: { mostra: [chaves], ja: { chave: 1 } } — o que "Trocar filmes" escolheu
+function estoqueDoTema(t) {             // todos os filmes da aba (os da vitrine + a reserva), menos os removidos
+  return (t.filmes || []).concat(t.reserva || []).filter(function (f) { return f && f.nome && !oculto(t, f); });
+}
+function locaisDoTema(t) {
+  return meus.filter(function (m) { return (m.tema || temas[0].id) === t.id; }).map(function (f) { f.local = true; return f; });
+}
+function filmesDoTema(t) {              // o que aparece na aba agora
+  var est = estoqueDoTema(t), N = (t.filmes || []).length, s = selecao[t.id], lista = [], tem = {};
+  if (s && s.mostra) {
+    var mapa = {}; est.forEach(function (f) { mapa[chave(f)] = f; });
+    s.mostra.forEach(function (k) { if (mapa[k] && !tem[k]) { tem[k] = 1; lista.push(mapa[k]); } });
+  }
+  [function (f) { return !(s && s.ja && s.ja[chave(f)]) && !assistidos[chave(f)]; }, function () { return true; }].forEach(function (pode) {
+    est.forEach(function (f) { var k = chave(f); if (lista.length < N && !tem[k] && (!s || pode(f))) { tem[k] = 1; lista.push(f); } });
+  });
+  return lista.concat(locaisDoTema(t));
+}
+function trocarFilmes() {
+  if (filtro !== "todos") filtro = "todos";
+  var t = temaObj(), est = estoqueDoTema(t), N = (t.filmes || []).length;
+  if (est.length <= N) { aviso("A aba <b>" + esc(t.nome) + "</b> ainda não tem outros filmes para trocar.", 3500); return; }
+  var atuais = filmesDoTema(t).filter(function (f) { return !f.local; }).map(chave), s = selecao[t.id] || { ja: {} };
+  s.ja = s.ja || {}; atuais.forEach(function (k) { s.ja[k] = 1; });
+  var sai = {}; atuais.forEach(function (k) { sai[k] = 1; });
+  var novos = est.filter(function (f) { return !s.ja[chave(f)] && !assistidos[chave(f)]; }), voltou = false;
+  if (novos.length < N) {               // a reserva acabou: começa de novo, sem repetir os que acabaram de sair
+    voltou = true; s.ja = {}; atuais.forEach(function (k) { s.ja[k] = 1; });
+    var ja = {}; novos.forEach(function (f) { ja[chave(f)] = 1; });
+    [function (f) { return !assistidos[chave(f)] && !sai[chave(f)]; }, function (f) { return !sai[chave(f)]; }, function () { return true; }].forEach(function (pode) {
+      est.forEach(function (f) { if (novos.length < N && !ja[chave(f)] && pode(f)) { ja[chave(f)] = 1; novos.push(f); } });
+    });
+  }
+  novos = novos.slice(0, N);
+  s.mostra = novos.map(chave); novos.forEach(function (f) { s.ja[chave(f)] = 1; });
+  selecao[t.id] = s; gravar("selecao", selecao);
+  foco = 0; montarGrade();
+  var inedit = novos.filter(function (f) { return !assistidos[chave(f)]; }).length;
+  aviso("🔄 Nova seleção em <b>" + esc(t.nome) + "</b>: " + inedit + " filmes que você ainda não assistiu" + (voltou ? " (voltando ao começo da lista)" : "") + " 🍿", 3500);
 }
 function todosOsFilmes() {               // de todos os temas, sem repetir (para Favoritos e Já assistidos)
   var vistos = {}, lista = [];
-  temas.forEach(function (t) { filmesDoTema(t).forEach(function (f) { if (!vistos[chave(f)]) { vistos[chave(f)] = 1; lista.push(f); } }); });
+  temas.forEach(function (t) { estoqueDoTema(t).concat(locaisDoTema(t)).forEach(function (f) { if (!vistos[chave(f)]) { vistos[chave(f)] = 1; lista.push(f); } }); });
   return lista;
 }
 function montarGradeCel() {
@@ -492,7 +530,7 @@ function montarGradeCel() {
     vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme e marque ♥ Favoritar."
       : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
-  var filtros = [["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["adicionar", "Adicionar"], ["ajuda", "Como usar"]];
+  var filtros = [["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["trocar", "Trocar filmes"], ["adicionar", "Adicionar"], ["ajuda", "Como usar"]];
   el("cFiltros").innerHTML = filtros.map(function (b) {
     return '<div class="chip' + (b[0] === filtro ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
   }).join("");
@@ -502,6 +540,7 @@ function montarGradeCel() {
       var a = d.getAttribute("data-acao");
       if (a === "adicionar") return abrirAdicionar();
       if (a === "ajuda") return abrirTutorial();
+      if (a === "trocar") return trocarFilmes();
       filtro = a; montarGrade();
     };
   });
@@ -591,7 +630,8 @@ function mostrarDetalhe() {
     var txt = { sortear: "Sorteia um filme que você ainda não assistiu", todos: "Mostra os filmes do tema",
       favoritos: "Mostra só os seus favoritos", assistidos: "Mostra os filmes que você já abriu",
       adicionar: "Adiciona um filme nesta TV (e cria sua própria aba, se quiser)",
-      ajuda: "Mostra um tutorial rápido de como usar" }[it && it.acao] || "";
+      ajuda: "Mostra um tutorial rápido de como usar",
+      trocar: "Troca os filmes desta aba por outros que você ainda não assistiu" }[it && it.acao] || "";
     box.innerHTML = '<span style="opacity:.8">' + esc(txt) + "</span>";
   }
 }
@@ -621,6 +661,7 @@ function ok() {
   if (it.acao === "sortear") return sortear();
   if (it.acao === "adicionar") return abrirAdicionar();
   if (it.acao === "ajuda") return abrirTutorial();
+  if (it.acao === "trocar") return trocarFilmes();
   if (it.tema) {
     if (it.tema === temaAtual && temaObj().local) return abrirRenomear(temaObj());
     temaAtual = it.tema; gravar("tema", temaAtual); filtro = "todos";
@@ -666,7 +707,7 @@ function abrirJanelaFilme(f, topo) {
   filmeAberto = f;
   var j = el("jFilme"), s = info(f), capa = url(f.capa);
   j.querySelector(".capa").style.backgroundImage = capa ? "url('" + capa + "')" : "linear-gradient(160deg,#8a1d14,#2a0b06)";
-  j.querySelector(".topo").innerHTML = topo || (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "");
+  j.querySelector(".topo").innerHTML = topo || (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "") + (f.aluguel ? (f.premio ? " · " : "") + "💰 aluguel no Prime Video" : "");
   j.querySelector("h2").textContent = f.nome;
   j.querySelector(".meta").innerHTML = logoHtml(s) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") +
     (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") + (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
@@ -798,9 +839,9 @@ function marcarJanela() { jItens.forEach(function (it, k) { it.classList.toggle(
 function abrirTutorial() {
   var tv = !cel, j = el("jInfo");
   var passos = [
-    ["abas", "Escolha um <b>tema</b> nas abas lá em cima: Natal, Romance, Comédia, Terror, Filmes de 2026" + (tv ? " (seta para cima)." : ".")],
+    ["abas", "Escolha um <b>tema</b> nas abas lá em cima: Natal, Romance, Comédia, Terror, Animação, Oscar…" + (tv ? " (seta para cima)." : ".")],
     ["play", (tv ? "Escolha um filme e aperte <b>OK</b>" : "<b>Toque</b> num filme") + " → <b>Assistir agora</b> abre o filme direto no streaming."],
-    ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu."],
+    ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu. Já viu quase tudo? <b>Trocar filmes</b> traz outra seleção."],
     ["favoritos", "Na janela do filme: sinopse, nota do IMDb, <b>trailer</b>, ♥ Favorito, ✓ Assistido e <b>Remover desta aba</b>."],
     ["adicionar", "<b>Adicionar</b>: coloque um filme seu e crie sua própria aba (ex.: <b>Meu Cinema</b>). O nome é você quem escolhe — e dá para renomear depois " +
       (tv ? "apertando OK de novo na aba." : "tocando de novo na aba.")]
