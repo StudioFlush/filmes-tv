@@ -299,15 +299,19 @@
   html.cel .hsec { margin-bottom: 20px; }
   html.cel .hsec h3 { font-size: 17px; margin-bottom: 9px; }
   html.cel .hsec h3 small { font-size: 12px; }
-  html.cel .hero { height: 230px; border-radius: 18px; }
-  html.cel .hero .esc { background: linear-gradient(0deg, rgba(20,3,30,.97) 0, rgba(20,3,30,.75) 45%, rgba(20,3,30,.1) 100%); }
-  html.cel .hero .txt { left: 16px; right: 16px; top: auto; bottom: 30px; width: auto; }
+  html.cel .hero { height: 270px; border-radius: 20px; }
+  html.cel .hero .bg { background-position: 70% 30%; }
+  html.cel .hero .esc { background: linear-gradient(90deg, rgba(20,3,30,.95) 0, rgba(20,3,30,.8) 45%, rgba(20,3,30,.1) 80%), linear-gradient(0deg, rgba(20,3,30,.6), transparent 40%); }
+  html.cel .hero .txt { left: 16px; top: 16px; bottom: 30px; width: 62%; display: flex; flex-direction: column; align-items: flex-start; }
   html.cel .hero .selo { font-size: 11px; padding: 2px 9px; }
   html.cel .hero h1 { font-size: 24px; margin: 8px 0 5px; }
   html.cel .hero .mt { font-size: 12px; gap: 8px; }
   html.cel .hero .mt img { height: 15px; }
-  html.cel .hero p { display: none; }
-  html.cel .hero .bts { gap: 8px; margin-top: 10px; }
+  html.cel .hero .txt { width: 66%; }
+  html.cel .hb { white-space: nowrap; padding: 0 11px; font-size: 12.5px; }
+  html.cel .hero .mt { flex-wrap: wrap; row-gap: 4px; } html.cel .hero .mt > * { white-space: nowrap; }
+  html.cel .hero p { font-size: 12px; line-height: 1.35; margin: 6px 0 0; -webkit-line-clamp: 4; }
+  html.cel .hero .bts { gap: 8px; margin-top: auto; }
   html.cel .hb { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 12px; border-width: 1.5px; }
   html.cel .hb.foco, html.cel .hseta.foco { box-shadow: none; transform: none; }
   html.cel .hseta { display: none; }
@@ -339,10 +343,42 @@
   .botao.tham { z-index: 23; justify-content: center; padding: 0; gap: 0; background: rgba(20, 3, 30, .55); border-radius: 18px; }
   .botao.tham span { display: none; }
   .botao.tham svg { width: 30px; height: 30px; }
-  #cMenu { position: absolute; left: 16px; top: 18px; width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid rgba(255, 244, 230, .25);
+  #cMenu, #cBusca, #cPerfil { width: 44px; height: 44px; flex: none; border-radius: 14px; border: 1.5px solid rgba(255, 244, 230, .25);
     background: rgba(20, 3, 30, .6); color: #FFF4E6; display: none; align-items: center; justify-content: center; padding: 0; z-index: 3; }
   #cMenu svg { width: 24px; height: 24px; }
-  html.cel #cMenu { display: flex; }
+  html.cel #cMenu, html.cel #cBusca, html.cel #cPerfil { display: flex; }
+  #cBusca, #cPerfil { border-radius: 50%; }
+  #cPerfil.on { border-color: #FFC62A; color: #FFC62A; }
+  #cTopo { display: none; }
+  html.cel #cTopo { display: flex; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 24; margin: 0 -22px 14px; padding: 10px 16px;
+    background: rgba(28, 4, 41, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 198, 42, .12); }
+  html.cel #cTopo #cHero { flex: 1; height: 52px; margin: 0; padding: 0; width: auto; }
+  html.cel #cSortear { display: none; }
+  .atal { display: none; }
+  html.cel .atal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: -6px 0 22px; }
+  html.cel .atal .hf { height: 74px; border-radius: 14px; background: rgba(60, 10, 85, .55); border: 1px solid rgba(255, 198, 42, .25); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; text-align: center; }
+  html.cel .atal svg { width: 25px; height: 25px; color: #FFC62A; }
+  html.cel .atal .fogo { font-size: 22px; line-height: 25px; }
+  .sortb { display: none; }
+  html.cel .sortb { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 18px; margin: -4px 0 22px; cursor: pointer;
+    background: linear-gradient(90deg, #4B0D6B, #2A063D); border: 1.5px solid rgba(255, 198, 42, .45); box-shadow: 0 0 22px rgba(255, 140, 0, .15); }
+  .sortb .bal { font-size: 42px; line-height: 1; }
+  .sortb b { display: block; color: #FFC62A; font-size: 19px; font-weight: 900; }
+  .sortb small { font-size: 13px; opacity: .85; }
+  .sortb .pl { margin-left: auto; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #FFC62A; color: #2A063D;
+    display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 0 16px rgba(255, 198, 42, .5); }
+  .hsec h3 .vt { display: none; }
+  html.cel .hsec h3 .vt { display: block; margin-left: auto; font-size: 13px; font-weight: 600; opacity: .85; cursor: pointer; }
+  html.cel .hp.mais, html.cel .cat.todas { display: none; }
+  #cNav { display: none; }
+  html.cel #cNav { display: flex; position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 720px; z-index: 25;
+    background: rgba(24, 3, 35, .96); border-top: 1px solid rgba(255, 198, 42, .2); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  #cNav .ni { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600;
+    padding: 6px 2px; border-radius: 14px; color: rgba(255, 244, 230, .85); text-align: center; line-height: 1.1; cursor: pointer; }
+  #cNav .ni svg { width: 24px; height: 24px; }
+  #cNav .ni.ativa { color: #FFC62A; background: rgba(255, 198, 42, .12); }
   #cGav { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; display: none; }
   #cGav.abre { display: block; }
   #cGav .fundo { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 1, 16, .62); }
@@ -366,7 +402,7 @@
   html.cel body { background: linear-gradient(180deg, #2A063D 0, #1C0429 420px) #1C0429; }
   html.cel #laterais { display: none; }
   html.cel #palco { display: none; }
-  html.cel #cel { display: block; position: relative; max-width: 720px; margin: 0 auto; padding: 0 22px 56px; }
+  html.cel #cel { display: block; position: relative; max-width: 720px; margin: 0 auto; padding: 0 22px 100px; }
   #cHero { position: relative; width: 92%; margin: 14px auto 18px; padding-top: 34.4%; background: center / contain no-repeat; }
   #cFaixa { display: none; }
   #cAbas, #cFiltros { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -479,7 +515,7 @@
   html.cel #jInfo input.foco { border-color: rgba(255, 244, 230, .25); box-shadow: none; }
   html.cel #jInfo .ops { flex-wrap: wrap; gap: 10px; margin-top: 12px; }
   html.cel #jInfo .ops .opcao:first-child { background: #FFC62A; color: #2A063D; border-color: #FFC62A; }
-  html.cel #aviso { position: fixed; bottom: 22px; white-space: normal; width: max-content; max-width: 90vw; font-size: 15px;
+  html.cel #aviso { position: fixed; bottom: 92px; white-space: normal; width: max-content; max-width: 90vw; font-size: 15px;
     padding: 12px 20px; border-width: 1.5px; border-radius: 14px; }
   #versao { position: fixed; right: 8px; bottom: 4px; font-size: 11px; opacity: .3; }
 </style>
@@ -521,8 +557,8 @@
   <div id="aviso"></div>
 </div>
 <div id="cel">
-  <button id="cMenu" type="button" aria-label="Menu"></button>
-  <div id="cHero"><div id="cFaixa"></div></div>
+  <div id="cTopo"><button id="cMenu" type="button" aria-label="Menu"></button><div id="cHero"><div id="cFaixa"></div></div>
+    <button id="cBusca" type="button" aria-label="Buscar"></button><button id="cPerfil" type="button" aria-label="Perfil"></button></div>
   <div id="cAbas"></div>
   <button id="cSortear" type="button"></button>
   <div id="cFiltros"></div>
@@ -530,6 +566,7 @@
   <div id="cGrade"></div>
   <div id="cVazio"></div>
 </div>
+<nav id="cNav"></nav>
 <div id="cGav"><div class="fundo"></div><div class="gv"></div></div>
 <div id="versao"></div>
 
@@ -585,6 +622,10 @@ var ICONES = {
   trocar: '<path d="M20 11.5A8 8 0 0 0 5.7 6.3L3.5 8.5M3.5 3.5v5h5M4 12.5a8 8 0 0 0 14.3 5.2l2.2-2.2M20.5 20.5v-5h-5"/>',
   buscar: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5 5"/>',
   gaveta: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  sobre: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/>',
+  explorar: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
+  minha: '<path d="M4.5 9.5h15l-1.8 10.5H6.3z"/><path d="M7.5 9.5a2.2 2.2 0 0 1 1.4-4 2.6 2.6 0 0 1 5-.5 2.3 2.3 0 0 1 3.6 4.5"/><path d="M10 13v4M14 13v4"/>',
+  depois: '<path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 10.8h.01M12 10.8h.01M15.5 10.8h.01"/>',
   inicio: '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/>',
   lancamentos: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
   emalta: '<path d="M4 20v-6M9.5 20V9M15 20v-7M20.5 20V5"/>',
@@ -823,7 +864,20 @@ function abrirParearTV() {
 }
 
 function montarChipsCel() {
-  var filtros = [["inicio", "Início"], ["buscar", "Buscar"], ["categorias", "Categorias"], ["favoritos", "Favoritos"], ["conta", rotulo("conta")]];
+  var minha = vista === "tema" && (filtro === "favoritos" || filtro === "assistidos" || filtro === "notas");
+  el("cFiltros").style.display = minha ? "" : "none";
+  var filtros = [["favoritos", "Favoritos"], ["assistidos", "Assistidos"], ["notas", "Minhas notas"]];
+  var navAt = vista === "inicio" && filtro === "todos" ? "inicio" : filtro === "notas" ? "depois" : minha ? "minha" : "explorar";
+  el("cNav").innerHTML = [["inicio", "Início"], ["explorar", "Explorar"], ["minha", "Minha Pipoca"], ["depois", "Depois da Pipoca"], ["conta", "Perfil"]].map(function (b) {
+    return '<div class="ni' + (b[0] === navAt ? " ativa" : "") + '" data-a="' + b[0] + '">' + icone(b[0]) + "<span>" + b[1] + "</span></div>";
+  }).join("");
+  Array.prototype.forEach.call(el("cNav").children, function (d) {
+    d.onclick = function () {
+      var a = d.getAttribute("data-a"); if (modo !== "grade" || sorteando) return;
+      acaoCel(a === "explorar" ? "categorias" : a === "minha" ? "favoritos" : a === "depois" ? "notas" : a);
+    };
+  });
+  el("cPerfil").classList.toggle("on", !!usuario);
   el("cFiltros").innerHTML = filtros.map(function (b) {
     var at = b[0] === "inicio" ? vista === "inicio" && filtro === "todos" : b[0] === "todos" ? vista === "tema" && filtro === "todos" : b[0] === filtro;
     return '<div class="chip' + (at ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
@@ -941,26 +995,30 @@ function montarHome() {
     return '<div class="hf hp' + (assistidos[k] ? " visto" : "") + '" data-f="' + i + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
       (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (favoritos[k] ? '<div class="fv">♥</div>' : "") + "</div>";
   }
-  function secao(titulo, dentro, extra) {
-    return '<div class="hsec"><h3>' + titulo + (extra ? "<small>" + extra + "</small>" : "") + '</h3><div class="linha"><div class="trilho">' + dentro + "</div></div></div>";
+  function secao(titulo, dentro, extra, ver) {
+    return '<div class="hsec"><h3>' + titulo + (extra ? "<small>" + extra + "</small>" : "") + (cel && ver ? '<span class="hf vt" ' + ver + ">" + (ver.indexOf("cats") > 0 ? "Ver todas" : "Ver todos") + " ›</span>" : "") +
+      '</h3><div class="linha"><div class="trilho">' + dentro + "</div></div></div>";
   }
   heroLista = destaques(); if (heroI >= heroLista.length) heroI = 0;
   var h = '<div class="hsec hsHero">' + (heroLista.length ? '<div class="hero"><div class="bg"></div><div class="esc"></div><div class="txt">' +
     '<div class="selo">👑 Em destaque no Pipocou!</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
+  if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
+    'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
     var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], capa = f1 ? url(f1.capa) : "";
     return '<div class="hf cat" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + '><span class="ic">' + esc(t.icone || "🍿") + "</span><b>" + esc(t.nome) + "</b></div>";
-  }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias");
+  }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias", 'data-h="cats"');
   var alta = emAlta(12);
-  if (alta.length) h += secao("⭐ Em alta no Pipocou", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados");
+  if (alta.length) h += secao("⭐ Em alta no Pipocou", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados", 'data-h="emalta"');
+  if (cel) h += '<div class="hf sortb" data-h="sortear"><span class="bal">🍿</span><div><b>Sorteio de Filme</b><small>Não sabe o que assistir hoje?</small></div><span class="pl">▶</span></div>';
   var favs = todosOsFilmes().filter(function (f) { return favoritos[chave(f)]; }).slice(0, 12);
-  if (favs.length) h += secao("♥ Sua lista", favs.map(poster).join("") + '<div class="hf hp mais" data-h="favoritos">Ver todos ›</div>');
+  if (favs.length) h += secao("♥ Sua lista", favs.map(poster).join("") + '<div class="hf hp mais" data-h="favoritos">Ver todos ›</div>', "", 'data-h="favoritos"');
   FILEIRAS.forEach(function (id) {
     var t = temaPorId(id); if (!t) return;
     var fs = filmesDoTema(t).slice(0, 12); if (!fs.length) return;
-    h += secao(esc(t.icone || "") + " " + esc(t.nome), fs.map(poster).join("") + '<div class="hf hp mais" data-t="' + esc(t.id) + '">Ver todos ›</div>');
+    h += secao(esc(t.icone || "") + " " + esc(t.nome), fs.map(poster).join("") + '<div class="hf hp mais" data-t="' + esc(t.id) + '">Ver todos ›</div>', "", 'data-t="' + esc(t.id) + '"');
   });
   alvo.innerHTML = h;
   var hfs = Array.prototype.slice.call(alvo.querySelectorAll(".hf"));
@@ -1005,6 +1063,7 @@ function okHome(it) {
   }
   if (a === "ant" || a === "prox") { heroI = (heroI + (a === "prox" ? 1 : -1) + heroLista.length) % heroLista.length; heroMostrar(); return; }
   if (a === "cats") return abrirCategorias();
+  if (a === "lancamentos" || a === "sortear" || a === "sobre") return acaoCel(a === "sobre" ? "ajuda" : a);
   if (a === "emalta" || a === "favoritos") { filtro = a; irPara("tema"); }
 }
 function heroMostrar() {
@@ -1117,6 +1176,8 @@ function aplicar(cfg) {
   montarBotoes();
   el("gavVeu").onclick = function () { fecharGaveta(); };
   el("cMenu").innerHTML = icone("gaveta"); el("cMenu").onclick = abrirGavetaCel;
+  el("cBusca").innerHTML = icone("buscar"); el("cBusca").onclick = function () { if (modo === "grade" && !sorteando) abrirBusca(""); };
+  el("cPerfil").innerHTML = icone("conta"); el("cPerfil").onclick = function () { if (modo === "grade" && !sorteando) abrirConta(); };
   montarGrade();
 }
 
