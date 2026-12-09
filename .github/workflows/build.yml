@@ -12,6 +12,7 @@ on:
       - "arte/**"
       - "*.md"
       - "ferramentas/**"
+      - "supabase/**"
       - ".github/workflows/lancamentos.yml"
   workflow_dispatch:
 

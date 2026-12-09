@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipocou! — configurar o Supabase</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #1C0429; color: #FFF4E6; line-height: 1.45; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 18px 60px; }
+  h1 { color: #FFC62A; font-size: 24px; margin: 6px 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; color: #FFC62A; }
+  p, li { font-size: 15px; }
+  ol { padding-left: 20px; }
+  b { color: #FFC62A; }
+  button { width: 100%; height: 52px; border: 0; border-radius: 26px; font: inherit; font-size: 17px; font-weight: 800;
+    color: #2A063D; background: linear-gradient(180deg, #FFD553, #FFB300); margin: 8px 0; }
+  button.ok { background: #7fe3a1; }
+  pre { background: rgba(0,0,0,.35); border-radius: 12px; padding: 12px; font-size: 11px; max-height: 120px; overflow: auto; white-space: pre-wrap; }
+  a { color: #FFC62A; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🍿 Configurar o login do Pipocou!</h1>
+  <p>Leva uns 5 minutos pelo celular. Siga os passos na ordem.</p>
+
+  <h2>1. Criar a conta e o projeto</h2>
+  <ol>
+    <li>Abra <a href="https://supabase.com/dashboard/sign-up" target="_blank">supabase.com</a> e entre com o GitHub (ou e-mail).</li>
+    <li>Toque em <b>New project</b>. Nome: <b>pipocou</b>. Região: <b>South America (São Paulo)</b>.</li>
+    <li>Em <b>Database password</b> toque em <b>Generate</b> (não precisa anotar nem me mandar). Toque em <b>Create</b> e espere ~2 min.</li>
+  </ol>
+
+  <h2>2. Criar as tabelas (copiar e colar)</h2>
+  <button id="bSql">📋 Copiar o código do banco</button>
+  <pre id="sql">carregando…</pre>
+  <ol>
+    <li>No projeto, menu ☰ → <b>SQL Editor</b> → <b>New query</b>.</li>
+    <li>Cole, toque em <b>Run</b>. Deve aparecer <b>Success. No rows returned</b>.</li>
+  </ol>
+
+  <h2>3. E-mail com código (para entrar pela TV)</h2>
+  <button id="bMail">📋 Copiar o modelo do e-mail</button>
+  <pre id="mail"></pre>
+  <ol>
+    <li>Menu ☰ → <b>Authentication</b> → <b>Emails</b> (ou Email Templates).</li>
+    <li>Abra <b>Magic Link</b>: Subject <b>Seu código do Pipocou!</b>, apague o corpo, cole e <b>Save</b>.</li>
+    <li>Faça o mesmo em <b>Confirm signup</b>.</li>
+  </ol>
+
+  <h2>4. Me mandar duas coisas</h2>
+  <ol>
+    <li>Menu ☰ → <b>Project Settings</b> → <b>Data API</b> (ou API): copie a <b>Project URL</b>.</li>
+    <li>Em <b>API Keys</b>: copie a chave <b>anon / public</b> (ou <b>publishable</b>).</li>
+  </ol>
+  <p>Essas duas são feitas para ficar dentro do app — pode me mandar pelo chat. <b>Nunca</b> mande a <b>service_role / secret</b> nem a senha do banco.</p>
+</main>
+<script>
+var MAIL = '<h2 style="color:#6a1590">🍿 Pipocou!</h2>\n<p>Seu código para entrar:</p>\n<p style="font-size:34px;font-weight:800;letter-spacing:6px">{{ .Token }}</p>\n<p>Digite esse código na TV ou no celular. Ele vale por 1 hora.</p>\n<p style="color:#888;font-size:12px">Não pediu? É só ignorar este e-mail.</p>';
+document.getElementById("mail").textContent = MAIL;
+fetch("setup.sql", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { document.getElementById("sql").textContent = t; });
+function copiar(id, b, txt) {
+  var t = document.getElementById(id).textContent;
+  function feito() { b.textContent = "✓ Copiado! Agora é só colar"; b.className = "ok"; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(feito, velho); else velho();
+  function velho() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); feito(); }
+}
+document.getElementById("bSql").onclick = function () { copiar("sql", this); };
+document.getElementById("bMail").onclick = function () { copiar("mail", this); };
+</script>
+</body>
+</html>
