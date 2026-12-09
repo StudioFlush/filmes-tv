@@ -878,7 +878,7 @@ function abrirAvatar() {
 var pareando = null;
 function abrirNovaSenha(recuperando) {
   var j = el("jInfo");
-  j.innerHTML = "<h2>🔑 " + (recuperando ? "Crie sua nova senha" : "Criar ou trocar senha") + "</h2><div class='sub'>" + esc((usuario && usuario.email) || "") +
+  j.innerHTML = "<h2>🔑 " + (recuperando ? "Crie uma senha" : "Criar ou trocar senha") + "</h2><div class='sub'>" + esc((usuario && usuario.email) || "") +
     " — depois é só entrar com e-mail e senha em qualquer navegador ou aparelho.</div>" +
     "<div class='lbl'>Nova senha (mínimo 6 caracteres)</div><input id='cNova' type='password' autocomplete='new-password' maxlength='72'>" +
     '<div class="ops"><div class="opcao" data-acao="salvar">Salvar senha</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
@@ -910,6 +910,7 @@ function abrirConta(codigoTV) {
       "<div class='lbl'>E-mail</div><input id='cEmail' type='email' autocomplete='email' maxlength='80'>" +
       "<div class='lbl'>Senha (mínimo 6 caracteres)</div><input id='cSenha' type='password' autocomplete='current-password' maxlength='72'>" +
       '<div class="ops"><div class="opcao" data-acao="entrar">Entrar</div><div class="opcao" data-acao="criar">Criar conta</div></div>' +
+      '<div class="ops"><div class="opcao" data-acao="codigo">🔗 Já entrei em outro aparelho: usar código</div></div>' +
       '<div class="ops"><div class="opcao" data-acao="esqueci">Esqueci a senha</div><div class="opcao" data-acao="link">Entrar por link no e-mail</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
     el("cEmail").placeholder = cel ? "voce@email.com" : "voce@email.com — OK para digitar";
     el("cSenha").placeholder = cel ? "sua senha" : "OK para digitar";
@@ -919,7 +920,7 @@ function abrirConta(codigoTV) {
       var m = (e && e.message) || "";
       if (/invalid login/i.test(m)) return "E-mail ou senha incorretos. Se você só entrava pelo link do e-mail, toque em <b>Esqueci a senha</b> para criar uma.";
       if (/not confirmed/i.test(m)) return "Falta confirmar o e-mail: toque no link que mandamos (pode abrir em qualquer navegador) e depois volte aqui e toque em <b>Entrar</b>.";
-      if (/rate|limit|seconds/i.test(m)) return "Muitos pedidos agora. Espere um pouco e tente de novo.";
+      if (/rate|limit|seconds/i.test(m)) return "O Pipocou! chegou ao limite de e-mails por hora. Tente daqui a 1 hora — ou, se você já está dentro da conta em outro aparelho, toque em <b>Já entrei em outro aparelho: usar código</b>.";
       if (/password/i.test(m) && /6|short|least/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
       return "Não deu: " + esc(m);
     }
@@ -930,6 +931,7 @@ function abrirConta(codigoTV) {
     }
     aoOkInfo = function (it) {
       if (it.tagName === "INPUT") { it.focus(); return; }
+      if (it.getAttribute("data-acao") === "codigo") return abrirParearTV();
       var a = it.getAttribute("data-acao"), em = el("cEmail").value.trim(), se = el("cSenha").value;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { aviso("Confira o e-mail.", 2500); jFoco = 0; marcarJanela(); return; }
       var rot = it.textContent;
@@ -953,7 +955,7 @@ function abrirConta(codigoTV) {
       if (a === "esqueci") {
         it.textContent = "Enviando…";
         return sb.auth.resetPasswordForEmail(em, { redirectTo: volta }).then(function (r) {
-          volte(); if (r.error) return aviso(msgErro(r.error), 5000);
+          volte(); if (r.error) return aviso(msgErro(r.error), 9000);
           aviso2("🔑 Criar nova senha", "Mandamos um link para <b>" + esc(em) + "</b>.<br><br>Toque nele, crie a senha na página que abrir (em qualquer navegador)" +
             " e depois volte <b>aqui</b> e entre com o e-mail e a senha nova.");
         });
@@ -961,7 +963,7 @@ function abrirConta(codigoTV) {
       if (a === "link") {
         it.textContent = "Enviando…";
         sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: volta } }).then(function (r) {
-          volte(); if (r.error) return aviso(msgErro(r.error), 4000);
+          volte(); if (r.error) return aviso(msgErro(r.error), 9000);
           aviso2("✉️ Confira seu e-mail", "Mandamos um link para <b>" + esc(em) + "</b>. Abra o link <b>neste navegador</b> para entrar aqui." +
             "<br><br>Se ele abrir em outro navegador, prefira criar uma senha (em <b>Minha conta</b>) e entrar com ela.");
         });
@@ -975,7 +977,7 @@ function abrirConta(codigoTV) {
     "<div class='cont'><span><b>" + nN + "</b> notas</span><span><b>" + nO + "</b> opiniões</span><span><b>" + nF + "</b> favoritos</span><span><b>" + Object.keys(assistidos).length + "</b> assistidos</span></div>" +
     "<div class='lbl'>Seu @ no Pipocou! (letras, números, ponto ou _)</div><div class='linha'><input id='cApelido' type='text' maxlength='20' autocomplete='off'><div class='opcao' data-acao='apelido'>Salvar</div></div>" +
     '<div class="opcao sp" data-acao="publico"></div>' +
-    (noApp ? "" : "<div class='lbl'>📺 Conectar uma TV — digite o código que aparece nela</div><div class='linha'><input id='cTV' type='text' maxlength='6' autocomplete='off'><div class='opcao' data-acao='tv'>Conectar</div></div>") +
+    (noApp ? "" : "<div class='lbl'>📺 Conectar uma TV ou outro navegador — digite o código que aparece nela</div><div class='linha'><input id='cTV' type='text' maxlength='6' autocomplete='off'><div class='opcao' data-acao='tv'>Conectar</div></div>") +
     '<div class="opcao sp" data-acao="senha">🔑 Criar ou trocar minha senha</div>' +
     '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div><div class="opcao" data-acao="sair">Sair da conta</div></div>';
   el("cApelido").value = perfil ? perfil.apelido : "";
@@ -1022,14 +1024,18 @@ function abrirConta(codigoTV) {
 function abrirParearTV() {
   var j = el("jInfo");
   pararPareamento();
-  j.innerHTML = "<h2>📺 Entrar na TV com o celular</h2><div class='sub'>Pedindo um código…</div>";
+  var tit = noApp ? "📺 Entrar na TV com o celular" : "🔗 Entrar com código (sem e-mail)";
+  j.innerHTML = "<h2>" + tit + "</h2><div class='sub'>Pedindo um código…</div>";
+  if (!noApp) voltarA = function () { abrirConta(); };
   abrirJanela(j, [], 0, "info"); j.style.width = "980px";
   sb.rpc("parear_criar").then(function (r) {
     if (r.error || !r.data) { j.querySelector(".sub").textContent = "Não consegui falar com a conta agora. Tente de novo."; return; }
     var c = r.data.codigo, seg = r.data.segredo, fim = Date.now() + 14 * 60e3;
-    j.innerHTML = "<h2>📺 Entrar na TV com o celular</h2>" +
-      "<div class='passos'>1. No celular, abra <b>studioflush.github.io/filmes-tv</b> e entre na sua conta (<b>Entrar</b>).<br>" +
-      "2. Em <b>Minha conta</b>, digite este código em <b>Conectar uma TV</b>:</div>" +
+    j.innerHTML = "<h2>" + tit + "</h2>" + (noApp
+      ? "<div class='passos'>1. No celular, abra <b>studioflush.github.io/filmes-tv</b> e entre na sua conta (<b>Entrar</b>).<br>" +
+        "2. Em <b>Minha conta</b>, digite este código em <b>Conectar uma TV ou outro navegador</b>:</div>"
+      : "<div class='passos'>1. Abra o Pipocou! no aparelho ou navegador onde você <b>já está dentro da conta</b> (por exemplo, onde o link do e-mail abriu).<br>" +
+        "2. Toque em <b>Perfil → Minha conta</b> e digite este código em <b>Conectar uma TV ou outro navegador</b>:</div>") +
       "<div class='codigo'>" + c + "</div><div class='passos' style='text-align:center;opacity:.7'>Ou abra no celular: studioflush.github.io/filmes-tv/?tv=" + c + "</div>" +
       '<div class="ops"><div class="opcao" data-acao="novo">↺ Outro código</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
     var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
@@ -1042,7 +1048,8 @@ function abrirParearTV() {
         if (!p.data || !pareando) return;
         pararPareamento();
         sb.auth.verifyOtp({ token_hash: p.data, type: "email" }).then(function (v) {
-          if (v.error) aviso("Não deu para entrar: " + esc(v.error.message), 4000);
+          if (v.error) return aviso("Não deu para entrar: " + esc(v.error.message), 4000);
+          if (!noApp) setTimeout(function () { abrirNovaSenha(true); }, 2500);   // aproveita e cria a senha para a próxima vez
         });
       });
     }, 3000) };
