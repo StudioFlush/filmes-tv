@@ -1874,8 +1874,11 @@ function acaoInfo(it) {
   fecharJanela();
 }
 function okJanela() {
-  var it = jItens[jFoco];
-  if (it && it.getAttribute("data-acao") === "fechar" && voltarA) return window.voltar();
+  var it = jItens[jFoco], ac = it && it.getAttribute("data-acao");
+  if (ac === "fechar" || ac === "voltar") {                 // Voltar sempre funciona: volta para a janela anterior ou fecha
+    if (voltarA) return window.voltar();
+    if (modo === "info") return fecharJanela();
+  }
   if (modo === "info") return (aoOkInfo || acaoInfo)(it);
   if (modo === "filme") acaoFilme(it.getAttribute("data-acao") === "fechar" ? "x" : it.getAttribute("data-acao"));
   else acaoAdicionar(it);
