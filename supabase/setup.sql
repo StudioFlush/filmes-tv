@@ -106,3 +106,9 @@ drop policy if exists ind_marcar on public.indicacoes;
 create policy ind_marcar on public.indicacoes for update to authenticated using (para = auth.uid()) with check (para = auth.uid());
 drop policy if exists ind_apagar on public.indicacoes;
 create policy ind_apagar on public.indicacoes for delete to authenticated using (auth.uid() in (de, para));
+
+-- acesso pela API (as regras acima é que decidem o que cada um vê)
+grant usage on schema public to anon, authenticated;
+grant select on public.avaliacoes, public.perfis to anon;
+grant select, insert, update, delete on public.perfis, public.dados, public.avaliacoes, public.amizades, public.indicacoes to authenticated;
+grant execute on function public.sao_amigos(uuid, uuid) to anon, authenticated;
