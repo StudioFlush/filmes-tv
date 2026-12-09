@@ -280,6 +280,9 @@
   .hsec .cat:after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(20,3,30,.95), rgba(20,3,30,.25) 75%); }
   .hsec .cat b { position: absolute; left: 6px; right: 6px; bottom: 10px; text-align: center; font-size: 19px; font-weight: 800; z-index: 1; line-height: 1.1; }
   .hsec .cat .ic { position: absolute; top: 8px; left: 10px; font-size: 22px; z-index: 1; }
+  .hsec .cat.arte { width: 260px; background-position: right center; }
+  .hsec .cat.arte:after { background: linear-gradient(90deg, rgba(20,3,30,.88), rgba(20,3,30,.4) 45%, rgba(20,3,30,0) 70%); }
+  .hsec .cat.arte b { left: 14px; right: auto; bottom: auto; top: 50%; transform: translateY(-50%); max-width: 58%; text-align: left; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
   .hsec .cat.todas { background: rgba(42, 6, 61, .8); border-style: dashed; border-color: rgba(255, 198, 42, .6); }
   .hsec .cat.todas b { color: #FFC62A; bottom: 40px; }
   .hsec .cat.foco, .hp.foco { border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 22px rgba(255, 198, 42, .7); transform: scale(1.06); z-index: 2; }
@@ -327,6 +330,7 @@
   html.cel .hsec .cat { width: 122px; height: 72px; border-radius: 12px; border-width: 1px; }
   html.cel .hsec .cat b { font-size: 13px; bottom: 7px; } html.cel .hsec .cat .ic { font-size: 15px; top: 5px; left: 7px; }
   html.cel .hsec .cat.todas b { bottom: 26px; }
+  html.cel .hsec .cat.arte { width: 190px; height: 76px; } html.cel .hsec .cat.arte b { left: 10px; font-size: 13.5px; max-width: 52%; }
   html.cel .hp { width: 112px; height: 158px; border-radius: 10px; border-width: 1px; }
   html.cel .hp .sc { font-size: 11px; padding: 0 6px; top: 5px; right: 5px; border-width: 1px; }
   html.cel .hp .fv { font-size: 13px; top: 4px; left: 6px; }
@@ -400,7 +404,9 @@
   #cGav .gs { height: 1px; background: rgba(255, 244, 230, .12); margin: 10px 8px; }
 
   /* ---------- janela Categorias em blocos com imagem ---------- */
-  #jInfo .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  #jInfo .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  #jInfo .grp { display: flex; align-items: center; gap: 14px; }
+  #jInfo .grp:after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255, 198, 42, .7), rgba(255, 198, 42, 0)); }
   #jInfo .ctile { position: relative; height: 92px; border-radius: 16px; overflow: hidden; padding: 0 12px 9px; margin: 0;
     display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; white-space: normal;
     background: #3A0A55 center 22% / cover no-repeat; border: 2px solid rgba(255, 244, 230, .15); }
@@ -411,9 +417,15 @@
   #jInfo .ctile small { font-size: 13px; opacity: .75; font-weight: 600; color: #FFF4E6; margin-top: 2px; }
   #jInfo .ctile.atual { border-color: #FFC62A; }
   #jInfo .ctile.atual b { color: #FFC62A; }
+  #jInfo .ctile.arte { height: 96px; padding: 0 16px; justify-content: center; background-position: right center; border-color: rgba(255, 198, 42, .28); }
+  #jInfo .ctile.arte:before { background: linear-gradient(90deg, rgba(20,3,30,.88) 0, rgba(20,3,30,.55) 42%, rgba(20,3,30,0) 66%); }
+  #jInfo .ctile.arte b { font-size: 20px; max-width: 62%; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+  #jInfo .ctile.arte small { font-size: 14px; opacity: .85; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
   #jInfo .ctile.foco { background-color: #3A0A55; border-color: #FFC62A; box-shadow: 0 0 0 2px #FFC62A, 0 0 20px rgba(255, 198, 42, .6); transform: scale(1.04); }
   html.cel #jInfo .cats { grid-template-columns: 1fr 1fr; gap: 8px; }
   html.cel #jInfo .ctile { height: 72px; padding: 0 10px 7px; border-width: 1px; border-radius: 12px; }
+  html.cel #jInfo .ctile.arte { height: 70px; padding: 0 10px; }
+  html.cel #jInfo .ctile.arte b { font-size: 14px; max-width: 66%; } html.cel #jInfo .ctile.arte small { font-size: 11px; }
   html.cel #jInfo .ctile b { font-size: 14px; } html.cel #jInfo .ctile small { font-size: 11px; }
   html.cel #jInfo .ctile .ci { font-size: 15px; top: 5px; right: 7px; }
   html.cel #jInfo .ctile.foco { box-shadow: none; transform: none; border-color: rgba(255, 244, 230, .15); }
@@ -700,6 +712,8 @@ var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar:
   acao: "generos", comedia: "generos", romance: "generos", drama: "generos", terror: "generos", suspense: "generos",
   ficcao: "generos", animacao: "generos", familia: "generos",
   historias: "especiais", curtinhos: "especiais", nacionais: "especiais", documentario: "especiais" };
+var ARTE_CAT = "lancamentos natal 2026 oscar acao comedia romance drama terror suspense ficcao animacao familia historias curtinhos nacionais documentario favoritos assistidos notas".split(" ");
+function arteCat(id) { return ARTE_CAT.indexOf(id) >= 0 ? url("tema/cat/" + id + ".jpg") : ""; }   // artes das categorias (tema/cat)
 function grupoDe(t) { return t.local ? "minhas" : t.grupo || GRUPO_DO_TEMA[t.id] || "especiais"; }
 
 var temas = [], temaAtual = null, cfgAtual = null, layout = LAYOUT_PADRAO, base = "", ultimaLista = "";
@@ -1211,8 +1225,9 @@ function montarHome() {
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
     'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
-    var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], capa = f1 ? url(f1.capa) : "";
-    return '<div class="hf cat" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + '><span class="ic">' + esc(t.icone || "🍿") + "</span><b>" + esc(t.nome) + "</b></div>";
+    var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], arte = arteCat(t.id), capa = arte || (f1 ? url(f1.capa) : "");
+    return '<div class="hf cat' + (arte ? " arte" : "") + '" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
+      (arte ? "" : '<span class="ic">' + esc(t.icone || "🍿") + "</span>") + "<b>" + esc(t.nome) + "</b></div>";
   }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias", 'data-h="cats"');
   var alta = emAlta(12);
   if (alta.length) h += secao("⭐ Em alta no Pipocou", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados", 'data-h="emalta"');
@@ -1830,13 +1845,20 @@ function acaoAdicionar(it) {
 var aoOkInfo = null, voltarA = null;      // ação do OK numa janela "info" especial; para onde o Voltar leva
 function abrirJanela(j, lista, inicio, nome) {
   ["jFilme", "jAdd", "jInfo"].forEach(function (id) { el(id).style.display = "none"; });
-  if (j.id === "jInfo") j.style.width = "";
+  if (j.id === "jInfo") { j.style.width = ""; j.style.maxHeight = ""; j.style.overflowY = ""; j.scrollTop = 0; }
   aoOkInfo = null; voltarA = null;
   el("veu").style.display = "block"; j.style.display = j.id === "jFilme" ? "grid" : "block";
   jItens = lista; jFoco = inicio; modo = nome; marcarJanela();
   lista.forEach(function (it, k) { it.onclick = function () { jFoco = k; marcarJanela(); okJanela(); }; });
 }
-function marcarJanela() { jItens.forEach(function (it, k) { it.classList.toggle("foco", k === jFoco); }); }
+function marcarJanela() {
+  jItens.forEach(function (it, k) { it.classList.toggle("foco", k === jFoco); });
+  var it = jItens[jFoco], j = it && it.closest && it.closest("#jInfo");          // janela alta (Categorias na TV): rola até o foco
+  if (j && j.scrollHeight > j.clientHeight + 4) {
+    var t = it.offsetTop, b = t + it.offsetHeight;
+    if (t - 60 < j.scrollTop) j.scrollTop = t < 320 ? 0 : t - 60; else if (b + 30 > j.scrollTop + j.clientHeight) j.scrollTop = b + 30 - j.clientHeight;
+  }
+}
 // ---------- tutorial e renomear aba ----------
 function abrirTutorial() {
   var tv = !cel, j = el("jInfo");
@@ -1951,27 +1973,28 @@ function acaoBusca(it) {
 }
 
 // ---------- categorias ----------
+function qtdFilmes(n) { return n + (n === 1 ? " filme" : " filmes"); }
 function abrirCategorias() {
   var j = el("jInfo"), h = "<h2>🎬 Categorias</h2><div class='sub'>Escolha uma categoria para ver os filmes dela.</div>";
   GRUPOS.forEach(function (g) {
     var ts = temas.filter(function (t) { return grupoDe(t) === g[0]; });
     if (!ts.length) return;
     h += '<div class="grp">' + g[1] + '</div><div class="cats">' + ts.map(function (t) {
-      var fs = t.local ? locaisDoTema(t) : estoqueDoTema(t), f1 = fs.filter(function (f) { return f.capa; })[0];
-      return '<div class="opcao ctile' + (t.id === temaAtual && filtro === "todos" && vista === "tema" ? " atual" : "") + '" data-tema="' + esc(t.id) + '"' +
-        (f1 ? " style=\"background-image:url('" + url(f1.capa) + "')\"" : "") + ">" +
-        '<span class="ci">' + esc(t.icone || "🍿") + "</span><b>" + esc(t.nome) + "</b><small>" + fs.length + " filmes</small></div>";
+      var fs = t.local ? locaisDoTema(t) : estoqueDoTema(t), f1 = fs.filter(function (f) { return f.capa; })[0], arte = arteCat(t.id);
+      return '<div class="opcao ctile' + (arte ? " arte" : "") + (t.id === temaAtual && filtro === "todos" && vista === "tema" ? " atual" : "") + '" data-tema="' + esc(t.id) + '"' +
+        (arte || f1 ? " style=\"background-image:url('" + (arte || url(f1.capa)) + "')\"" : "") + ">" +
+        (arte ? "" : '<span class="ci">' + esc(t.icone || "🍿") + "</span>") + "<b>" + esc(t.nome) + "</b><small>" + qtdFilmes(fs.length) + "</small></div>";
     }).join("") + "</div>";
   });
   h += '<div class="grp">🍿 Minha Pipoca</div><div class="cats">' +
     [["favoritos", "♥️", "Favoritos", favoritos], ["assistidos", "✅", "Já assistidos", assistidos], ["notas", "🍿", "Minhas notas", notas]].map(function (b) {
-      return '<div class="opcao ctile' + (filtro === b[0] ? " atual" : "") + '" data-filtro="' + b[0] + '"><span class="ci">' + b[1] + "</span><b>" + b[2] +
-        "</b><small>" + Object.keys(b[3]).length + "</small></div>";
+      return '<div class="opcao ctile arte' + (filtro === b[0] ? " atual" : "") + '" data-filtro="' + b[0] + '" style="background-image:url(&quot;' + arteCat(b[0]) + '&quot;)"><b>' + b[2] +
+        "</b><small>" + qtdFilmes(Object.keys(b[3]).length) + "</small></div>";
     }).join("") + "</div>" + '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
   j.innerHTML = h;
   var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao")), at = j.querySelector(".ctile.atual");
   abrirJanela(j, lista, Math.max(0, lista.indexOf(at)), "info");
-  j.style.width = "1240px";
+  j.style.width = "1480px"; if (!cel) { j.style.maxHeight = "900px"; j.style.overflowY = "auto"; }
   aoOkInfo = function (it) {
     var tm = it.getAttribute("data-tema"), fl = it.getAttribute("data-filtro");
     fecharJanela();
