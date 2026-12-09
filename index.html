@@ -61,8 +61,10 @@
     font-size: 22px; font-weight: 700; color: #FFF4E6; background: rgba(42, 6, 61, .85);
     border: 2px solid rgba(255, 244, 230, .1); transition: transform .15s, box-shadow .15s; }
   .botao svg { width: 30px; height: 30px; color: #FFC62A; }
-  .botao.menu { font-size: 21px; gap: 14px; }
-  .botao.menu svg { width: 27px; height: 27px; }
+  .botao.menu { font-size: 20px; gap: 14px; border-radius: 14px; }
+  .botao.menu svg { width: 25px; height: 25px; }
+  .botao.menu span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .botao.conta { border-color: rgba(255, 198, 42, .45); }
   .botao.foco { background: #4B0D6B; border-color: #FFC62A; transform: scale(1.04);
     box-shadow: 0 0 20px 3px rgba(255, 198, 42, .55); }
   .botao.ativo:before { content: ""; position: absolute; left: -12px; top: 22%; bottom: 22%; width: 6px;
@@ -192,6 +194,24 @@
   #jInfo textarea.foco { border-color: #FFC62A; box-shadow: 0 0 16px rgba(255, 198, 42, .6); }
   #jInfo .opcont { font-size: 15px; opacity: .6; text-align: right; margin: 4px 2px 10px; }
   #jInfo .sp { display: inline-flex; margin: 0; font-size: 20px; }
+  /* conta */
+  #jInfo .codigo { font-size: 92px; font-weight: 900; letter-spacing: 14px; text-align: center; color: #FFC62A; margin: 10px 0 4px;
+    text-shadow: 0 0 26px rgba(255, 198, 42, .5); }
+  #jInfo .passos { font-size: 21px; line-height: 1.5; opacity: .9; }
+  #jInfo .passos b { color: #FFC62A; }
+  #jInfo .linha { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  #jInfo .linha input { margin: 0; flex: 1; }
+  #jInfo .linha .opcao { margin: 0; white-space: nowrap; }
+  #jInfo .lbl { font-size: 18px; font-weight: 700; opacity: .8; margin: 14px 0 6px; }
+  #jInfo .cont { display: flex; gap: 22px; font-size: 19px; opacity: .85; margin: 4px 0 10px; }
+  #jInfo .cont b { color: #FFC62A; font-size: 24px; }
+  html.cel #jInfo .codigo { font-size: 48px; letter-spacing: 8px; }
+  html.cel #jInfo .passos { font-size: 14px; }
+  html.cel #jInfo .linha { gap: 8px; flex-wrap: wrap; }
+  html.cel #jInfo .linha .opcao { flex: 1; text-align: center; }
+  html.cel #jInfo .lbl { font-size: 13px; margin: 10px 0 5px; }
+  html.cel #jInfo .cont { font-size: 13px; gap: 14px; }
+  html.cel #jInfo .cont b { font-size: 17px; }
   #aviso { position: absolute; left: 50%; bottom: 50px; transform: translateX(-50%) translateY(20px); opacity: 0;
     pointer-events: none; transition: all .3s; z-index: 40; text-align: center; white-space: nowrap; font-weight: 600;
     background: rgba(42, 6, 61, .97); border: 2px solid #FFC62A; border-radius: 20px; padding: 16px 36px;
@@ -366,6 +386,7 @@
 </div>
 <div id="versao"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 // Lista de filmes e layout: filmes.json (no mesmo site; se a página vier de dentro do app, busca no GitHub)
 var LISTA_ONLINE = "https://studioflush.github.io/filmes-tv/filmes.json";
@@ -388,14 +409,15 @@ var LAYOUT_PADRAO = {
   detalhe: { x: 70, y: 826, w: 1220, h: 50 },
   sortear: { x: 1336, y: 316, w: 270, h: 164 },
   menu: [
-    { acao: "buscar",     x: 1336, y: 498, w: 270, h: 46 },
-    { acao: "categorias", x: 1336, y: 550, w: 270, h: 46 },
-    { acao: "favoritos",  x: 1336, y: 602, w: 270, h: 46 },
-    { acao: "assistidos", x: 1336, y: 654, w: 270, h: 46 },
-    { acao: "notas",      x: 1336, y: 706, w: 270, h: 46 },
-    { acao: "trocar",     x: 1336, y: 758, w: 270, h: 46 },
-    { acao: "adicionar",  x: 1336, y: 810, w: 270, h: 46 },
-    { acao: "ajuda",      x: 1336, y: 862, w: 270, h: 46 }
+    { acao: "conta",      x: 1336, y: 498, w: 270, h: 42 },
+    { acao: "buscar",     x: 1336, y: 544, w: 270, h: 42 },
+    { acao: "categorias", x: 1336, y: 590, w: 270, h: 42 },
+    { acao: "favoritos",  x: 1336, y: 636, w: 270, h: 42 },
+    { acao: "assistidos", x: 1336, y: 682, w: 270, h: 42 },
+    { acao: "notas",      x: 1336, y: 728, w: 270, h: 42 },
+    { acao: "trocar",     x: 1336, y: 774, w: 270, h: 42 },
+    { acao: "adicionar",  x: 1336, y: 820, w: 270, h: 42 },
+    { acao: "ajuda",      x: 1336, y: 866, w: 270, h: 42 }
   ],
   corFita: "#D7263D", corBorda: "#FFF4E6"
 };
@@ -411,11 +433,13 @@ var ICONES = {
   adicionar: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
   trocar: '<path d="M20 11.5A8 8 0 0 0 5.7 6.3L3.5 8.5M3.5 3.5v5h5M4 12.5a8 8 0 0 0 14.3 5.2l2.2-2.2M20.5 20.5v-5h-5"/>',
   buscar: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5 5"/>',
+  conta: '<circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.9-4.4 4.2-6.8 8.2-6.8s7.3 2.4 8.2 6.8"/>',
   categorias: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
   notas: '<path d="M5 9.5l1.7 11h10.6L19 9.5z"/><path d="M9.6 9.5l.5 11M14.4 9.5l-.5 11"/><path d="M5.6 9.5a2.4 2.4 0 0 1 2.1-4 2.7 2.7 0 0 1 4.3-1.8 2.7 2.7 0 0 1 4.3 1.8 2.4 2.4 0 0 1 2.1 4"/>'
 };
 var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes",
   buscar: "Buscar", categorias: "Categorias", notas: "Minhas notas" };
+function rotulo(a) { return a === "conta" ? (usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar") : ROTULO[a] || a; }
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
 var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Minhas notas" };
 // abas organizadas em grupos, como nos streamings (a ordem da fileira de abas segue os grupos)
@@ -440,7 +464,7 @@ function logoHtml(s) { return s.logo ? '<img src="' + s.logo + '" alt="">' : "<s
 
 // ---------- guardado nesta TV: favoritos, assistidos e filmes adicionados ----------
 function ler(k, padrao) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? padrao : v; } catch (e) { return padrao; } }
-function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (typeof dadosMudou === "function") dadosMudou(k); }
 var favoritos = ler("favoritos", {}), assistidos = ler("assistidos", {}), meus = ler("meusFilmes", []);
 var meusTemas = ler("meusTemas", []), temasFixos = [];
 var ocultos = ler("ocultos", {});        // filmes tirados de uma aba nesta TV: { idDaAba: { nome: 1 } }
@@ -449,6 +473,198 @@ function juntarTemas() {
   var lista = temasFixos.concat(meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
   temas = [];
   GRUPOS.forEach(function (g) { lista.forEach(function (t) { if (grupoDe(t) === g[0]) temas.push(t); }); });
+}
+
+// ---------- conta (Supabase): login, sincronização, pareamento da TV ----------
+var SB_URL = "https://cmremfhddtnuzvxrtdeg.supabase.co", SB_KEY = "sb_publishable_w0UwUjEM7nLBRgg80KSLnA_DKk1CACH";
+var SITE = "https://studioflush.github.io/filmes-tv/";
+var sb = null, usuario = null, perfil = null;
+try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } }); } catch (e) { sb = null; }
+var CHAVES_NUVEM = ["favoritos", "assistidos", "ocultos", "meusFilmes", "meusTemas", "selecao"];
+var subindo = null, sincronizando = false;
+function dadosMudou(k) {
+  if (!usuario || sincronizando || CHAVES_NUVEM.indexOf(k) < 0) return;
+  clearTimeout(subindo); subindo = setTimeout(subirDados, 1500);
+}
+function pacoteLocal() { var o = {}; CHAVES_NUVEM.forEach(function (k) { o[k] = ler(k, null); }); return o; }
+function subirDados() {
+  if (!usuario) return;
+  sb.from("dados").upsert({ user_id: usuario.id, conteudo: pacoteLocal(), atualizado: new Date().toISOString() }).then(function (r) { if (r.error) console.warn(r.error); });
+}
+function linhaAval(k, nome) {
+  var n = notas[k], o = opinioes[k];
+  return { user_id: usuario.id, filme: k, nome_filme: nome || (n && n.nome) || (o && o.nome) || k, nota: n ? n.n : null,
+    opiniao: o ? o.t : null, spoiler: !!(o && o.sp), atualizado: new Date(Math.max(n ? n.d : 0, o ? o.d : 0) || Date.now()).toISOString() };
+}
+function avalMudou(k, nome) {
+  if (!usuario) return;
+  if (!notas[k] && !opinioes[k]) sb.from("avaliacoes").delete().eq("user_id", usuario.id).eq("filme", k).then(function () {});
+  else sb.from("avaliacoes").upsert(linhaAval(k, nome)).then(function (r) { if (r.error) console.warn(r.error); });
+}
+function juntaObj(a, b) { var o = {}; [a || {}, b || {}].forEach(function (x) { for (var k in x) o[k] = Math.max(o[k] || 0, +x[k] || 1); }); return o; }
+function sincronizar() {
+  if (!usuario || sincronizando) return;
+  sincronizando = true;
+  var primeira = ler("syncDe", "") !== usuario.id;
+  Promise.all([
+    sb.from("dados").select("conteudo").eq("user_id", usuario.id).maybeSingle(),
+    sb.from("avaliacoes").select("*").eq("user_id", usuario.id),
+    sb.from("perfis").select("*").eq("id", usuario.id).maybeSingle()
+  ]).then(function (r) {
+    var nuvem = (r[0].data && r[0].data.conteudo) || null, avs = r[1].data || [];
+    perfil = r[2].data || perfil;
+    if (nuvem && !primeira) {                        // aparelho já ligado à conta: a nuvem manda
+      CHAVES_NUVEM.forEach(function (k) { if (nuvem[k] != null) gravar(k, nuvem[k]); });
+    } else if (nuvem) {                              // primeiro login neste aparelho: junta o que tinha aqui com a conta
+      gravar("favoritos", juntaObj(nuvem.favoritos, ler("favoritos", {})));
+      gravar("assistidos", juntaObj(nuvem.assistidos, ler("assistidos", {})));
+      var oc = ler("ocultos", {}), on = nuvem.ocultos || {}; for (var t in on) { oc[t] = oc[t] || {}; for (var f in on[t]) oc[t][f] = 1; } gravar("ocultos", oc);
+      var mt = ler("meusTemas", []); (nuvem.meusTemas || []).forEach(function (x) { if (!mt.some(function (y) { return y.id === x.id; })) mt.push(x); }); gravar("meusTemas", mt);
+      var mf = ler("meusFilmes", []); (nuvem.meusFilmes || []).forEach(function (x) { if (!mf.some(function (y) { return chave(y) === chave(x) && y.tema === x.tema; })) mf.push(x); }); gravar("meusFilmes", mf);
+      if (nuvem.selecao && !ler("selecao", null)) gravar("selecao", nuvem.selecao);
+    }
+    // notas e opiniões: vale a mais recente de cada filme
+    var nN = primeira ? notas : {}, oN = primeira ? opinioes : {}, sobe = [];
+    avs.forEach(function (a) {
+      var d = Date.parse(a.atualizado) || 0;
+      if (a.nota != null && (!nN[a.filme] || nN[a.filme].d <= d)) nN[a.filme] = { n: +a.nota, d: d, nome: a.nome_filme };
+      if (a.opiniao && (!oN[a.filme] || oN[a.filme].d <= d)) oN[a.filme] = { t: a.opiniao, sp: a.spoiler, d: d, nome: a.nome_filme };
+    });
+    if (primeira) { var naNuvem = {}; avs.forEach(function (a) { naNuvem[a.filme] = Date.parse(a.atualizado) || 0; });
+      Object.keys(nN).concat(Object.keys(oN)).forEach(function (k) {
+        var dl = Math.max(nN[k] ? nN[k].d : 0, oN[k] ? oN[k].d : 0); if (!(k in naNuvem) || naNuvem[k] < dl) sobe.push(k); }); }
+    notas = nN; opinioes = oN; gravar("notas", notas); gravar("opinioes", opinioes);
+    favoritos = ler("favoritos", {}); assistidos = ler("assistidos", {}); meus = ler("meusFilmes", []); meusTemas = ler("meusTemas", []);
+    ocultos = ler("ocultos", {}); selecao = ler("selecao", {});
+    sincronizando = false;
+    if (primeira) {
+      gravar("syncDe", usuario.id); subirDados();
+      var vistos = {}; sobe.forEach(function (k) { if (!vistos[k]) { vistos[k] = 1; avalMudou(k); } });
+    }
+    if (temasFixos.length) { juntarTemas(); if (!temas.some(function (t) { return t.id === temaAtual; })) temaAtual = temas[0].id; montarAbas(); montarBotoes(); montarGrade(); }
+  }).catch(function (e) { sincronizando = false; console.warn(e); });
+}
+if (sb) sb.auth.onAuthStateChange(function (ev, sessao) {
+  var antes = usuario && usuario.id;
+  usuario = sessao ? sessao.user : null;
+  if (!usuario) { perfil = null; if (antes && temasFixos.length) { montarBotoes(); montarGrade(); } return; }
+  if (usuario.id !== antes) setTimeout(function () {
+    sincronizar();
+    if (ev === "SIGNED_IN" && pareando) { pararPareamento(); fecharJanela(); }
+    if (ev === "SIGNED_IN") aviso("🍿 Você entrou! Suas notas e listas agora vão com você.", 3500);
+    var tv = (location.search.match(/[?&]tv=([A-Za-z0-9]{6})/) || [])[1];
+    if (tv) setTimeout(function () { abrirConta(tv.toUpperCase()); }, 1500);
+  }, 0);
+});
+
+// janela "Entrar / Minha conta"
+var pareando = null;
+function pararPareamento() { if (pareando) { clearInterval(pareando.t); pareando = null; } }
+function abrirConta(codigoTV) {
+  var j = el("jInfo");
+  if (!sb) { aviso("Sem conexão com a conta agora. Tente de novo mais tarde.", 3000); return; }
+  if (!usuario && noApp) return abrirParearTV();
+  if (!usuario) {
+    j.innerHTML = "<h2>👤 Entrar no Pipocou!</h2><div class='sub'>Guarde suas notas, opiniões, favoritos e assistidos na sua conta e veja em qualquer aparelho — inclusive na TV.</div>" +
+      (codigoTV ? "<div class='passos'>Depois de entrar, a TV com o código <b>" + esc(codigoTV) + "</b> é conectada.</div>" : "") +
+      "<div class='lbl'>Seu e-mail</div><input id='cEmail' type='email' autocomplete='email' maxlength='80'>" +
+      "<div class='passos'>Vamos mandar um <b>link de entrada</b> para o seu e-mail. É só tocar nele — sem senha.</div>" +
+      '<div class="ops"><div class="opcao" data-acao="enviar">✉️ Enviar link</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
+    el("cEmail").placeholder = cel ? "voce@email.com" : "voce@email.com — OK para digitar";
+    abrirJanela(j, [el("cEmail")].concat(Array.prototype.slice.call(j.querySelectorAll(".ops .opcao"))), 0, "info");
+    j.style.width = "900px";
+    aoOkInfo = function (it) {
+      if (it.tagName === "INPUT") { it.focus(); return; }
+      if (it.getAttribute("data-acao") !== "enviar") return;
+      var em = el("cEmail").value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { aviso("Confira o e-mail.", 2500); jFoco = 0; marcarJanela(); return; }
+      var volta = (/^https?:/.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : SITE) + (codigoTV ? "?tv=" + codigoTV : "");
+      it.textContent = "Enviando…";
+      sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: volta } }).then(function (r) {
+        if (r.error) { it.textContent = "✉️ Enviar link"; aviso(/rate|limit|seconds/i.test(r.error.message) ? "Muitos pedidos agora. Espere um pouco e tente de novo." : "Não deu: " + esc(r.error.message), 4000); return; }
+        j.innerHTML = "<h2>✉️ Confira seu e-mail</h2><div class='passos'>Mandamos um link para <b>" + esc(em) + "</b>.<br>Toque em <b>Log In</b> no e-mail" +
+          " e você volta para o Pipocou! já dentro da conta.<br><br>Não chegou? Olhe o spam ou a aba Promoções.</div>" +
+          '<div class="ops"><div class="opcao" data-acao="fechar">Ok</div></div>';
+        jItens = Array.prototype.slice.call(j.querySelectorAll(".opcao")); jFoco = 0; marcarJanela();
+        jItens.forEach(function (x, k) { x.onclick = function () { jFoco = k; okJanela(); }; });
+      });
+    };
+    return;
+  }
+  var nN = Object.keys(notas).length, nO = Object.keys(opinioes).length, nF = Object.keys(favoritos).length;
+  j.innerHTML = "<h2>👤 Minha conta</h2><div class='sub'>" + esc(usuario.email || "") + "</div>" +
+    "<div class='cont'><span><b>" + nN + "</b> notas</span><span><b>" + nO + "</b> opiniões</span><span><b>" + nF + "</b> favoritos</span><span><b>" + Object.keys(assistidos).length + "</b> assistidos</span></div>" +
+    "<div class='lbl'>Seu @ no Pipocou! (letras, números, ponto ou _)</div><div class='linha'><input id='cApelido' type='text' maxlength='20' autocomplete='off'><div class='opcao' data-acao='apelido'>Salvar</div></div>" +
+    '<div class="opcao sp" data-acao="publico"></div>' +
+    (noApp ? "" : "<div class='lbl'>📺 Conectar uma TV — digite o código que aparece nela</div><div class='linha'><input id='cTV' type='text' maxlength='6' autocomplete='off'><div class='opcao' data-acao='tv'>Conectar</div></div>") +
+    '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div><div class="opcao" data-acao="sair">Sair da conta</div></div>';
+  el("cApelido").value = perfil ? perfil.apelido : "";
+  el("cApelido").placeholder = cel ? "seu_apelido" : "OK para digitar";
+  if (el("cTV")) { el("cTV").value = codigoTV || ""; el("cTV").placeholder = cel ? "ABC123" : "ABC123 — OK para digitar"; }
+  function marcaPub() { j.querySelector("[data-acao=publico]").textContent = perfil && perfil.publico ? "🌎 Perfil público: SIM (todos veem suas notas)" : "🔒 Perfil privado (só amigos veem suas notas)"; }
+  marcaPub();
+  var lista = Array.prototype.slice.call(j.querySelectorAll("input, .opcao"));
+  abrirJanela(j, lista, codigoTV && el("cTV") ? lista.indexOf(j.querySelector("[data-acao=tv]")) : lista.length - 2, "info");
+  j.style.width = "960px";
+  aoOkInfo = function (it) {
+    var a = it.getAttribute("data-acao");
+    if (it.tagName === "INPUT") { it.focus(); return; }
+    if (a === "sair") { sb.auth.signOut().then(function () { gravar("syncDe", ""); fecharJanela(); aviso("Você saiu da conta. O que está neste aparelho continua aqui.", 3500); }); return; }
+    if (a === "publico") {
+      var novo = !(perfil && perfil.publico);
+      sb.from("perfis").update({ publico: novo }).eq("id", usuario.id).select().single().then(function (r) {
+        if (r.error) return aviso("Não deu para mudar agora.", 2500); perfil = r.data; marcaPub(); });
+      return;
+    }
+    if (a === "apelido") {
+      var ap = el("cApelido").value.trim().toLowerCase().replace(/^@/, "");
+      if (!/^[a-z0-9_.]{3,20}$/.test(ap)) return aviso("Use de 3 a 20 letras sem acento, números, ponto ou _.", 3500);
+      sb.from("perfis").update({ apelido: ap }).eq("id", usuario.id).select().single().then(function (r) {
+        if (r.error) return aviso(/duplicate|unique/i.test(r.error.message) ? "Esse @ já é de outra pessoa." : "Não deu para salvar.", 3000);
+        perfil = r.data; montarBotoes(); if (cel) montarGrade(); aviso("Agora você é <b>@" + esc(ap) + "</b> 🍿", 2500);
+      });
+      return;
+    }
+    if (a === "tv") {
+      var c = el("cTV").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (c.length !== 6) return aviso("O código da TV tem 6 letras/números.", 2500);
+      it.textContent = "Conectando…";
+      sb.functions.invoke("parear", { body: { codigo: c } }).then(function (r) {
+        it.textContent = "Conectar";
+        if (r.error) { var msg = "Não deu para conectar."; try { r.error.context.json().then(function (b) { aviso(esc(b.erro || msg), 3500); }); return; } catch (e) { return aviso(msg, 3000); } }
+        el("cTV").value = ""; aviso("📺 Pronto! A TV entra na sua conta em alguns segundos.", 4000);
+      });
+    }
+  };
+}
+function abrirParearTV() {
+  var j = el("jInfo");
+  pararPareamento();
+  j.innerHTML = "<h2>📺 Entrar na TV com o celular</h2><div class='sub'>Pedindo um código…</div>";
+  abrirJanela(j, [], 0, "info"); j.style.width = "980px";
+  sb.rpc("parear_criar").then(function (r) {
+    if (r.error || !r.data) { j.querySelector(".sub").textContent = "Não consegui falar com a conta agora. Tente de novo."; return; }
+    var c = r.data.codigo, seg = r.data.segredo, fim = Date.now() + 14 * 60e3;
+    j.innerHTML = "<h2>📺 Entrar na TV com o celular</h2>" +
+      "<div class='passos'>1. No celular, abra <b>studioflush.github.io/filmes-tv</b> e entre na sua conta (<b>Entrar</b>).<br>" +
+      "2. Em <b>Minha conta</b>, digite este código em <b>Conectar uma TV</b>:</div>" +
+      "<div class='codigo'>" + c + "</div><div class='passos' style='text-align:center;opacity:.7'>Ou abra no celular: studioflush.github.io/filmes-tv/?tv=" + c + "</div>" +
+      '<div class="ops"><div class="opcao" data-acao="novo">↺ Outro código</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
+    var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+    jItens = lista; jFoco = 1; marcarJanela();
+    lista.forEach(function (it, k) { it.onclick = function () { jFoco = k; marcarJanela(); okJanela(); }; });
+    aoOkInfo = function (it) { if (it.getAttribute("data-acao") === "novo") abrirParearTV(); };
+    pareando = { t: setInterval(function () {
+      if (modo === "grade" || Date.now() > fim) return pararPareamento();
+      sb.rpc("parear_pegar", { c: c, s: seg }).then(function (p) {
+        if (!p.data || !pareando) return;
+        pararPareamento();
+        sb.auth.verifyOtp({ token_hash: p.data, type: "email" }).then(function (v) {
+          if (v.error) aviso("Não deu para entrar: " + esc(v.error.message), 4000);
+        });
+      });
+    }, 3000) };
+  });
 }
 // ---------- Pipocômetro e Depois da Pipoca (por enquanto ficam neste aparelho) ----------
 var notas = ler("notas", {}), opinioes = ler("opinioes", {});   // { chave: { n: 9.2, d: data } }  /  { chave: { t: texto, sp: spoiler, d: data } }
@@ -539,7 +755,8 @@ function montarBotoes() {
   posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
     var d = document.createElement("div"); d.className = "botao menu"; d.acao = m.acao;
-    d.innerHTML = icone(m.acao) + "<span>" + esc(ROTULO[m.acao] || m.acao) + "</span>";
+    if (m.acao === "conta") d.className += " conta";
+    d.innerHTML = icone(m.acao) + "<span>" + esc(rotulo(m.acao)) + "</span>";
     posicao(d, m); cx.appendChild(d);
   });
 }
@@ -648,7 +865,7 @@ function montarGradeCel() {
     vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme e marque ♥ Favoritar."
       : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
   } else vz.style.display = "none";
-  var filtros = [["buscar", "Buscar"], ["categorias", "Categorias"], ["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"],
+  var filtros = [["conta", rotulo("conta")], ["buscar", "Buscar"], ["categorias", "Categorias"], ["todos", "Filmes"], ["favoritos", "Favoritos"], ["assistidos", "Assistidos"],
     ["notas", "Minhas notas"], ["trocar", "Trocar filmes"], ["adicionar", "Adicionar"], ["ajuda", "Como usar"]];
   el("cFiltros").innerHTML = filtros.map(function (b) {
     return '<div class="chip' + (b[0] === filtro ? " ativa" : "") + '" data-acao="' + b[0] + '">' + icone(b[0]) + b[1] + "</div>";
@@ -662,6 +879,7 @@ function montarGradeCel() {
       if (a === "trocar") return trocarFilmes();
       if (a === "buscar") return abrirBusca("");
       if (a === "categorias") return abrirCategorias();
+      if (a === "conta") return abrirConta();
       filtro = a; montarGrade();
     };
   });
@@ -763,6 +981,7 @@ function mostrarDetalhe() {
       ajuda: "Mostra um tutorial rápido de como usar",
       trocar: "Troca os filmes desta aba por outros que você ainda não assistiu",
       buscar: "Procura qualquer filme do catálogo pelo nome",
+      conta: usuario ? "Sua conta: perfil, sair e conectar outra TV" : "Entre com o celular para guardar notas e listas em qualquer aparelho",
       categorias: "Todas as abas organizadas: Em alta, Gêneros e Especiais",
       notas: "Os filmes que você avaliou no Pipocômetro, da maior nota para a menor" }[it && it.acao] || "";
     box.innerHTML = '<span style="opacity:.8">' + esc(txt) + "</span>";
@@ -797,6 +1016,7 @@ function ok() {
   if (it.acao === "trocar") return trocarFilmes();
   if (it.acao === "buscar") return abrirBusca("");
   if (it.acao === "categorias") return abrirCategorias();
+  if (it.acao === "conta") return abrirConta();
   if (it.tema) {
     if (it.tema === temaAtual && temaObj().local) return abrirRenomear(temaObj());
     temaAtual = it.tema; gravar("tema", temaAtual); filtro = "todos";
@@ -1032,7 +1252,7 @@ function okJanela() {
 function fecharJanela() {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   el("veu").style.display = "none"; el("jFilme").style.display = "none"; el("jAdd").style.display = "none"; el("jInfo").style.display = "none";
-  modo = "grade"; jItens = []; aoOkInfo = null; voltarA = null;
+  modo = "grade"; jItens = []; aoOkInfo = null; voltarA = null; if (typeof pararPareamento === "function") pararPareamento();
 }
 
 // ---------- buscar ----------
@@ -1154,13 +1374,13 @@ function abrirNota(f) {
     if (it === bar) { jFoco = jItens.indexOf(j.querySelector("[data-acao=salvar]")); marcarJanela(); return; }
     if (a === "menos" || a === "mais") return ajustarNota(a === "mais" ? 0.1 : -0.1);
     if (a === "salvar") {
-      notas[k] = { n: Math.round(notaTmp * 10) / 10, d: Date.now() }; gravar("notas", notas);
+      notas[k] = { n: Math.round(notaTmp * 10) / 10, d: Date.now(), nome: f.nome }; gravar("notas", notas); avalMudou(k, f.nome);
       if (!assistidos[k]) { assistidos[k] = Date.now(); gravar("assistidos", assistidos); }
       montarGrade(); abrirJanelaFilme(f);
       aviso("🍿 Você deu <b>" + fmtNota(notas[k].n) + "</b> para " + esc(f.nome) + " — " + rotuloNota(notas[k].n), 3500);
       return;
     }
-    if (a === "apagar") { delete notas[k]; gravar("notas", notas); montarGrade(); abrirJanelaFilme(f); aviso("Nota apagada", 2000); }
+    if (a === "apagar") { delete notas[k]; gravar("notas", notas); avalMudou(k, f.nome); montarGrade(); abrirJanelaFilme(f); aviso("Nota apagada", 2000); }
   };
 }
 function ajustarNota(d) { notaTmp = Math.max(0, Math.min(10, Math.round((notaTmp + d) * 10) / 10)); mostrarNota(); }
@@ -1195,11 +1415,11 @@ function abrirOpiniao(f) {
     if (a === "salvar") {
       var t = tx.value.trim();
       if (!t) { aviso("Escreva alguma coisa primeiro 🙂", 2500); jFoco = 0; marcarJanela(); return; }
-      opinioes[k] = { t: t, sp: sp, d: Date.now() }; gravar("opinioes", opinioes);
+      opinioes[k] = { t: t, sp: sp, d: Date.now(), nome: f.nome }; gravar("opinioes", opinioes); avalMudou(k, f.nome);
       if (!assistidos[k]) { assistidos[k] = Date.now(); gravar("assistidos", assistidos); }
       montarGrade(); abrirJanelaFilme(f); aviso("💬 Opinião salva!", 2200); return;
     }
-    if (a === "apagar") { delete opinioes[k]; gravar("opinioes", opinioes); abrirJanelaFilme(f); aviso("Opinião apagada", 2000); }
+    if (a === "apagar") { delete opinioes[k]; gravar("opinioes", opinioes); avalMudou(k, f.nome); abrirJanelaFilme(f); aviso("Opinião apagada", 2000); }
   };
 }
 
@@ -1293,6 +1513,10 @@ window.aoVoltar = function () { if (modo === "grade" && !sorteando) carregar(); 
 if (noApp) { try { el("versao").textContent = "v" + window.Android.versao(); } catch (e) {} }
 escalar();
 carregar();
+(function () {
+  var tv = (location.search.match(/[?&]tv=([A-Za-z0-9]{6})/) || [])[1];
+  if (tv && sb && !noApp) setTimeout(function () { if (!usuario && modo === "grade") abrirConta(tv.toUpperCase()); }, 2500);
+})();
 </script>
 </body>
 </html>
