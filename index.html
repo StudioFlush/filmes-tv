@@ -112,6 +112,10 @@
   #addAba { margin-top: 10px; display: none; }
   #abas.muitas { gap: 10px; }
   #abas.muitas .aba { font-size: 17px; padding: 0 16px; }
+  #abas.rola { justify-content: flex-start; overflow: hidden; padding: 0 34px; box-sizing: border-box; align-items: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
+  #abas.rola .aba { flex: none; }
   #jAdd h2 { font-size: 36px; font-weight: 800; color: #FFC62A; margin-bottom: 8px; }
   #jAdd p { font-size: 20px; opacity: .75; margin-bottom: 20px; }
   #jAdd label { display: block; font-size: 21px; font-weight: 600; margin: 14px 0 8px; }
@@ -461,6 +465,11 @@ function montarAbas() {
       (t.icone ? "<span>" + esc(t.icone) + "</span>" : "") + esc(t.nome) + "</div>";
   }).join("");
   Array.prototype.forEach.call(cx.children, function (d) { d.tema = d.getAttribute("data-tema"); });
+  if (cx.scrollWidth > cx.clientWidth + 2) {     // muitas abas: a fileira rola para o lado (sobra espaço para o brilho do foco)
+    cx.className += " rola";
+    cx.style.top = (a.y - 14) + "px"; cx.style.height = (a.h + 28) + "px";
+    var at = cx.querySelector(".ativa"); if (at) rolarAba(at, false);
+  }
   if (t.fundo || layout.fundo) {
     var fundo = url(t.fundo || layout.fundo);
     el("palco").style.backgroundImage = "url('" + fundo + "')";
@@ -521,7 +530,7 @@ function montarGradeCel() {
       (assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
       (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
       '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita || f.imdb ? '<div class="ano">' + esc(fita) + (fita && f.imdb ? " · " : "") + (f.imdb ? "⭐ " + esc(f.imdb) : "") + "</div>" : "") +
-      (f.premio ? '<div class="premio">🏆 ' + esc(f.premio) + "</div>" : "") + "</div>";
+      (f.premio ? '<div class="premio">🏆 ' + esc(f.premio) + "</div>" : "") + (f.chegou ? '<div class="premio">🆕 chegou ' + esc(f.chegou) + "</div>" : "") + "</div>";
   });
   el("cGrade").innerHTML = html;
   var vz = el("cVazio");
@@ -601,10 +610,17 @@ function montarGrade() {
   focar(k >= 0 ? k : 0);
 }
 
+function rolarAba(d, suave) {        // deixa a aba escolhida no meio da fileira
+  var cx = el("abas"); if (!cx || cx.className.indexOf("rola") < 0) return;
+  var alvo = Math.max(0, Math.min(d.offsetLeft - (cx.clientWidth - d.offsetWidth) / 2, cx.scrollWidth - cx.clientWidth));
+  if (suave && cx.scrollTo) try { cx.scrollTo({ left: alvo, behavior: "smooth" }); return; } catch (e) {}
+  cx.scrollLeft = alvo;
+}
 function focar(i) {
   if (!itens.length) return;
   foco = Math.max(0, Math.min(i, itens.length - 1));
   itens.forEach(function (it, k) { it.classList.toggle("foco", k === foco); });
+  if (!cel && itens[foco].tema) rolarAba(itens[foco], true);
   if (cel) {                                  // no celular, o sorteio rola a página até o filme da vez
     if (sorteando && itens[foco].scrollIntoView) try { itens[foco].scrollIntoView({ block: "nearest" }); } catch (e) {}
     return;
@@ -618,7 +634,7 @@ function mostrarDetalhe() {
     var f = it.filme, s = info(f);
     box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + "</span>" : "") +
       (f.imdb ? '<span class="dur">⭐ IMDb ' + esc(f.imdb) + "</span>" : "") +
-      (f.premio ? '<span class="dur">🏆 ' + esc(f.premio) + "</span>" : "") +
+      (f.premio ? '<span class="dur">🏆 ' + esc(f.premio) + "</span>" : "") + (f.chegou ? '<span class="dur">🆕 chegou ' + esc(f.chegou) + "</span>" : "") +
       (favoritos[chave(f)] ? "<span>♥</span>" : "") + (assistidos[chave(f)] ? "<span>✓ assistido</span>" : "") +
       '<span class="dica">OK para opções</span>';
   } else {
@@ -707,7 +723,7 @@ function abrirJanelaFilme(f, topo) {
   filmeAberto = f;
   var j = el("jFilme"), s = info(f), capa = url(f.capa);
   j.querySelector(".capa").style.backgroundImage = capa ? "url('" + capa + "')" : "linear-gradient(160deg,#8a1d14,#2a0b06)";
-  j.querySelector(".topo").innerHTML = topo || (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "") + (f.aluguel ? (f.premio ? " · " : "") + "💰 aluguel no Prime Video" : "");
+  j.querySelector(".topo").innerHTML = topo || (f.chegou ? "🆕 Chegou ao streaming em " + esc(f.chegou) : "") + (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "") + (f.aluguel ? (f.premio ? " · " : "") + "💰 aluguel no Prime Video" : "");
   j.querySelector("h2").textContent = f.nome;
   j.querySelector(".meta").innerHTML = logoHtml(s) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") +
     (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") + (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
@@ -839,7 +855,7 @@ function marcarJanela() { jItens.forEach(function (it, k) { it.classList.toggle(
 function abrirTutorial() {
   var tv = !cel, j = el("jInfo");
   var passos = [
-    ["abas", "Escolha um <b>tema</b> nas abas lá em cima: Natal, Romance, Comédia, Terror, Animação, Oscar…" + (tv ? " (seta para cima)." : ".")],
+    ["abas", "Escolha um <b>tema</b> nas abas lá em cima: Lançamentos, Natal, Ação, Terror, Nacionais e muito mais" + (tv ? " (seta para cima)." : ".")],
     ["play", (tv ? "Escolha um filme e aperte <b>OK</b>" : "<b>Toque</b> num filme") + " → <b>Assistir agora</b> abre o filme direto no streaming."],
     ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu. Já viu quase tudo? <b>Trocar filmes</b> traz outra seleção."],
     ["favoritos", "Na janela do filme: sinopse, nota do IMDb, <b>trailer</b>, ♥ Favorito, ✓ Assistido e <b>Remover desta aba</b>."],

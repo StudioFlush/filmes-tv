@@ -11,6 +11,8 @@ on:
       - "index.html"
       - "arte/**"
       - "*.md"
+      - "ferramentas/**"
+      - ".github/workflows/lancamentos.yml"
   workflow_dispatch:
 
 permissions:
