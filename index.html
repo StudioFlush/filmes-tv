@@ -744,6 +744,7 @@ if (sb) sb.auth.onAuthStateChange(function (ev, sessao) {
   var antes = usuario && usuario.id;
   usuario = sessao ? sessao.user : null;
   if (!usuario) { perfil = null; if (antes && temasFixos.length) { montarBotoes(); montarGrade(); } return; }
+  if (ev === "PASSWORD_RECOVERY") setTimeout(function () { abrirNovaSenha(true); }, 800);
   if (usuario.id !== antes) setTimeout(function () {
     sincronizar();
     if (ev === "SIGNED_IN" && pareando) { pararPareamento(); fecharJanela(); }
@@ -755,35 +756,96 @@ if (sb) sb.auth.onAuthStateChange(function (ev, sessao) {
 
 // janela "Entrar / Minha conta"
 var pareando = null;
+function abrirNovaSenha(recuperando) {
+  var j = el("jInfo");
+  j.innerHTML = "<h2>🔑 " + (recuperando ? "Crie sua nova senha" : "Criar ou trocar senha") + "</h2><div class='sub'>" + esc((usuario && usuario.email) || "") +
+    " — depois é só entrar com e-mail e senha em qualquer navegador ou aparelho.</div>" +
+    "<div class='lbl'>Nova senha (mínimo 6 caracteres)</div><input id='cNova' type='password' autocomplete='new-password' maxlength='72'>" +
+    '<div class="ops"><div class="opcao" data-acao="salvar">Salvar senha</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
+  el("cNova").placeholder = cel ? "nova senha" : "OK para digitar";
+  abrirJanela(j, [el("cNova")].concat(Array.prototype.slice.call(j.querySelectorAll(".ops .opcao"))), 0, "info");
+  j.style.width = "860px";
+  aoOkInfo = function (it) {
+    if (it.tagName === "INPUT") { it.focus(); return; }
+    if (it.getAttribute("data-acao") !== "salvar") return;
+    var se = el("cNova").value;
+    if (se.length < 6) return aviso("A senha precisa ter pelo menos 6 caracteres.", 2800);
+    it.textContent = "Salvando…";
+    sb.auth.updateUser({ password: se }).then(function (r) {
+      it.textContent = "Salvar senha";
+      if (r.error) return aviso(/different|same/i.test(r.error.message) ? "Essa já é a sua senha." : "Não deu: " + esc(r.error.message), 4000);
+      fecharJanela(); aviso("🔑 Senha salva! Agora você entra com e-mail e senha em qualquer lugar.", 4500);
+    });
+  };
+}
 function pararPareamento() { if (pareando) { clearInterval(pareando.t); pareando = null; } }
 function abrirConta(codigoTV) {
   var j = el("jInfo");
   if (!sb) { aviso("Sem conexão com a conta agora. Tente de novo mais tarde.", 3000); return; }
   if (!usuario && noApp) return abrirParearTV();
   if (!usuario) {
+    var volta = (/^https?:/.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : SITE) + (codigoTV ? "?tv=" + codigoTV : "");
     j.innerHTML = "<h2>👤 Entrar no Pipocou!</h2><div class='sub'>Guarde suas notas, opiniões, favoritos e assistidos na sua conta e veja em qualquer aparelho — inclusive na TV.</div>" +
       (codigoTV ? "<div class='passos'>Depois de entrar, a TV com o código <b>" + esc(codigoTV) + "</b> é conectada.</div>" : "") +
-      "<div class='lbl'>Seu e-mail</div><input id='cEmail' type='email' autocomplete='email' maxlength='80'>" +
-      "<div class='passos'>Vamos mandar um <b>link de entrada</b> para o seu e-mail. É só tocar nele — sem senha.</div>" +
-      '<div class="ops"><div class="opcao" data-acao="enviar">✉️ Enviar link</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
+      "<div class='lbl'>E-mail</div><input id='cEmail' type='email' autocomplete='email' maxlength='80'>" +
+      "<div class='lbl'>Senha (mínimo 6 caracteres)</div><input id='cSenha' type='password' autocomplete='current-password' maxlength='72'>" +
+      '<div class="ops"><div class="opcao" data-acao="entrar">Entrar</div><div class="opcao" data-acao="criar">Criar conta</div></div>' +
+      '<div class="ops"><div class="opcao" data-acao="esqueci">Esqueci a senha</div><div class="opcao" data-acao="link">Entrar por link no e-mail</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
     el("cEmail").placeholder = cel ? "voce@email.com" : "voce@email.com — OK para digitar";
-    abrirJanela(j, [el("cEmail")].concat(Array.prototype.slice.call(j.querySelectorAll(".ops .opcao"))), 0, "info");
+    el("cSenha").placeholder = cel ? "sua senha" : "OK para digitar";
+    abrirJanela(j, [el("cEmail"), el("cSenha")].concat(Array.prototype.slice.call(j.querySelectorAll(".ops .opcao"))), 0, "info");
     j.style.width = "900px";
+    function msgErro(e) {
+      var m = (e && e.message) || "";
+      if (/invalid login/i.test(m)) return "E-mail ou senha incorretos. Se você só entrava pelo link do e-mail, toque em <b>Esqueci a senha</b> para criar uma.";
+      if (/not confirmed/i.test(m)) return "Falta confirmar o e-mail: toque no link que mandamos (pode abrir em qualquer navegador) e depois volte aqui e toque em <b>Entrar</b>.";
+      if (/rate|limit|seconds/i.test(m)) return "Muitos pedidos agora. Espere um pouco e tente de novo.";
+      if (/password/i.test(m) && /6|short|least/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
+      return "Não deu: " + esc(m);
+    }
+    function aviso2(titulo, html) {
+      j.innerHTML = "<h2>" + titulo + "</h2><div class='passos'>" + html + "</div>" + '<div class="ops"><div class="opcao" data-acao="fechar">Ok</div></div>';
+      jItens = Array.prototype.slice.call(j.querySelectorAll(".opcao")); jFoco = 0; marcarJanela();
+      jItens.forEach(function (x, n) { x.onclick = function () { jFoco = n; okJanela(); }; });
+    }
     aoOkInfo = function (it) {
       if (it.tagName === "INPUT") { it.focus(); return; }
-      if (it.getAttribute("data-acao") !== "enviar") return;
-      var em = el("cEmail").value.trim();
+      var a = it.getAttribute("data-acao"), em = el("cEmail").value.trim(), se = el("cSenha").value;
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { aviso("Confira o e-mail.", 2500); jFoco = 0; marcarJanela(); return; }
-      var volta = (/^https?:/.test(location.protocol) ? location.href.split("#")[0].split("?")[0] : SITE) + (codigoTV ? "?tv=" + codigoTV : "");
-      it.textContent = "Enviando…";
-      sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: volta } }).then(function (r) {
-        if (r.error) { it.textContent = "✉️ Enviar link"; aviso(/rate|limit|seconds/i.test(r.error.message) ? "Muitos pedidos agora. Espere um pouco e tente de novo." : "Não deu: " + esc(r.error.message), 4000); return; }
-        j.innerHTML = "<h2>✉️ Confira seu e-mail</h2><div class='passos'>Mandamos um link para <b>" + esc(em) + "</b>.<br>Toque em <b>Log In</b> no e-mail" +
-          " e você volta para o Pipocou! já dentro da conta.<br><br>Não chegou? Olhe o spam ou a aba Promoções.</div>" +
-          '<div class="ops"><div class="opcao" data-acao="fechar">Ok</div></div>';
-        jItens = Array.prototype.slice.call(j.querySelectorAll(".opcao")); jFoco = 0; marcarJanela();
-        jItens.forEach(function (x, k) { x.onclick = function () { jFoco = k; okJanela(); }; });
-      });
+      var rot = it.textContent;
+      function volte() { it.textContent = rot; }
+      if (a === "entrar" || a === "criar") {
+        if (se.length < 6) { aviso("A senha precisa ter pelo menos 6 caracteres.", 2800); jFoco = 1; marcarJanela(); return; }
+        it.textContent = a === "entrar" ? "Entrando…" : "Criando…";
+        if (a === "entrar") return sb.auth.signInWithPassword({ email: em, password: se }).then(function (r) {
+          volte(); if (r.error) return aviso(msgErro(r.error), 6000);
+          fecharJanela();
+        });
+        return sb.auth.signUp({ email: em, password: se, options: { emailRedirectTo: volta } }).then(function (r) {
+          volte(); if (r.error) return aviso(msgErro(r.error), 6000);
+          if (r.data && r.data.session) return fecharJanela();                     // entrou direto
+          if (r.data && r.data.user && r.data.user.identities && !r.data.user.identities.length)
+            return aviso("Esse e-mail já tem conta. Toque em <b>Entrar</b> com a senha, ou em <b>Esqueci a senha</b>.", 6000);
+          aviso2("✉️ Confirme seu e-mail", "Mandamos um link de confirmação para <b>" + esc(em) + "</b>.<br><br>Toque nele <b>uma vez</b> (tudo bem se abrir em outro navegador)" +
+            " e depois volte <b>aqui</b> e toque em <b>Entrar</b> com o seu e-mail e senha.<br><br>Não chegou? Olhe o spam ou a aba Promoções.");
+        });
+      }
+      if (a === "esqueci") {
+        it.textContent = "Enviando…";
+        return sb.auth.resetPasswordForEmail(em, { redirectTo: volta }).then(function (r) {
+          volte(); if (r.error) return aviso(msgErro(r.error), 5000);
+          aviso2("🔑 Criar nova senha", "Mandamos um link para <b>" + esc(em) + "</b>.<br><br>Toque nele, crie a senha na página que abrir (em qualquer navegador)" +
+            " e depois volte <b>aqui</b> e entre com o e-mail e a senha nova.");
+        });
+      }
+      if (a === "link") {
+        it.textContent = "Enviando…";
+        sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: volta } }).then(function (r) {
+          volte(); if (r.error) return aviso(msgErro(r.error), 4000);
+          aviso2("✉️ Confira seu e-mail", "Mandamos um link para <b>" + esc(em) + "</b>. Abra o link <b>neste navegador</b> para entrar aqui." +
+            "<br><br>Se ele abrir em outro navegador, prefira criar uma senha (em <b>Minha conta</b>) e entrar com ela.");
+        });
+      }
     };
     return;
   }
@@ -793,6 +855,7 @@ function abrirConta(codigoTV) {
     "<div class='lbl'>Seu @ no Pipocou! (letras, números, ponto ou _)</div><div class='linha'><input id='cApelido' type='text' maxlength='20' autocomplete='off'><div class='opcao' data-acao='apelido'>Salvar</div></div>" +
     '<div class="opcao sp" data-acao="publico"></div>' +
     (noApp ? "" : "<div class='lbl'>📺 Conectar uma TV — digite o código que aparece nela</div><div class='linha'><input id='cTV' type='text' maxlength='6' autocomplete='off'><div class='opcao' data-acao='tv'>Conectar</div></div>") +
+    '<div class="opcao sp" data-acao="senha">🔑 Criar ou trocar minha senha</div>' +
     '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div><div class="opcao" data-acao="sair">Sair da conta</div></div>';
   el("cApelido").value = perfil ? perfil.apelido : "";
   el("cApelido").placeholder = cel ? "seu_apelido" : "OK para digitar";
@@ -805,6 +868,7 @@ function abrirConta(codigoTV) {
   aoOkInfo = function (it) {
     var a = it.getAttribute("data-acao");
     if (it.tagName === "INPUT") { it.focus(); return; }
+    if (a === "senha") return abrirNovaSenha();
     if (a === "sair") { sb.auth.signOut().then(function () { gravar("syncDe", ""); fecharJanela(); aviso("Você saiu da conta. O que está neste aparelho continua aqui.", 3500); }); return; }
     if (a === "publico") {
       var novo = !(perfil && perfil.publico);
