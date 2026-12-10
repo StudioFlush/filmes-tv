@@ -9,6 +9,12 @@ Sem internet, o app usa a cópia que veio dentro dele.
 Tema novo = mais um bloco na lista; a faixa do título se faz com `arte/faixas.py`.
 O sorteio nunca escolhe filmes marcados como já assistidos.
 
+**Filmes e Séries:** no alto do Início e no menu (☰) a pessoa escolhe **🎬 Filmes** ou **📺 Séries** — a tela inteira muda
+(destaques, categorias, fileiras) e a escolha fica lembrada no aparelho. O sorteio do Início pergunta antes:
+**Filme, Série ou Tanto faz**. As séries ficam em `series.json`, feito pelo robô (`ferramentas/series.py`, toda semana junto
+com o `catalogo.json`): Netflix, Prime Video, Disney+, HBO Max, Globoplay, Paramount+ e Apple TV+, com temporadas e
+"também em" (outros streamings). Busca, Favoritos, Já assistidos e Meus streamings valem para os dois.
+
 Menu da tela: **Sortear filme**, **Ver Seleção** (todos), **Meus Favoritos**, **Já Assistidos** e **Adicionar Filme**.
 Favoritos, assistidos e filmes adicionados ficam salvos na própria TV. OK num filme abre as opções
 (assistir, favoritar, marcar assistido); Voltar fecha a janela ou volta para a seleção.

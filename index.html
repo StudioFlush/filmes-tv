@@ -964,13 +964,57 @@
   html.cel #jInfo.social .ped .opcao:not(.pcab) { font-size: 13px; padding: 7px 10px; }
   html.cel #jInfo.social .pl { font-size: 14px; } html.cel #jInfo.social .spt { font-size: 14px; }
   html.cel #jInfo.social .pfoto img { width: 64px; height: 80px; }
+  /* ---------- Filmes / Séries ---------- */
+  .sSerie { position: absolute; left: 8px; bottom: 8px; z-index: 1; background: #FFC107; color: #24003F; font-weight: 900; font-size: 13px; letter-spacing: .4px;
+    padding: 2px 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .55); white-space: nowrap; line-height: 1.35; }
+  .card .sSerie { bottom: 24px; font-size: 15px; }
+  html.cel .sSerie { left: 5px; bottom: 5px; font-size: 9.5px; padding: 1px 5px; border-radius: 4px; letter-spacing: .2px; }
+  .hsTipo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .hsTipo .tp { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 26px; font-size: 21px; font-weight: 800; cursor: pointer;
+    background: rgba(20, 3, 30, .6); border: 2px solid rgba(255, 243, 224, .18); transition: transform .15s; }
+  .hsTipo .tp .ic { width: 24px; height: 24px; }
+  .hsTipo .tp.on { background: #FFC107; color: #24003F; border-color: #FFC107; }
+  .hsTipo .tp.on .ic { color: #24003F; }
+  .hsTipo .tp.foco { box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 193, 7, .8); transform: scale(1.05); }
+  .hsTipo small { margin-left: 6px; font-size: 16px; opacity: .6; font-weight: 600; }
+  html.cel .hsTipo { gap: 8px; margin: -4px 0 14px; }
+  html.cel .hsTipo .tp { height: 38px; padding: 0 16px; font-size: 14.5px; border-radius: 19px; gap: 6px; border-width: 1.5px; flex: 1; justify-content: center; }
+  html.cel .hsTipo .tp .ic { width: 18px; height: 18px; }
+  html.cel .hsTipo .tp.foco { box-shadow: none; transform: none; }
+  html.cel .hsTipo small { display: none; }
+  .botao.lado.tipo { justify-content: center; padding: 0 8px !important; gap: 8px !important; border: 1.5px solid rgba(255, 243, 224, .16); font-weight: 800; }
+  .botao.lado.tipo.on { background: rgba(255, 193, 7, .16); border-color: #FFC107; color: #FFC107; }
+  .botao.lado.tipo.foco { background: #5B00A6; border-color: #FFC107; color: #FFF3E0; }
+  #jInfo .ctipo { display: flex; gap: 10px; margin: -6px 0 6px; }
+  #jInfo .ctipo .opcao { margin: 0; font-size: 20px; padding: 9px 22px; border-radius: 24px; }
+  #jInfo .ctipo .opcao.on:not(.foco) { background: rgba(255, 193, 7, .16); border-color: #FFC107; color: #FFC107; }
+  #jInfo .qtipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0 16px; }
+  #jInfo .qtipo .opcao { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 26px 12px 22px;
+    border-radius: 22px; text-align: center; min-height: 210px; }
+  #jInfo .qtipo .qi { font-size: 70px; line-height: 1; }
+  #jInfo .qtipo b { font-size: 30px; font-weight: 900; }
+  #jInfo .qtipo small { font-size: 16px; font-weight: 600; opacity: .75; line-height: 1.3; }
+  #jInfo .qtipo .ult { font-size: 13px; font-weight: 800; opacity: .9; color: #FFC107; letter-spacing: .4px; }
+  #jInfo .qtipo .opcao.foco .ult { color: #24003F; }
+  #jInfo .opcao.mfaixa { font-size: 18px; font-weight: 600; border-color: transparent; }
+  html.cel #jInfo .qtipo ~ .ops .opcao:first-child { background: transparent; color: inherit; border-color: rgba(255, 243, 224, .2); }
+  html.cel #jInfo .qtipo { grid-template-columns: 1fr; gap: 10px; margin: 12px 0 12px; }
+  html.cel #jInfo .qtipo .opcao { min-height: 0; display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 1px; align-items: center;
+    justify-items: start; text-align: left; padding: 12px 16px; border-radius: 16px; }
+  html.cel #jInfo .qtipo .qi { font-size: 40px; grid-row: 1 / span 3; justify-self: center; }
+  html.cel #jInfo .qtipo b { font-size: 19px; }
+  html.cel #jInfo .qtipo small { font-size: 12.5px; }
+  html.cel #jInfo .qtipo .ult { font-size: 10px; }
+  html.cel #jInfo .ctipo .opcao { font-size: 14px; padding: 7px 14px; flex: 1; text-align: center; }
+  #jFilme .tamb { font-size: 17px; opacity: .8; margin-top: 10px; }
+  html.cel #jFilme .tamb { font-size: 12.5px; }
 </style>
 </head>
 <body>
 <div id="medida" style="position:fixed;top:0;left:0;right:0;bottom:0;visibility:hidden;pointer-events:none"></div>
 <div id="laterais"></div>
 <div id="palco">
-  <div id="lado"><div class="sep" style="top:374px"></div><div class="tit" style="top:384px">🍿 Minha Pipoca</div><div class="sep" style="top:582px"></div></div>
+  <div id="lado"><div class="sep" style="top:424px"></div><div class="tit" style="top:434px">🍿 Minha Pipoca</div><div class="sep" style="top:632px"></div></div>
   <div id="logo"></div>
   <div id="filmes"></div>
   <div id="vazio"></div>
@@ -1041,18 +1085,20 @@ var LAYOUT_PADRAO = {
   sortear: { x: 20, y: 806, w: 260, h: 112 },
   menu: [
     { acao: "gaveta",      x: 20, y: 18, w: 56, h: 56, cls: "tham", rot: "Menu" },
-    { acao: "inicio",      x: 20, y: 116, w: 260, h: 46, cls: "lado" },
-    { acao: "categorias",  x: 20, y: 166, w: 260, h: 46, cls: "lado" },
-    { acao: "lancamentos", x: 20, y: 216, w: 260, h: 46, cls: "lado" },
-    { acao: "emalta",      x: 20, y: 266, w: 260, h: 46, cls: "lado" },
-    { acao: "feed",        x: 20, y: 316, w: 260, h: 46, cls: "lado" },
-    { acao: "favoritos",   x: 20, y: 418, w: 260, h: 46, cls: "lado" },
-    { acao: "assistidos",  x: 20, y: 468, w: 260, h: 46, cls: "lado" },
-    { acao: "notas",       x: 20, y: 518, w: 260, h: 46, cls: "lado" },
-    { acao: "adicionar",   x: 20, y: 596, w: 260, h: 46, cls: "lado" },
-    { acao: "ajuda",       x: 20, y: 646, w: 260, h: 46, cls: "lado" },
-    { acao: "streamings",  x: 20, y: 696, w: 260, h: 46, cls: "lado" },
-    { acao: "buscar",      x: 330, y: 18, w: 600, h: 56, cls: "tbusca", rot: "Buscar filmes pelo nome…" },
+    { acao: "filmes",      x: 20, y: 116, w: 126, h: 46, cls: "lado tipo" },
+    { acao: "series",      x: 154, y: 116, w: 126, h: 46, cls: "lado tipo" },
+    { acao: "inicio",      x: 20, y: 166, w: 260, h: 46, cls: "lado" },
+    { acao: "categorias",  x: 20, y: 216, w: 260, h: 46, cls: "lado" },
+    { acao: "lancamentos", x: 20, y: 266, w: 260, h: 46, cls: "lado" },
+    { acao: "emalta",      x: 20, y: 316, w: 260, h: 46, cls: "lado" },
+    { acao: "feed",        x: 20, y: 366, w: 260, h: 46, cls: "lado" },
+    { acao: "favoritos",   x: 20, y: 468, w: 260, h: 46, cls: "lado" },
+    { acao: "assistidos",  x: 20, y: 518, w: 260, h: 46, cls: "lado" },
+    { acao: "notas",       x: 20, y: 568, w: 260, h: 46, cls: "lado" },
+    { acao: "adicionar",   x: 20, y: 646, w: 260, h: 46, cls: "lado" },
+    { acao: "ajuda",       x: 20, y: 696, w: 260, h: 46, cls: "lado" },
+    { acao: "streamings",  x: 20, y: 746, w: 260, h: 46, cls: "lado" },
+    { acao: "buscar",      x: 330, y: 18, w: 600, h: 56, cls: "tbusca", rot: "Buscar filmes e séries…" },
     { acao: "trocar",      x: 950, y: 18, w: 220, h: 56, cls: "tchip soTema" },
     { acao: "sortear",     x: 1190, y: 18, w: 220, h: 56, cls: "tchip", rot: "Sortear" },
     { acao: "conta",       x: 1432, y: 18, w: 220, h: 56, cls: "tconta" }
@@ -1093,9 +1139,17 @@ var ICONES = {
   categorias: '<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
   notas: '<path d="M5 9.5l1.7 11h10.6L19 9.5z"/><path d="M9.6 9.5l.5 11M14.4 9.5l-.5 11"/><path d="M5.6 9.5a2.4 2.4 0 0 1 2.1-4 2.7 2.7 0 0 1 4.3-1.8 2.7 2.7 0 0 1 4.3 1.8 2.4 2.4 0 0 1 2.1 4"/>'
 };
+ICONES.filmes = '<rect x="3" y="9" width="18" height="11.5" rx="2"/><path d="M3 9l1.2-4.3 16.4 1.6L20.9 9M8.6 5.2l-1 3.8M14 5.7l-1 3.3"/>';
+ICONES.series = '<rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M8 21h8M8.5 2.5L12 5l3.5-2.5"/>';
 var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes",
-  buscar: "Buscar", categorias: "Categorias", notas: "Depois da Pipoca", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Clube Pipoca", streamings: "Streamings" };
-function rotulo(a) { return a === "conta" ? (usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar") : ROTULO[a] || a; }
+  buscar: "Buscar", categorias: "Categorias", notas: "Depois da Pipoca", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Clube Pipoca", streamings: "Streamings",
+  filmes: "Filmes", series: "Séries" };
+function rotulo(a) {
+  if (a === "conta") return usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar";
+  if (vendo === "serie" && a === "lancamentos") return "Séries novas";
+  if (vendo === "serie" && a === "trocar") return "Trocar séries";
+  return ROTULO[a] || a;
+}
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
 var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Depois da Pipoca — suas críticas", emalta: "Em alta na Sessão Surpresa" };
 // abas organizadas em grupos, como nos streamings (a ordem da fileira de abas segue os grupos)
@@ -1105,7 +1159,7 @@ var GRUPO_DO_TEMA = { lancamentos: "alta", natal: "alta", "2026": "alta", oscar:
   ficcao: "generos", animacao: "generos", familia: "generos",
   historias: "especiais", curtinhos: "especiais", nacionais: "especiais", documentario: "especiais" };
 var ARTE_CAT = "lancamentos natal 2026 oscar acao comedia romance drama terror suspense ficcao animacao familia historias curtinhos nacionais documentario anime fantasia guerra faroeste musicais esporte classicos favoritos assistidos notas".split(" ");
-function arteCat(id) { return ARTE_CAT.indexOf(id) >= 0 ? url("tema/cat/" + id + ".jpg") : ""; }   // artes das categorias (tema/cat)
+function arteCat(id) { id = String(id).replace(/^s-/, ""); return ARTE_CAT.indexOf(id) >= 0 ? url("tema/cat/" + id + ".jpg") : ""; }   // artes das categorias (tema/cat); as de séries usam a do mesmo gênero
 function grupoDe(t) { return t.local ? "minhas" : t.grupo || GRUPO_DO_TEMA[t.id] || "especiais"; }
 
 var temas = [], temaAtual = null, cfgAtual = null, layout = LAYOUT_PADRAO, base = "", ultimaLista = "";
@@ -1128,9 +1182,68 @@ var meusTemas = ler("meusTemas", []), temasFixos = [];
 var ocultos = ler("ocultos", {});        // filmes tirados de uma aba nesta TV: { idDaAba: { nome: 1 } }
 function oculto(t, f) { return !!(ocultos[t.id] && ocultos[t.id][chave(f)]); }      // abas criadas aqui (ex.: "Meu Cinema")
 function juntarTemas() {
-  var lista = temasFixos.concat(meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
+  vendo = tipo === "serie" && seriesTemas.length ? "serie" : "filme";
+  var lista = vendo === "serie" ? seriesTemas.slice()
+    : temasFixos.concat(meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
   temas = [];
   GRUPOS.forEach(function (g) { lista.forEach(function (t) { if (grupoDe(t) === g[0]) temas.push(t); }); });
+}
+
+// ---------- Filmes ou Séries: a pessoa escolhe o que está procurando (fica lembrado neste aparelho) ----------
+var tipo = ler("tipo", "filme") === "serie" ? "serie" : "filme";   // o que a pessoa escolheu
+var vendo = "filme";                                                // o que está na tela (séries só depois que o series.json chega)
+var SERIES = null, seriesTemas = [], seriesFila = [], seriesPedido = false;
+function eSerie(f) { return !!f && f.tipo === "serie"; }
+function tid(id) { return vendo === "serie" ? "s-" + id : id; }
+function qtdDe(n, t) { return n.toLocaleString("pt-BR") + (t === "serie" ? (n === 1 ? " série" : " séries") : (n === 1 ? " filme" : " filmes")); }
+function qtdMisto(lista) {                       // "12 filmes e 3 séries" (listas que juntam os dois: favoritos, já vi…)
+  var s = lista.filter(eSerie).length, f = lista.length - s;
+  return !s ? qtdDe(f, "filme") : !f ? qtdDe(s, "serie") : qtdDe(f, "filme") + " e " + qtdDe(s, "serie");
+}
+function nomeTipo(t, plural) { return t === "serie" ? (plural ? "séries" : "série") : t === "tudo" ? (plural ? "filmes e séries" : "filme ou série") : (plural ? "filmes" : "filme"); }
+function temporadasTxt(f) { var n = +f.temporadas || 0; return n ? n + (n === 1 ? " temporada" : " temporadas") : ""; }
+function seloSerie(f) { return eSerie(f) ? '<div class="sSerie">SÉRIE' + (f.temporadas ? " · " + f.temporadas + " temp." : "") + "</div>" : ""; }
+function todosOsTemas() {                        // filmes + séries + abas da pessoa (para Favoritos, Já vi, Buscar, Sorteio)
+  return temasFixos.concat(seriesTemas, meusTemas.map(function (t) { return { id: t.id, nome: t.nome, icone: t.icone || "🍿", filmes: [], local: true }; }));
+}
+function carregarSeries(depois) {
+  if (SERIES) { if (depois) depois(); return; }
+  if (depois) seriesFila.push(depois);
+  if (seriesPedido || !base) return; seriesPedido = true;
+  fetch(base + "series.json?v=" + new Date().toISOString().slice(0, 10))
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (c) {
+      if (!c || !c.temas) throw 0;
+      SERIES = c;
+      seriesTemas = c.temas.map(function (t) {
+        var l = (t.filmes || []).map(function (f) { f.tipo = "serie"; return f; });
+        return { id: t.id, nome: t.nome, icone: t.icone || "📺", grupo: t.grupo, serie: true, filmes: l.slice(0, 12), reserva: l.slice(12) };
+      });
+      var antes = vendo;
+      if (temasFixos.length) {
+        juntarTemas();
+        if (vendo !== antes) { var tt = ler("tema", ""); temaAtual = temas.some(function (t) { return t.id === tt; }) ? tt : temas[0].id; }
+        var noTopo = vista === "inicio" && filtro === "todos" && foco === 0 && (cel ? window.scrollY < 40 : true);   // Início de filmes ganha a fileira "Séries do momento"
+        if (modo === "grade" && !sorteando && (vendo !== antes || noTopo)) { montarBotoes(); montarAbas(); montarGrade(); }
+      }
+      var fila = seriesFila; seriesFila = []; fila.forEach(function (fn) { fn(); });
+    })
+    .catch(function () { seriesPedido = false; if (seriesFila.length) { seriesFila = []; aviso("Não consegui carregar as séries agora. Tente de novo em instantes.", 4000); } });
+}
+function aplicarTipo(t) {
+  tipo = t; gravar("tipo", t);
+  var antes = temaAtual; juntarTemas();
+  var par = vendo === "serie" ? "s-" + String(antes).replace(/^s-/, "") : String(antes).replace(/^s-/, "");   // Comédia de filmes ↔ Comédia de séries
+  temaAtual = temas.some(function (x) { return x.id === par; }) ? par : temas[0].id;
+  heroI = 0; montarBotoes();
+}
+function trocarTipo(t) {                         // menu, Início e Categorias: troca entre Filmes e Séries
+  if (sorteando) return;
+  if (t === "serie" && !SERIES) { aviso("📺 Carregando as séries…", 2500); return carregarSeries(function () { trocarTipo(t); }); }
+  aplicarTipo(t); filtro = "todos";
+  if (modo !== "grade") fecharJanela();
+  montarBotoes(); irPara("inicio");
+  aviso((vendo === "serie" ? "📺 Agora você está vendo <b>Séries</b>" : "🎬 Agora você está vendo <b>Filmes</b>") + (cel ? "" : " · troque no menu ☰ ou no alto do Início"), 2600);
 }
 
 // ---------- conta (Supabase): login, sincronização, pareamento da TV ----------
@@ -1532,8 +1645,9 @@ function acaoCel(a) {
   if (a === "feed") return abrirClube("feed");
   if (a === "sortear") return sortear();
   if (a === "inicio") { filtro = "todos"; return irPara("inicio"); }
-  if (a === "lancamentos") { temaAtual = "lancamentos"; gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
+  if (a === "lancamentos") { temaAtual = tid("lancamentos"); gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
   if (a === "emalta") { filtro = "emalta"; return irPara("tema"); }
+  if (a === "filmes" || a === "series") return trocarTipo(a === "series" ? "serie" : "filme");
   filtro = a; vista = "tema"; montarAbas(); montarGrade(); window.scrollTo(0, 0);
 }
 function abrirGavetaCel() {
@@ -1541,13 +1655,14 @@ function abrirGavetaCel() {
   function item(a, nome, at) { return '<div class="gi' + (at ? " ativa" : "") + (a === "conta" ? " conta" : "") + '" data-a="' + a + '">' + icone(a) + esc(nome) + "</div>"; }
   var h = '<div class="gtop"><img src="' + url(layout.logo) + '" alt=""><div class="gx">✕</div></div>' +
     item("conta", rotulo("conta")) +
+    item("filmes", "Filmes", vendo === "filme") + item("series", "Séries", vendo === "serie") + '<div class="gs"></div>' +
     item("inicio", "Início", noInicio) + item("buscar", "Buscar") + item("categorias", "Categorias") +
-    item("lancamentos", "Lançamentos", !noInicio && filtro === "todos" && temaAtual === "lancamentos") +
+    item("lancamentos", rotulo("lancamentos"), !noInicio && filtro === "todos" && temaAtual === tid("lancamentos")) +
     item("emalta", "Em alta", filtro === "emalta") + item("feed", "Clube Pipoca") +
-    (noInicio ? "" : item("todos", temaObj().nome, filtro === "todos" && temaAtual !== "lancamentos")) +
+    (noInicio ? "" : item("todos", temaObj().nome, filtro === "todos" && temaAtual !== tid("lancamentos"))) +
     '<div class="gt">🍿 Minha Pipoca</div>' +
     item("favoritos", "Favoritos", filtro === "favoritos") + item("assistidos", "Assistidos", filtro === "assistidos") + item("notas", "Depois da Pipoca", filtro === "notas") +
-    '<div class="gs"></div>' + item("sortear", "Sorteio de filme") + item("streamings", "Meus streamings") + item("trocar", "Trocar filmes") + item("adicionar", "Adicionar") + item("ajuda", "Como usar");
+    '<div class="gs"></div>' + item("sortear", "Sorteio surpresa") + item("streamings", "Meus streamings") + item("trocar", rotulo("trocar")) + item("adicionar", "Adicionar") + item("ajuda", "Como usar");
   var g = el("cGav"); g.querySelector(".gv").innerHTML = h; g.className = "abre";
   setTimeout(function () { g.className = "abre mostra"; }, 10);
   Array.prototype.forEach.call(g.querySelectorAll(".gi"), function (d) {
@@ -1589,14 +1704,24 @@ function fimDeSemana(n) {                         // seleção da semana: troca 
   c.forEach(function (f) { var x = 0, t = chave(f) + sem; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) | 0; f._sorte = x; });
   return c.sort(function (a, b) { return a._sorte - b._sorte; }).slice(0, n);
 }
+function minisseries(n) {                        // Séries: minisséries (1 temporada) boas para o fim de semana — troca toda sexta
+  var sem = Math.floor((Math.floor(Date.now() / 864e5) - 1) / 7), ja = {}, pool = [];
+  seriesTemas.forEach(function (t) { if (t.id !== "s-reality" && t.id !== "s-documentario" && t.id !== "s-lancamentos") pool = pool.concat(estoqueDoTema(t)); });
+  var c = pool.filter(function (f) {
+    var k = chave(f); if (ja[k] || assistidos[k] || !f.capa || !noMeuStream(f)) return false;
+    ja[k] = 1; return +f.temporadas === 1 && nota10(f) >= 7.3 && (+f.ano || 0) >= 2012;
+  });
+  c.forEach(function (f) { var x = 0, t = chave(f) + sem; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) | 0; f._sorte = x; });
+  return c.sort(function (a, b) { return a._sorte - b._sorte; }).slice(0, n);
+}
 function temaPorId(id) { return temas.filter(function (t) { return t.id === id; })[0]; }
 function nota10(f) { return parseFloat(f.imdb) || 0; }
-function emAlta(n) {
-  var L = temaPorId("lancamentos"); if (!L) return [];
+function emAlta(n, emSeries) {
+  var L = emSeries ? seriesTemas.filter(function (t) { return t.id === "s-lancamentos"; })[0] : temaPorId(tid("lancamentos")); if (!L) return [];
   return estoqueDoTema(L).slice(0, 40).filter(function (f) { return nota10(f) >= 6; }).sort(function (a, b) { return nota10(b) - nota10(a); }).slice(0, n);   // populares (o robô ordena por votos) e bem avaliados
 }
 function destaques() {
-  var L = temaPorId("lancamentos"), O = temaPorId("oscar"), d = [], ja = {};
+  var L = temaPorId(tid("lancamentos")), O = temaPorId("oscar"), d = [], ja = {};
   function poe(f) { if (f && f.fundo && !ja[chave(f)]) { ja[chave(f)] = 1; d.push(f); } }
   if (L) estoqueDoTema(L).slice(0, 20).filter(function (f) { return f.fundo && nota10(f) >= 6.5; }).slice(0, 4).forEach(poe);
   if (O) estoqueDoTema(O).slice(0, 4).forEach(function (f) { if (d.length < 6) poe(f); });
@@ -1615,8 +1740,9 @@ function botoesVisiveis() {
 }
 function marcarAtivos() {
   Array.prototype.forEach.call(document.querySelectorAll("#botoes .botao"), function (b) {
+    if (b.acao === "filmes" || b.acao === "series") { b.classList.toggle("on", (b.acao === "series") === (vendo === "serie")); return; }
     var at = vista === "inicio" && filtro === "todos" ? b.acao === "inicio"
-      : filtro === "todos" ? (b.acao === "lancamentos" && temaAtual === "lancamentos") : b.acao === filtro;
+      : filtro === "todos" ? (b.acao === "lancamentos" && temaAtual === tid("lancamentos")) : b.acao === filtro;
     b.classList.toggle("ativo", at);
     var semTrocar = vista === "inicio" || filtro !== "todos";               // Trocar filmes só nas categorias
     if (b.className.indexOf("soTema") >= 0) b.style.display = semTrocar ? "none" : "";
@@ -1638,39 +1764,49 @@ function montarHome() {
     var i = homeF.push(f) - 1, k = chave(f), capa = url(f.capa);
     var sc = notas[k] ? '<div class="sc minha">🍿 ' + fmtNota(notas[k].n) + "</div>" : f.imdb ? '<div class="sc">⭐ ' + esc(f.imdb) + "</div>" : "";
     return '<div class="hf hp' + (assistidos[k] ? " visto" : "") + '" data-f="' + i + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
-      (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (favoritos[k] ? '<div class="fv">♥</div>' : "") + (typeof num === "string" ? '<div class="num">' + num + "</div>" : "") + "</div>";
+      (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (typeof num === "string" ? "" : seloSerie(f)) + (favoritos[k] ? '<div class="fv">♥</div>' : "") + (typeof num === "string" ? '<div class="num">' + num + "</div>" : "") + "</div>";
   }
   function secao(titulo, dentro, extra, ver) {
     return '<div class="hsec"><h3>' + titulo + (extra ? "<small>" + extra + "</small>" : "") + (cel && ver ? '<span class="hf vt" ' + ver + ">" + (ver.indexOf("cats") > 0 ? "Ver todas" : "Ver todos") + " ›</span>" : "") +
       '</h3><div class="linha"><div class="trilho">' + dentro + "</div>" + (cel ? "" : '<div class="rseta e">‹</div><div class="rseta d">›</div>') + "</div></div>";
   }
   heroLista = destaques(); if (heroI >= heroLista.length) heroI = 0;
-  var h = '<div class="hsec hsHero">' + (heroLista.length ? '<div class="hero"><div class="bg"></div><div class="esc"></div><div class="txt">' +
-    '<div class="selo">👑 Em destaque na Sessão Surpresa</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
+  var ser = vendo === "serie";
+  var h = '<div class="hsec hsTipo"><div class="hf tp' + (ser ? "" : " on") + '" data-h="t-filme">' + icone("filmes") + 'Filmes</div>' +
+    '<div class="hf tp' + (ser ? " on" : "") + '" data-h="t-serie">' + icone("series") + "Séries</div><small>" +
+    (ser ? "Você está vendo séries" + (SERIES ? " · " + qtdDe(SERIES.total, "serie") : "") : "Você está vendo filmes") + "</small></div>";
+  h += '<div class="hsec hsHero">' + (heroLista.length ? '<div class="hero"><div class="bg"></div><div class="esc"></div><div class="txt">' +
+    '<div class="selo">👑 ' + (ser ? "Série em destaque" : "Em destaque na Sessão Surpresa") + '</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
   h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual filme<br>ver hoje?</b><p>Responda algumas perguntas e descubra o filme ideal para o seu momento.</p>' +
     '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>⏰ Tempo</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">🎬</span></div></div>';
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
-    'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
+    '' + rotulo("lancamentos") + '</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
     var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], arte = arteCat(t.id), capa = arte || (f1 ? url(f1.capa) : "");
     return '<div class="hf cat' + (arte ? " arte" : "") + '" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
       (arte ? "" : '<span class="ic">' + esc(t.icone || "🍿") + "</span>") + "<b>" + esc(t.nome) + "</b></div>";
   }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias", 'data-h="cats"');
   var alta = emAlta(12);
-  if (alta.length) h += secao("⭐ Em alta na Sessão Surpresa", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados", 'data-h="emalta"');
-  if (cel) h += '<div class="hf sortb" data-h="sortear"><span class="bal">🍿</span><div><b>Sorteio de Filme</b><small>' + esc(subSorteio("Não sabe o que assistir hoje?")) + '</small></div><span class="pl">▶</span></div>';
-  var favs = todosOsFilmes().filter(function (f) { return favoritos[chave(f)]; }).slice(0, 12);
+  if (alta.length) h += secao(ser ? "⭐ Séries em alta" : "⭐ Em alta na Sessão Surpresa", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>',
+    ser ? "as novas mais bem avaliadas" : "lançamentos mais bem avaliados", 'data-h="emalta"');
+  if (cel) h += '<div class="hf sortb" data-h="sortear"><span class="bal">🍿</span><div><b>Sorteio surpresa</b><small>' + esc(subSorteio("Filme ou série? A gente escolhe pra você")) + '</small></div><span class="pl">▶</span></div>';
+  if (!ser && SERIES) {                                     // quem está nos filmes descobre que agora tem séries
+    var sa = emAlta(12, true);
+    if (sa.length) h += secao("📺 Séries do momento", sa.map(poster).join("") + '<div class="hf hp mais" data-h="t-serie">Ver todas as séries ›</div>', "novidade: agora tem séries na Sessão Surpresa", 'data-h="t-serie"');
+  }
+  var favs = todosOsFilmes().filter(function (f) { return favoritos[chave(f)] && eSerie(f) === ser; }).slice(0, 12);
   if (favs.length) h += secao("♥ Sua lista", favs.map(poster).join("") + '<div class="hf hp mais" data-h="favoritos">Ver todos ›</div>', "", 'data-h="favoritos"');
-  FILEIRAS.forEach(function (id) {
+  if (!ser) FILEIRAS.forEach(function (id) {
     var t = temaPorId(id); if (!t) return;
     var fs = filmesDoTema(t).slice(0, 12); if (!fs.length) return;
     h += secao(esc(t.icone || "") + " " + esc(t.nome), fs.map(poster).join("") + '<div class="hf hp mais" data-t="' + esc(t.id) + '">Ver todos ›</div>', "", 'data-t="' + esc(t.id) + '"');
   });
-  var fds = fimDeSemana(12);
-  if (fds.length) h += secao("🛋️ Para ver neste fim de semana", fds.map(poster).join(""), "seleção da semana · até 2h20 · troca toda sexta");
-  MARATONAS.forEach(function (mt) {
+  var fds = ser ? minisseries(12) : fimDeSemana(12);
+  if (fds.length) h += ser ? secao("🛋️ Minisséries para maratonar no fim de semana", fds.map(poster).join(""), "uma temporada só · seleção da semana · troca toda sexta")
+    : secao("🛋️ Para ver neste fim de semana", fds.map(poster).join(""), "seleção da semana · até 2h20 · troca toda sexta");
+  if (!ser) MARATONAS.forEach(function (mt) {
     var fs = filmesMaratona(mt); if (fs.length < 2) return;
     var min = fs.reduce(function (a, f) { return a + minutosDe(f.duracao); }, 0), f0 = fs[0], bg = url(f0.fundo || f0.capa);
     var capa = '<div class="hf hp marat" data-f="' + (homeF.push(f0) - 1) + '" style="--cor:' + mt.cor + (bg ? ";background-image:url('" + bg + "')" : "") + '">' +
@@ -1679,12 +1815,13 @@ function montarHome() {
     h += secao(mt.titulo, capa + fs.map(function (f, i) { return poster(f, String(i + 1)); }).join(""), "na ordem certa · " + fs.length + " filmes");
   });
   h += '<div class="hsec hctas"><div class="ctas">' +
-    '<div class="hf cta c1" data-h="notas"><span class="ci">🍿</span><div><b>Avalie seus filmes</b><p>Dê pipocas de 0 a 10 e escreva o que achou no <em>Depois da Pipoca</em>.</p><i>Minhas notas ›</i></div></div>' +
+    '<div class="hf cta c1" data-h="notas"><span class="ci">🍿</span><div><b>Avalie ' + (ser ? "suas séries" : "seus filmes") + '</b><p>Dê pipocas de 0 a 10 e escreva o que achou no <em>Depois da Pipoca</em>.</p><i>Minhas notas ›</i></div></div>' +
     '<div class="hf cta c2" data-h="feed"><span class="ci">👥</span><div><b>Entre no Clube Pipoca</b><p>Siga os amigos, veja o que estão assistindo e poste as suas sessões.</p><i>Abrir o Clube ›</i></div></div>' +
-    '<div class="hf cta c3" data-h="sortear"><span class="ci">🎲</span><div><b>Sessão surpresa</b><p>Sem ideia? A gente sorteia um filme ' + (meusStreams() ? "nos seus streamings" : "para você") + '.</p><i>Sortear agora ›</i></div></div>' +
+    '<div class="hf cta c3" data-h="sortear"><span class="ci">🎲</span><div><b>Sessão surpresa</b><p>Sem ideia? Diga se quer filme ou série e a gente sorteia ' + (meusStreams() ? "nos seus streamings" : "para você") + '.</p><i>Sortear agora ›</i></div></div>' +
     "</div></div>";
   alvo.innerHTML = h;
   var hfs = Array.prototype.slice.call(alvo.querySelectorAll(".hf"));
+  hfs = hfs.filter(function (e) { return !e.classList.contains("tp"); }).concat(hfs.filter(function (e) { return e.classList.contains("tp"); }));   // o foco começa no destaque, não no Filmes/Séries
   hfs.forEach(function (e) {
     if (e.getAttribute("data-f") != null) e.filme = homeF[+e.getAttribute("data-f")];
     if (e.getAttribute("data-t")) e.tema = e.getAttribute("data-t");
@@ -1744,6 +1881,7 @@ function okHome(it) {
     aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> está na sua lista" : "Tirado da sua lista", 2200); montarGrade(); return;
   }
   if (a === "ant" || a === "prox") { heroI = (heroI + (a === "prox" ? 1 : -1) + heroLista.length) % heroLista.length; heroMostrar(); return; }
+  if (a === "t-filme" || a === "t-serie") { var nt = a === "t-serie" ? "serie" : "filme"; return nt === vendo ? null : trocarTipo(nt); }
   if (a === "cats") return abrirCategorias();
   if (a === "lancamentos" || a === "sortear" || a === "sobre" || a === "streamings") return acaoCel(a === "sobre" ? "ajuda" : a);
   if (a === "feed") return acaoCel("feed");
@@ -1756,7 +1894,8 @@ function heroMostrar() {
   var bg = box.querySelector(".bg");
   bg.style.backgroundImage = "url('" + url(f.fundo || f.capa) + "')"; bg.classList.toggle("blur", !f.fundo);
   box.querySelector("h1").textContent = f.nome;
-  box.querySelector(".mt").innerHTML = (f.ano ? "<span>" + esc(f.ano) + "</span>" : "") + (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
+  box.querySelector(".mt").innerHTML = (f.ano ? "<span>" + esc(f.ano) + "</span>" : "") + (eSerie(f) ? (f.temporadas ? "<span>📺 " + temporadasTxt(f) + "</span>" : "")
+    : f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
     logoHtml(info(f)) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + (notas[chave(f)] ? "<span>🍿 " + fmtNota(notas[chave(f)].n) + "</span>" : "");
   box.querySelector("p").textContent = f.sinopse || "";
   box.querySelector(".fav").textContent = favoritos[chave(f)] ? "♥ Na sua lista" : "♡ Minha lista";
@@ -1794,7 +1933,7 @@ function pipocasHtml(n) {
   }
   return h;
 }
-function chave(f) { return (f.nome || "").toLowerCase(); }
+function chave(f) { return (eSerie(f) ? "serie:" : "") + (f.nome || "").toLowerCase(); }   // série e filme com o mesmo nome não se misturam
 
 // ---------- encaixe na tela da TV ----------
 var MARGEM = 0.03, ultimaMedida = "";
@@ -1919,13 +2058,14 @@ function posicao(div, r) { div.style.cssText = "left:" + r.x + "px;top:" + r.y +
 function montarBotoes() {
   var cx = el("botoes"); cx.innerHTML = "";
   var s = document.createElement("div"); s.id = "sortear"; s.className = "botao"; s.acao = "sortear";
-  s.innerHTML = icone("sortear") + "<div><span>Sorteio de filme</span><small>" + esc(subSorteio("Não sabe o que assistir?")) + "</small></div>";
+  s.innerHTML = icone("sortear") + "<div><span>Sorteio surpresa</span><small>" + esc(subSorteio("Filme ou série? A gente escolhe")) + "</small></div>";
   posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
     var d = document.createElement("div"); d.className = "botao menu " + (m.cls || ""); d.acao = m.acao;
     d.innerHTML = (m.acao === "conta" && avatarHtml(perfil && perfil.avatar) || icone(m.acao)) + "<span>" + esc(m.rot || rotulo(m.acao)) + "</span>";
     posicao(d, m); cx.appendChild(d);
   });
+  marcarAtivos();
 }
 
 function temaObj() { return temas.filter(function (t) { return t.id === temaAtual; })[0] || temas[0]; }
@@ -2011,7 +2151,7 @@ function trocarFilmes() {
 }
 function todosOsFilmes() {               // de todos os temas, sem repetir (para Favoritos e Já assistidos)
   var vistos = {}, lista = [];
-  temas.forEach(function (t) { estoqueDoTema(t).concat(locaisDoTema(t)).forEach(function (f) { if (!vistos[chave(f)]) { vistos[chave(f)] = 1; lista.push(f); } }); });
+  todosOsTemas().forEach(function (t) { estoqueDoTema(t).concat(locaisDoTema(t)).forEach(function (f) { if (!vistos[chave(f)]) { vistos[chave(f)] = 1; lista.push(f); } }); });
   return lista;
 }
 function montarGradeCel() {
@@ -2022,7 +2162,7 @@ function montarGradeCel() {
       (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
       (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") +
       (notas[chave(f)] ? '<div class="selo nota">🍿 ' + fmtNota(notas[chave(f)].n) + "</div>" : assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
-      (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
+      (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") + seloSerie(f) +
       '</div><div class="nome">' + esc(f.nome) + "</div>" + (fita || f.imdb ? '<div class="ano">' + esc(fita) + (fita && f.imdb ? " · " : "") + (f.imdb ? "⭐ " + esc(f.imdb) : "") + "</div>" : "") +
       (f.premio ? '<div class="premio">🏆 ' + esc(f.premio) + "</div>" : "") + (f.chegou ? '<div class="premio">🆕 chegou ' + esc(f.chegou) + "</div>" : "") + "</div>";
   });
@@ -2030,14 +2170,17 @@ function montarGradeCel() {
   var vz = el("cVazio");
   if (!visiveis.length) {
     vz.style.display = "block";
-    vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme e marque ♥ Favoritar."
-      : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
+    vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Toque num filme ou série e marque ♥ Favoritar."
+      : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme ou série e escolha 🍿 Dar pipocas." : "Nada assistido ainda.<br>Os filmes e séries que você abrir aparecem aqui.";
   } else vz.style.display = "none";
   montarChipsCel();
   var tt = temaObj(), tot = filtro === "todos" ? (tt.local ? locaisDoTema(tt) : estoqueDoTema(tt)).length : 0;
   el("cTrocar").style.display = filtro === "todos" && tot > visiveis.length ? "" : "none";
   el("cInfo").style.display = filtro === "todos" ? "" : "none";
-  el("cInfo").innerHTML = "<b>" + esc((tt.icone || "") + " " + tt.nome) + "</b> · " + (tot > visiveis.length ? "mostrando " + visiveis.length + " de " + tot + " filmes" : tot + " filmes");
+  var tq = tt.serie ? "serie" : "filme";
+  el("cInfo").innerHTML = "<b>" + esc((tt.icone || "") + " " + tt.nome) + "</b>" + (tt.serie ? " · séries" : "") + " · " + (tot > visiveis.length ? "mostrando " + visiveis.length + " de " + qtdDe(tot, tq) : qtdDe(tot, tq));
+  el("cSortear").innerHTML = icone("sortear") + "Sortear " + nomeTipo(vendo);
+  el("cTrocar").innerHTML = icone("trocar") + rotulo("trocar");
   var abaAt = el("cAbas").querySelector(".ativa");
   if (abaAt) el("cAbas").scrollLeft = Math.max(0, abaAt.offsetLeft - (el("cAbas").clientWidth - abaAt.offsetWidth) / 2);
   itens = Array.prototype.slice.call(document.querySelectorAll("#cGrade .ccard"));
@@ -2082,15 +2225,15 @@ function montarGrade() {
       "px;width:" + w + "px;height:" + h + 'px"><div class="poster" style="' + (capa ? "background-image:url('" + capa + "')" : "") + '">' +
       (capa ? "" : '<div class="semcapa">' + esc(f.nome) + "</div>") + "</div>" +
       (notas[chave(f)] ? '<div class="selo nota">🍿 ' + fmtNota(notas[chave(f)].n) + "</div>" : assistidos[chave(f)] ? '<div class="selo vis">✓</div>' : "") +
-      (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") +
+      (favoritos[chave(f)] ? '<div class="selo fav">♥</div>' : "") + seloSerie(f) +
       (fita ? '<div class="fita">' + esc(fita) + "</div>" : "") + "</div>";
   });
   el("filmes").innerHTML = html;
   var vz = el("vazio");
   if (!n) {
     vz.style.cssText = "display:flex;left:" + A.x + "px;top:" + A.y + "px;width:" + A.w + "px;height:" + A.h + "px";
-    vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Escolha um filme e marque ♥ Favoritar."
-      : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme e escolha 🍿 Dar pipocas." : "Nenhum filme assistido ainda.<br>Os filmes que você abrir aparecem aqui.";
+    vz.innerHTML = filtro === "favoritos" ? "Nenhum favorito ainda.<br>Escolha um filme ou série e marque ♥ Favoritar."
+      : filtro === "notas" ? "Nenhuma nota ainda.<br>Abra um filme ou série e escolha 🍿 Dar pipocas." : "Nada assistido ainda.<br>Os filmes e séries que você abrir aparecem aqui.";
   } else vz.style.display = "none";
   marcarAtivos();
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
@@ -2108,14 +2251,14 @@ function montarGrade() {
 }
 
 function cabecalhoSecao() {
-  var lista = filtro === "emalta" ? emAlta(24) : todosOsFilmes(), n = 0, soma = 0, ic = "", nome = "", info = "";
+  var lista = filtro === "emalta" ? emAlta(24) : todosOsFilmes(), n = 0, soma = 0, ic = "", nome = "", info = "", sel = [];
   lista.forEach(function (f) { var k = chave(f);
-    if (filtro === "favoritos" ? favoritos[k] : filtro === "assistidos" ? assistidos[k] : filtro === "notas" ? notas[k] : true) { n++; if (notas[k]) soma += notas[k].n; } });
-  var q = n + (n === 1 ? " filme" : " filmes");
-  if (filtro === "favoritos") { ic = "♥"; nome = "Meus favoritos"; info = n ? q + " na sua lista" : "marque ♥ Favoritar na janela de um filme"; }
-  else if (filtro === "assistidos") { ic = "✓"; nome = "Já assistidos"; info = n ? q + " que você já viu" : "marque ✓ Já assisti na janela de um filme"; }
-  else if (filtro === "notas") { ic = "🍿"; nome = "Depois da Pipoca"; info = n ? q + " avaliados · sua média " + fmtNota(soma / n) + " · suas notas e críticas" : "dê pipocas a um filme e escreva o que achou"; }
-  else if (filtro === "emalta") { ic = "🔥"; nome = "Em alta na Sessão Surpresa"; info = "lançamentos mais bem avaliados nos streamings · " + q; }
+    if (filtro === "favoritos" ? favoritos[k] : filtro === "assistidos" ? assistidos[k] : filtro === "notas" ? notas[k] : true) { n++; sel.push(f); if (notas[k]) soma += notas[k].n; } });
+  var q = qtdMisto(sel);
+  if (filtro === "favoritos") { ic = "♥"; nome = "Meus favoritos"; info = n ? q + " na sua lista" : "marque ♥ Favoritar na janela de um filme ou série"; }
+  else if (filtro === "assistidos") { ic = "✓"; nome = "Já assistidos"; info = n ? q + " que você já viu" : "marque ✓ Já assisti na janela de um filme ou série"; }
+  else if (filtro === "notas") { ic = "🍿"; nome = "Depois da Pipoca"; info = n ? q + " avaliados · sua média " + fmtNota(soma / n) + " · suas notas e críticas" : "dê pipocas a um filme ou série e escreva o que achou"; }
+  else if (filtro === "emalta") { ic = "🔥"; nome = vendo === "serie" ? "Séries em alta" : "Em alta na Sessão Surpresa"; info = (vendo === "serie" ? "séries novas mais bem avaliadas · " : "lançamentos mais bem avaliados nos streamings · ") + q; }
   else { nome = NOME_FILTRO[filtro] || ""; info = q; }
   return '<div class="cab"><span class="ic">' + ic + "</span><b>" + esc(nome) + "</b><small>" + esc(info) + '</small><span class="vt">' +
     (cel ? "" : "Voltar ou ☰ Menu para outras seções") + "</span></div>";
@@ -2172,7 +2315,8 @@ function mostrarDetalhe() {
     (el("criticas") && el("criticas").style.display !== "none") ? ";display:none" : "");
   if (it && it.filme) {
     var f = it.filme, s = info(f);
-    box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + "</span>" : "") +
+    box.innerHTML = "<b>" + esc(f.nome) + "</b>" + logoHtml(s) + (eSerie(f) ? '<span class="dur">📺 Série' + (f.temporadas ? " · " + temporadasTxt(f) : "") + "</span>" : "") +
+      (f.duracao ? '<span class="dur">⏱ ' + esc(f.duracao) + (eSerie(f) ? " por episódio" : "") + "</span>" : "") +
       (f.imdb ? '<span class="dur">⭐ IMDb ' + esc(f.imdb) + "</span>" : "") +
       (f.premio ? '<span class="dur">🏆 ' + esc(f.premio) + "</span>" : "") + (f.chegou ? '<span class="dur">🆕 chegou ' + esc(f.chegou) + "</span>" : "") +
       (notas[chave(f)] ? '<span class="dur">🍿 sua nota ' + fmtNota(notas[chave(f)].n) + "</span>" : "") +
@@ -2181,16 +2325,18 @@ function mostrarDetalhe() {
   } else {
     if (it && it.tema) {
       var tt = temas.filter(function (t) { return t.id === it.tema; })[0];
-      box.innerHTML = '<span style="opacity:.9">Tema <b>' + esc(tt.nome) + "</b> · " + filmesDoTema(tt).length + " filmes · " + (tt.local && tt.id === temaAtual ? "OK para renomear esta aba" : "OK para abrir") + "</span>";
+      box.innerHTML = '<span style="opacity:.9">' + (tt.serie ? "Séries de" : "Tema") + ' <b>' + esc(tt.nome) + "</b> · " + qtdDe(filmesDoTema(tt).length, tt.serie ? "serie" : "filme") + " · " + (tt.local && tt.id === temaAtual ? "OK para renomear esta aba" : "OK para abrir") + "</span>";
       return;
     }
-    var txt = { sortear: "Sorteia um filme que você ainda não assistiu — em: " + nomesMeus(), streamings: "Escolha os streamings que você assina (o sorteio usa só eles): " + nomesMeus(), todos: "Mostra os filmes do tema",
+    var txt = { filmes: "Mostra a Sessão Surpresa só com filmes", series: "Mostra a Sessão Surpresa só com séries — de todos os streamings",
+      sortear: "Pergunta se você quer filme ou série e sorteia um que você ainda não viu — em: " + nomesMeus(), streamings: "Escolha os streamings que você assina (o sorteio usa só eles): " + nomesMeus(), todos: "Mostra os filmes do tema",
       favoritos: "Mostra só os seus favoritos", assistidos: "Mostra os filmes que você já abriu",
       adicionar: "Adiciona um filme nesta TV (e cria sua própria aba, se quiser)",
       ajuda: "Mostra um tutorial rápido de como usar",
       trocar: "Troca os filmes desta aba por outros que você ainda não assistiu",
-      buscar: "Procura qualquer filme do catálogo pelo nome", gaveta: "Abre o menu (ou seta para a esquerda)",
-      inicio: "Destaques, categorias e fileiras de filmes", lancamentos: "Filmes que chegaram aos streamings no último mês",
+      buscar: "Procura qualquer filme ou série pelo nome", gaveta: "Abre o menu (ou seta para a esquerda)",
+      inicio: vendo === "serie" ? "Destaques, categorias e fileiras de séries" : "Destaques, categorias e fileiras de filmes",
+      lancamentos: vendo === "serie" ? "Séries lançadas neste ano e no ano passado, das mais vistas" : "Filmes que chegaram aos streamings no último mês",
       emalta: "Os lançamentos mais bem avaliados do momento",
       conta: usuario ? "Sua conta: perfil, sair e conectar outra TV" : "Entre com o celular para guardar notas e listas em qualquer aparelho",
       categorias: "Todas as abas organizadas: Em alta, Gêneros e Especiais",
@@ -2259,8 +2405,9 @@ function ok() {
   if (it.hacao) return okHome(it);
   if (it.filme) return abrirJanelaFilme(it.filme, "", vista === "inicio" && filtro === "todos");
   if (it.acao === "sortear") return sortear();
+  if (it.acao === "filmes" || it.acao === "series") return trocarTipo(it.acao === "series" ? "serie" : "filme");
   if (it.acao === "inicio") return irPara("inicio");
-  if (it.acao === "lancamentos") { temaAtual = "lancamentos"; gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
+  if (it.acao === "lancamentos") { temaAtual = tid("lancamentos"); gravar("tema", temaAtual); filtro = "todos"; return irPara("tema"); }
   if (it.acao === "emalta") { filtro = "emalta"; return irPara("tema"); }
   if (it.acao === "adicionar") return abrirAdicionar();
   if (it.acao === "ajuda") return abrirTutorial();
@@ -2278,7 +2425,14 @@ function ok() {
   if (NOME_FILTRO[it.acao]) { filtro = it.acao; vista = "tema"; foco = 0; montarAbas(); montarGrade(); aviso("Mostrando: <b>" + NOME_FILTRO[filtro] + "</b>" + (cel ? "" : " · Voltar para sair"), 2500); }
 }
 
+function ondeAssistir(f) {                 // série em vários streamings: abre no que a pessoa marcou em Meus streamings
+  var m = meusStreams(), st = idStream(f);
+  if (m && f.mais && m.indexOf(st) < 0) for (var k in f.mais) if (m.indexOf(k) >= 0) return { st: k, link: f.mais[k] };
+  return { st: st, link: f.link };
+}
 function assistir(f) {
+  var o = ondeAssistir(f);
+  if (o.st !== idStream(f)) f = Object.assign({}, f, { streaming: o.st, link: o.link });
   var s = info(f);
   assistidos[chave(f)] = Date.now(); gravar("assistidos", assistidos);
   fecharJanela(); montarGrade();
@@ -2314,15 +2468,18 @@ function abrirJanelaFilme(f, topo, daBusca) {
   filmeAberto = f;
   var j = el("jFilme"), s = info(f), capa = url(f.capa);
   j.querySelector(".capa").style.backgroundImage = capa ? "url('" + capa + "')" : "linear-gradient(160deg,#8a1d14,#2a0b06)";
-  j.querySelector(".topo").innerHTML = topo || (f.chegou ? "🆕 Chegou ao streaming em " + esc(f.chegou) : "") + (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "") + (f.aluguel ? (f.premio ? " · " : "") + "💰 aluguel no Prime Video" : "");
+  j.querySelector(".topo").innerHTML = topo || (eSerie(f) && !f.chegou && !f.premio ? "📺 Série" + (f.temporadas ? " · " + temporadasTxt(f) : "") : "") + (f.chegou ? "🆕 Chegou ao streaming em " + esc(f.chegou) : "") + (f.premio ? "🏆 Aposta no Oscar: " + esc(f.premio) : "") + (f.aluguel ? (f.premio ? " · " : "") + "💰 aluguel no Prime Video" : "");
   j.querySelector("h2").textContent = f.nome;
   var kf = chave(f), mn = notas[kf], op = opinioes[kf];
   j.querySelector(".meta").innerHTML = logoHtml(s) + (mn ? '<span class="minha">🍿 ' + fmtNota(mn.n) + "</span>" : "") +
     (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") +
-    (f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") + (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
+    (eSerie(f) && f.temporadas ? "<span>📺 " + temporadasTxt(f) + "</span>" : "") +
+    (f.duracao ? "<span>⏱ " + esc(f.duracao) + (eSerie(f) ? "/ep." : "") + "</span>" : "") + (f.ano ? "<span>" + esc(f.ano) + "</span>" : "");
+  var outros = Object.keys(f.mais || {}).filter(function (st) { return STREAMINGS[st]; });
   j.querySelector(".sin").innerHTML = (op ? '<div class="op"><b>💬 Sua opinião' + (op.sp ? " · contém spoiler" : "") + "</b>" + esc(op.t) + "</div>" : "") +
-    '<div class="txt">' + esc(f.sinopse || (f.local ? "Filme adicionado por você." : "")) + "</div>";
-  var ops = [["assistir", "▶  Assistir agora"]];
+    '<div class="txt">' + esc(f.sinopse || (f.local ? (eSerie(f) ? "Série adicionada por você." : "Filme adicionado por você.") : "")) + "</div>" +
+    (outros.length ? '<div class="tamb">📺 Também em: <b>' + esc(outros.map(nomeStream).join(" · ")) + "</b></div>" : "");
+  var ops = [["assistir", "▶  Assistir agora" + (cel ? "" : ondeAssistir(f).st !== idStream(f) ? " no " + nomeStream(ondeAssistir(f).st) : "")]];
   var cu = cel;                                       // no celular: botões em 2 colunas, nomes curtos
   if (f.trailer) ops.push(["trailer", cu ? "🎬 Trailer" : "🎬  Ver trailer no YouTube"]);
   ops.push(["nota", mn ? (cu ? "🍿 Nota " + fmtNota(mn.n) : "🍿  Sua nota: " + fmtNota(mn.n) + " · mudar") : (cu ? "🍿 Dar nota" : "🍿  Dar pipocas (sua nota)")],
@@ -2378,7 +2535,9 @@ function abrirAdicionar() {
   el("addAba").placeholder = cel ? "Ex.: Meu Cinema" : "Nome da nova aba (ex.: Meu Cinema) — OK para digitar";
   el("addNome").value = "";
   el("addNome").placeholder = cel ? "Digite o nome" : "Aperte OK para digitar";
-  j.querySelector("p").textContent = "O filme fica salvo neste aparelho e, se você entrou na sua conta, em todos os seus aparelhos.";
+  j.querySelector("h2").textContent = vendo === "serie" ? "Adicionar série" : "Adicionar filme";
+  j.querySelector("label").textContent = vendo === "serie" ? "Nome da série" : "Nome do filme";
+  j.querySelector("p").textContent = (vendo === "serie" ? "A série fica salva" : "O filme fica salvo") + " neste aparelho e, se você entrou na sua conta, em todos os seus aparelhos.";
   var nOcultos = Object.keys(ocultos[temaAtual] || {}).length, ac = j.querySelector(".acoes"), velho = ac.querySelector("[data-acao=restaurar]");
   if (velho) ac.removeChild(velho);
   if (nOcultos) {
@@ -2435,7 +2594,8 @@ function acaoAdicionar(it) {
       }
     }
     if (!temas.some(function (t) { return t.id === destino; })) destino = temaAtual;
-    meus.push({ nome: nome, streaming: addStreaming, tema: destino }); gravar("meusFilmes", meus);
+    var novo = { nome: nome, streaming: addStreaming, tema: destino }; if (vendo === "serie") novo.tipo = "serie";
+    meus.push(novo); gravar("meusFilmes", meus);
     temaAtual = destino; gravar("tema", temaAtual);
     fecharJanela(); filtro = "todos"; montarAbas(); montarGrade(); focar(visiveis.length - 1);
     var tt = temaObj();
@@ -2596,9 +2756,9 @@ function mostrarQuizRes(novo) {
 function abrirTutorial() {
   var tv = !cel, j = el("jInfo");
   var passos = [
-    ["abas", "No <b>Início</b>: destaques, categorias e fileiras de filmes. Abra uma <b>categoria</b> para ver todos os filmes dela. <b>Buscar</b> acha um filme pelo nome."],
+    ["series", "No alto do <b>Início</b> (e no menu ☰) escolha <b>🎬 Filmes</b> ou <b>📺 Séries</b>: a tela inteira muda — destaques, categorias e fileiras. <b>Buscar</b> acha qualquer filme ou série pelo nome."],
     ["play", (tv ? "Escolha um filme e aperte <b>OK</b>" : "<b>Toque</b> num filme") + " → <b>Assistir agora</b> abre o filme direto no streaming."],
-    ["sortear", "Sem ideia? <b>Sortear</b> escolhe um filme que você ainda não assistiu. Já viu quase tudo? <b>Trocar filmes</b> traz outra seleção."],
+    ["sortear", "Sem ideia? <b>Sortear</b> pergunta se você quer <b>filme</b>, <b>série</b> ou <b>tanto faz</b> e escolhe um que você ainda não assistiu. Já viu quase tudo? <b>Trocar filmes</b> traz outra seleção."],
     ["notas", "Viu o filme? Dê sua nota no <b>🍿 Pipocômetro</b> (0 a 10, com decimal, tipo 9,2) e escreva no <b>Depois da Pipoca</b> o que achou. Tudo fica em <b>Minhas notas</b>."],
     ["favoritos", "Na janela do filme também: sinopse, nota do IMDb, <b>trailer</b>, ♥ Favorito, ✓ Assistido e <b>Remover desta aba</b>."],
     ["adicionar", "<b>Adicionar</b>: coloque um filme seu e crie sua própria aba (ex.: <b>Meu Cinema</b>). O nome é você quem escolhe — e dá para renomear depois " +
@@ -2685,7 +2845,7 @@ function refazerItens(j, foi) {                       // lista mudou sem fechar 
 function aberta(tok) { return tok === socialTok && modo === "info" && el("jInfo").classList.contains("social"); }
 function filmePorChave(k) {
   var achado = null;
-  temas.some(function (t) {
+  todosOsTemas().some(function (t) {
     return estoqueDoTema(t).concat(locaisDoTema(t)).some(function (f) { if (chave(f) === k) { achado = f; return true; } });
   });
   return achado;
@@ -2693,7 +2853,7 @@ function filmePorChave(k) {
 function buscarFilmes(q, max) {
   q = semAcento(q).trim(); if (q.length < 2) return [];
   var palavras = q.split(/\s+/), vistos = {}, r = [];
-  temas.forEach(function (t) {
+  todosOsTemas().forEach(function (t) {
     estoqueDoTema(t).concat(locaisDoTema(t)).forEach(function (f) {
       var k = chave(f), n = " " + semAcento(f.nome) + " ";
       if (vistos[k] || !palavras.every(function (p) { return n.indexOf(p) >= 0; })) return;
@@ -3281,10 +3441,11 @@ function semAcento(t) { return String(t || "").toLowerCase().normalize("NFD").re
 var achados = [];
 function abrirBusca(q) {
   var j = el("jInfo");
-  j.innerHTML = "<h2>🔎 Buscar filme</h2><div class='sub'>Procura em todas as abas da Sessão Surpresa</div>" +
+  j.innerHTML = "<h2>🔎 Buscar filme ou série</h2><div class='sub'>Procura em todos os filmes e séries da Sessão Surpresa</div>" +
     '<input id="busca" type="text" autocomplete="off" maxlength="40">' + '<div class="res"></div>' +
     '<div class="ops"><div class="opcao" data-acao="pessoas">👥 Buscar pessoas</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
-  el("busca").placeholder = cel ? "Nome do filme" : "Nome do filme — OK para digitar";
+  el("busca").placeholder = cel ? "Nome do filme ou da série" : "Nome do filme ou da série — OK para digitar";
+  carregarSeries(function () { if (modo === "info" && el("busca")) listarBusca(); });
   el("busca").value = q || "";
   abrirJanela(j, [el("busca")], 0, "info");
   j.style.width = "1000px";
@@ -3298,7 +3459,7 @@ function listarBusca() {
   achados = [];
   if (q.length >= 2) {
     var palavras = q.split(/\s+/), vistos = {};
-    temas.forEach(function (t) {
+    todosOsTemas().forEach(function (t) {
       estoqueDoTema(t).concat(locaisDoTema(t)).forEach(function (f) {
         var k = chave(f); if (vistos[k]) return;
         var n = " " + semAcento(f.nome) + " ";
@@ -3308,15 +3469,15 @@ function listarBusca() {
         achados.push({ f: f, t: t, r: rank });
       });
     });
-    achados.sort(function (a, b) { return a.r - b.r || (parseFloat(b.f.imdb) || 0) - (parseFloat(a.f.imdb) || 0); });
+    achados.sort(function (a, b) { return a.r - b.r || (eSerie(a.f) === (vendo === "serie") ? 0 : 1) - (eSerie(b.f) === (vendo === "serie") ? 0 : 1) || (parseFloat(b.f.imdb) || 0) - (parseFloat(a.f.imdb) || 0); });
   }
   var mostra = achados.slice(0, max);
-  box.innerHTML = q.length < 2 ? '<div class="nada">Digite pelo menos 2 letras.</div>' : !mostra.length ? '<div class="nada">Nenhum filme com esse nome na Sessão Surpresa — use <b>Adicionar</b> para colocar o seu.</div>' :
+  box.innerHTML = q.length < 2 ? '<div class="nada">Digite pelo menos 2 letras.</div>' : !mostra.length ? '<div class="nada">Nenhum filme ou série com esse nome na Sessão Surpresa — use <b>Adicionar</b> para colocar o seu.</div>' :
     mostra.map(function (a, i) {
       var f = a.f, capa = url(f.capa);
       return '<div class="opcao rs" data-res="' + i + '"><i' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + "></i>" +
         '<span class="n">' + esc(f.nome) + "</span>" + '<span class="m">' + (f.ano ? esc(f.ano) : "") + (notas[chave(f)] ? " · 🍿 " + fmtNota(notas[chave(f)].n) : "") +
-        logoHtml(info(f)) + "<span>" + esc(a.t.icone || "") + " " + esc(a.t.nome) + "</span></span></div>";
+        logoHtml(info(f)) + "<span>" + (eSerie(f) ? "📺 Série" + (f.temporadas ? " · " + f.temporadas + " temp." : "") + " · " : "🎬 Filme · ") + esc(a.t.nome) + "</span></span></div>";
     }).join("") + (achados.length > max ? '<div class="nada">+ ' + (achados.length - max) + " outros — digite mais do nome.</div>" : "");
   var foi = jItens[jFoco];
   jItens = [el("busca")].concat(Array.prototype.slice.call(j.querySelectorAll(".rs, .ops .opcao")));
@@ -3329,14 +3490,17 @@ function acaoBusca(it) {
   if (it.getAttribute("data-acao") === "pessoas") return abrirClube("cinefilos");
   if (i == null) return fecharJanela();
   var q = el("busca").value;
-  abrirJanelaFilme(achados[+i].f, "🔎 " + esc(achados[+i].t.icone || "") + " " + esc(achados[+i].t.nome), true);
+  var af = achados[+i].f;
+  abrirJanelaFilme(af, "🔎 " + (eSerie(af) ? "📺 Série" + (af.temporadas ? " · " + temporadasTxt(af) : "") + " · " : "") + esc(achados[+i].t.icone || "") + " " + esc(achados[+i].t.nome), true);
   voltarA = function () { abrirBusca(q); };
 }
 
 // ---------- categorias ----------
-function qtdFilmes(n) { return n + (n === 1 ? " filme" : " filmes"); }
+function qtdFilmes(n) { return qtdDe(n, vendo); }
 function abrirCategorias() {
-  var j = el("jInfo"), h = "<h2>🎬 Categorias</h2><div class='sub'>Escolha uma categoria para ver os filmes dela.</div>";
+  var ser = vendo === "serie";
+  var j = el("jInfo"), h = "<h2>" + (ser ? "📺 Categorias de séries" : "🎬 Categorias de filmes") + "</h2><div class='sub'>Escolha uma categoria para ver " + (ser ? "as séries" : "os filmes") + " dela.</div>" +
+    '<div class="ctipo"><div class="opcao' + (ser ? "" : " on") + '" data-tipo="filme">🎬 Filmes</div><div class="opcao' + (ser ? " on" : "") + '" data-tipo="serie">📺 Séries</div></div>';
   GRUPOS.forEach(function (g) {
     var ts = temas.filter(function (t) { return grupoDe(t) === g[0]; });
     if (!ts.length) return;
@@ -3350,14 +3514,20 @@ function abrirCategorias() {
   h += '<div class="grp">🍿 Minha Pipoca</div><div class="cats">' +
     [["favoritos", "♥️", "Favoritos", favoritos], ["assistidos", "✅", "Já assistidos", assistidos], ["notas", "🍿", "Minhas notas", notas]].map(function (b) {
       return '<div class="opcao ctile arte' + (filtro === b[0] ? " atual" : "") + '" data-filtro="' + b[0] + '" style="background-image:url(&quot;' + arteCat(b[0]) + '&quot;)"><b>' + b[2] +
-        "</b><small>" + qtdFilmes(Object.keys(b[3]).length) + "</small></div>";
+        "</b><small>" + qtdMisto(todosOsFilmes().filter(function (f) { return b[3][chave(f)]; })) + "</small></div>";
     }).join("") + "</div>" + '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
   j.innerHTML = h;
-  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao")), at = j.querySelector(".ctile.atual");
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao")), at = j.querySelector(".ctile.atual") || j.querySelector(".ctile");
   abrirJanela(j, lista, Math.max(0, lista.indexOf(at)), "info");
   j.style.width = "1480px"; if (!cel) { j.style.maxHeight = "900px"; j.style.overflowY = "auto"; }
   aoOkInfo = function (it) {
-    var tm = it.getAttribute("data-tema"), fl = it.getAttribute("data-filtro");
+    var tm = it.getAttribute("data-tema"), fl = it.getAttribute("data-filtro"), tp = it.getAttribute("data-tipo");
+    if (tp) {                                         // Filmes / Séries no alto: troca as categorias sem fechar
+      if (tp === vendo) return;
+      if (tp === "serie" && !SERIES) { aviso("📺 Carregando as séries…", 2000); return carregarSeries(function () { if (modo === "info") it.onclick(); }); }
+      aplicarTipo(tp); montarAbas(); montarGrade();
+      return abrirCategorias();
+    }
     fecharJanela();
     if (tm) { temaAtual = tm; gravar("tema", temaAtual); filtro = "todos"; }
     else if (fl) filtro = fl;
@@ -3453,7 +3623,7 @@ function abrirOpiniao(f) {
 var STREAM_SORTEIO = ["netflix", "prime", "disney", "hbomax", "apple", "globoplay", "paramount"];
 function idStream(f) { var s = String(f.streaming || "").toLowerCase(); return s === "max" ? "hbomax" : s; }
 function meusStreams() { var m = ler("meusStreamings", null); return m && m.length ? m : null; }   // null = todos
-function noMeuStream(f) { var m = meusStreams(), s = idStream(f); return !m || !s || m.indexOf(s) >= 0; }
+function noMeuStream(f) { var m = meusStreams(), s = idStream(f); return !m || !s || m.indexOf(s) >= 0 || Object.keys(f.mais || {}).some(function (k) { return m.indexOf(k) >= 0; }); }
 function subSorteio(padrao) { var m = meusStreams(); if (!m) return padrao;
   if (!cel && m.length > 2) return "📺 " + m.slice(0, 2).map(nomeStream).join(" · ") + " +" + (m.length - 2);
   return "📺 " + m.map(nomeStream).join(" · "); }
@@ -3462,16 +3632,17 @@ function nomesMeus() { var m = meusStreams(); return m ? m.map(nomeStream).join(
 function emMeus() { var m = meusStreams(); return m ? "em " + esc(m.map(nomeStream).join(" · ")) : "em todos os streamings"; }
 function faixaMeus() { return '<div class="mfaixa">📺 ' + emMeus().replace(/^em /, "Só em: ").replace("Só em: todos", "Em todos") + "</div>"; }
 function abrirMeusStreamings(depois) {
-  var sel = (meusStreams() || []).slice(), primeira = ler("meusStreamings", null) === null, cont = {};
-  todosOsFilmes().forEach(function (f) { var s = idStream(f); cont[s] = (cont[s] || 0) + 1; });
+  var sel = (meusStreams() || []).slice(), primeira = ler("meusStreamings", null) === null, cont = {}, contS = {};
+  todosOsFilmes().forEach(function (f) { var c = eSerie(f) ? contS : cont, ss = [idStream(f)].concat(Object.keys(f.mais || {}));
+    ss.forEach(function (s) { c[s] = (c[s] || 0) + 1; }); });
   var j = el("jInfo");
   function desenhar(foco) {
     j.innerHTML = "<h2>📺 Meus streamings</h2><div class='sub'>" + (primeira ? "Antes do primeiro sorteio: quais streamings você assina? " : "") +
-      "Marque os que você assina — o sorteio só escolhe filmes deles. Toque de novo para tirar. Dá para mudar quando quiser em <b>Meus streamings</b>.</div>" +
+      "Marque os que você assina — o sorteio só escolhe filmes e séries deles. Toque de novo para tirar. Dá para mudar quando quiser em <b>Meus streamings</b>.</div>" +
       '<div class="mst">' + STREAM_SORTEIO.map(function (id) {
         var s = STREAMINGS[id], on = sel.indexOf(id) >= 0;
         return '<div class="opcao ms' + (on ? " on" : "") + '" data-st="' + id + '"><i>' + (on ? "✓" : "") + "</i>" + (s.logo ? '<img src="' + s.logo + '" alt="' + esc(s.nome) + '">' : "<b>" + esc(s.nome) + "</b>") +
-          "<small>" + (cont[id] || 0).toLocaleString("pt-BR") + " filmes</small></div>";
+          "<small>" + qtdDe(cont[id] || 0, "filme") + (contS[id] ? " · " + qtdDe(contS[id], "serie") : "") + "</small></div>";
       }).join("") + "</div>" +
       '<div class="mfaixa">' + (sel.length ? "🎲 O sorteio vai escolher só em: <b>" + esc(sel.map(nomeStream).join(" · ")) + "</b>" : "🎲 Nenhum marcado: o sorteio escolhe em <b>todos</b> os streamings.") + "</div>" +
       '<div class="ops">' + (depois ? '<div class="opcao sg" data-acao="sortear">🎲 Sortear agora</div>' : '<div class="opcao sg" data-acao="pronto">Pronto</div>') +
@@ -3483,7 +3654,7 @@ function abrirMeusStreamings(depois) {
       var id = it.getAttribute("data-st"), a = it.getAttribute("data-acao"), k = lista.indexOf(it);
       if (id) { var p = sel.indexOf(id); if (p >= 0) sel.splice(p, 1); else sel.push(id); }
       else if (a === "todos") sel = sel.length ? [] : STREAM_SORTEIO.slice();
-      else { gravar("meusStreamings", sel); fecharJanela(); if (a === "sortear" && depois) depois(); else aviso("📺 Sorteio " + emMeus(), 3000); montarBotoes(); Array.prototype.forEach.call(document.querySelectorAll(".sortb small"), function (x) { x.textContent = subSorteio("Não sabe o que assistir hoje?"); }); return; }
+      else { gravar("meusStreamings", sel); fecharJanela(); if (a === "sortear" && depois) depois(); else aviso("📺 Sorteio " + emMeus(), 3000); montarBotoes(); Array.prototype.forEach.call(document.querySelectorAll(".sortb small"), function (x) { x.textContent = subSorteio("Filme ou série? A gente escolhe pra você"); }); return; }
       gravar("meusStreamings", sel); primeira = false; desenhar(k);
     };
   }
@@ -3498,16 +3669,40 @@ function acaso(n) {                         // número aleatório forte (crypto)
   do c.getRandomValues(u); while (u[0] >= max);
   return u[0] % n;
 }
-function sortearTudo() {                     // Início: sorteia entre TODOS os filmes do site (menos os já assistidos e os últimos sorteados)
-  if (ler("meusStreamings", null) === null) return abrirMeusStreamings(sortearTudo);   // 1ª vez: pergunta antes
-  var todosF = todosOsFilmes().filter(function (f) { return !assistidos[chave(f)] && noMeuStream(f); });
-  if (!todosF.length) { if (meusStreams()) { aviso("Nenhum filme novo nos streamings marcados. Marque mais algum.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu todos os filmes da Sessão Surpresa 🎉", 3500); return; }
+function perguntarTipo() {                   // sorteio do Início: primeiro, o que a pessoa está procurando
+  var ult = ler("tipoSorteio", vendo), j = el("jInfo");
+  var ops = [["filme", "🎬", "Filme", "Uma sessão de 1h30 a 2h30"], ["serie", "📺", "Série", "Para maratonar por vários dias"], ["tudo", "🎲", "Tanto faz", "Surpreenda-me com qualquer um"]];
+  j.innerHTML = "<h2>🎲 O que você está procurando?</h2><div class='sub'>A gente sorteia um que você ainda não viu.</div>" +
+    '<div class="qtipo">' + ops.map(function (o) {
+      return '<div class="opcao" data-tipo="' + o[0] + '"><span class="qi">' + o[1] + "</span><b>" + o[2] + "</b><small>" + o[3] + "</small>" +
+        (o[0] === ult ? '<span class="ult">✓ SUA ÚLTIMA ESCOLHA</span>' : "") + "</div>";
+    }).join("") + "</div>" + faixaMeus().replace('class="mfaixa"', 'class="opcao mfaixa" data-acao="streamings"').replace(/<\/div>$/, " · <b>mudar</b></div>") +
+    '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+  abrirJanela(j, lista, Math.max(0, lista.indexOf(j.querySelector('[data-tipo="' + ult + '"]'))), "info");
+  if (!cel) j.style.width = "1060px";
+  carregarSeries();
+  aoOkInfo = function (it) {
+    var t = it.getAttribute("data-tipo");
+    if (it.getAttribute("data-acao") === "streamings") return abrirMeusStreamings(perguntarTipo);
+    if (!t) return fecharJanela();
+    gravar("tipoSorteio", t);
+    sortearTudo(t);
+  };
+}
+function sortearTudo(escolha) {              // Início: sorteia entre TODOS os filmes e/ou séries do site (menos os já assistidos e os últimos sorteados)
+  if (ler("meusStreamings", null) === null) return abrirMeusStreamings(function () { sortearTudo(escolha); });   // 1ª vez: pergunta antes
+  if (!escolha) return perguntarTipo();
+  if (escolha !== "filme" && !SERIES) { aviso("📺 Carregando as séries…", 2000); return carregarSeries(function () { sortearTudo(escolha); }); }
+  var todosF = todosOsFilmes().filter(function (f) { return (escolha === "tudo" || eSerie(f) === (escolha === "serie")) && !assistidos[chave(f)] && noMeuStream(f); });
+  var palavra = nomeTipo(escolha, true), umaPalavra = escolha === "serie" ? "nenhuma série nova" : escolha === "tudo" ? "nada novo" : "nenhum filme novo";
+  if (!todosF.length) { if (meusStreams()) { aviso("Não achei " + umaPalavra + " nos streamings marcados. Marque mais algum.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu todos os " + palavra + " da Sessão Surpresa 🎉", 3500); return; }
   var recentes = ler("ultimosSorteados", []), pool = todosF.filter(function (f) { return recentes.indexOf(chave(f)) < 0; });
   if (pool.length < 5) pool = todosF;
   var escolhido = pool[acaso(pool.length)];
   recentes.unshift(chave(escolhido)); try { localStorage.setItem("ultimosSorteados", JSON.stringify(recentes.slice(0, Math.min(40, Math.floor(todosF.length / 3))))); } catch (e) {}
   var j = el("jInfo");
-  j.innerHTML = '<h2>🎲 Sorteando entre ' + todosF.length + ' filmes…</h2>' + faixaMeus() + '<div class="sroleta"><i id="srCapa"></i><b id="srNome"></b></div>';
+  j.innerHTML = '<h2>🎲 Sorteando entre ' + (escolha === "tudo" ? qtdMisto(todosF) : qtdDe(todosF.length, escolha)) + '…</h2>' + faixaMeus() + '<div class="sroleta"><i id="srCapa"></i><b id="srNome"></b></div>';
   abrirJanela(j, [], 0, "info");
   sorteando = true;
   var passos = 24 + acaso(8), k = 0;
@@ -3516,7 +3711,7 @@ function sortearTudo() {                     // Início: sorteia entre TODOS os 
     el("srCapa").style.backgroundImage = f.capa ? 'url("' + url(f.capa) + '")' : ""; el("srNome").textContent = f.nome;
     k++;
     if (k < passos) setTimeout(passo, 45 + Math.pow(k / passos, 3) * 400);
-    else setTimeout(function () { sorteando = false; abrirJanelaFilme(escolhido, "🎲 Sorteado " + emMeus()); }, 650);
+    else setTimeout(function () { sorteando = false; abrirJanelaFilme(escolhido, "🎲 " + (eSerie(escolhido) ? "Série sorteada " : "Sorteado ") + emMeus(), true); voltarA = function () { perguntarTipo(); }; }, 650);
   })();
 }
 function sortear() {
@@ -3525,7 +3720,7 @@ function sortear() {
   if (ler("meusStreamings", null) === null) return abrirMeusStreamings(sortear);       // 1ª vez: pergunta antes
   // regra: filmes marcados como já assistidos nunca entram no sorteio; só os dos streamings marcados
   var cards = itens.filter(function (it) { return it.filme && !assistidos[chave(it.filme)] && noMeuStream(it.filme); }), n = cards.length;
-  if (!n) { if (meusStreams()) { aviso("Nenhum filme desta lista está nos streamings marcados.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu todos os filmes desta lista! 🎉", 3500); return; }
+  if (!n) { if (meusStreams()) { aviso("Nada desta lista está nos streamings marcados.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu tudo desta lista! 🎉", 3500); return; }
   aviso("🎲 Sorteando " + emMeus(), 2600);
   sorteando = true;
   var escolhido = Math.floor(Math.random() * n), passos = 22 + Math.floor(Math.random() * 6), k = 0;
@@ -3629,6 +3824,7 @@ function carregar() {
   var pagina = location.href.split("?")[0];
   base = /^https?:/.test(location.protocol) ? pagina.substring(0, pagina.lastIndexOf("/") + 1)
                                             : LISTA_ONLINE.substring(0, LISTA_ONLINE.lastIndexOf("/") + 1);
+  if (tipo === "serie") carregarSeries(); else setTimeout(carregarSeries, 2500);   // séries: já pedidas se a pessoa estava nelas
   var feito = false, timer = setTimeout(reserva, 6000);
   fetch(online + "?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
