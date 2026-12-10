@@ -121,12 +121,12 @@
   .qbanner .qclap { position: absolute; right: 34px; top: 50%; transform: translateY(-50%) rotate(-12deg); font-size: 120px; opacity: .9; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
   html.cel .hquiz { margin-bottom: 18px; }
   html.cel .qbanner { min-height: 0; padding: 20px 18px; border-radius: 20px; gap: 0; }
-  html.cel .qbanner .qbt { width: auto; padding-right: 70px; }
+  html.cel .qbanner .qbt { flex: 1 1 auto; min-width: 0; width: auto; padding-right: 64px; }
   html.cel .qbanner b { font-size: 28px; }
   html.cel .qbanner p { font-size: 13.5px; margin: 6px 0 12px; }
   html.cel .qbanner i { font-size: 15px; padding: 9px 20px; }
   html.cel .qbanner .qsteps { display: none; }
-  html.cel .qbanner .qclap { font-size: 64px; right: 14px; }
+  html.cel .qbanner .qclap { font-size: 52px; right: 10px; top: 30px; transform: rotate(-12deg); }
   #jInfo.quiz h2 { text-align: center; }
   #jInfo.quiz .sub { text-align: center; }
   .qtop { display: flex; align-items: center; gap: 16px; margin: -4px 50px 14px 0; }
@@ -498,7 +498,7 @@
   html.cel .hero .txt { width: 66%; }
   html.cel .hb { white-space: nowrap; padding: 0 11px; font-size: 12.5px; }
   html.cel .hero .mt { flex-wrap: wrap; row-gap: 4px; } html.cel .hero .mt > * { white-space: nowrap; }
-  html.cel .hero p { font-size: 12px; line-height: 1.35; margin: 6px 0 0; -webkit-line-clamp: 4; }
+  html.cel .hero p { font-size: 12px; line-height: 1.35; margin: 6px 0 0; -webkit-line-clamp: 4; flex: 0 1 auto; min-height: 0; overflow: hidden; }
   html.cel .hero .bts { gap: 8px; margin-top: auto; }
   html.cel .hb { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 12px; border-width: 1.5px; }
   html.cel .hb.foco, html.cel .hseta.foco { box-shadow: none; transform: none; }
@@ -545,8 +545,9 @@
   html.cel #cTopo .dir { justify-self: end; display: flex; gap: 8px; }
   html.cel #cTopo #cHero { width: 168px; height: 54px; margin: 0; padding: 0; background-position: center; }
   .atal { display: none; }
-  html.cel .atal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: -6px 0 22px; }
-  html.cel .atal .hf { padding: 0 3px; font-size: 11.5px !important; letter-spacing: -.1px; height: 74px; border-radius: 14px; background: rgba(60, 10, 85, .55); border: 1px solid rgba(255, 193, 7, .25); cursor: pointer;
+  html.cel .atal { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, .9fr) minmax(0, 1fr); gap: 8px; margin: -6px 0 22px; }   /* "Lançamentos" mais largo: nenhuma palavra quebra */
+  html.cel .atal .hf[data-h="sobre"] { display: none; }
+  html.cel .atal .hf { padding: 0 2px; font-size: clamp(9.5px, 2.9vw, 12.5px) !important; line-height: 1.2; letter-spacing: -.2px; height: 74px; border-radius: 14px; background: rgba(60, 10, 85, .55); border: 1px solid rgba(255, 193, 7, .25); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; text-align: center; }
   html.cel .atal svg { width: 25px; height: 25px; color: #FFC107; }
   html.cel .atal .fogo { font-size: 22px; line-height: 25px; }
@@ -1905,6 +1906,14 @@ function okHome(it) {
   if (a === "quiz") { qzTipo = vendo; qz = quizSalvo(qzTipo); return abrirQuiz(0); }
   if (a === "emalta" || a === "favoritos" || a === "notas") { filtro = a; irPara("tema"); }
 }
+function ajustarSinopseHero(box) {          // celular: a sinopse mostra só as linhas inteiras que cabem antes dos botões
+  var p = box.querySelector("p"), bts = box.querySelector(".bts"); if (!p || !bts) return;
+  p.style.display = "-webkit-box"; p.style.webkitBoxOrient = "vertical"; p.style.maxHeight = "none";
+  var lh = parseFloat(getComputedStyle(p).lineHeight) || 16, livre = bts.getBoundingClientRect().top - 6 - p.getBoundingClientRect().top;
+  var n = Math.min(4, Math.floor(livre / lh));
+  if (n < 1) { p.style.display = "none"; return; }
+  p.style.webkitLineClamp = n; p.style.maxHeight = n * lh + "px";
+}
 function heroMostrar() {
   var box = document.querySelector((cel ? "#cHome" : "#homeIn") + " .hero"), f = heroLista[heroI];
   if (!box || !f) return;
@@ -1915,6 +1924,7 @@ function heroMostrar() {
     : f.duracao ? "<span>⏱ " + esc(f.duracao) + "</span>" : "") +
     logoHtml(info(f)) + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + (notas[chave(f)] ? "<span>🍿 " + fmtNota(notas[chave(f)].n) + "</span>" : "");
   box.querySelector("p").textContent = f.sinopse || "";
+  if (cel) ajustarSinopseHero(box);
   box.querySelector(".fav").textContent = favoritos[chave(f)] ? "♥ Na sua lista" : "♡ Minha lista";
   box.querySelector(".dots").innerHTML = heroLista.map(function (x, i) { return "<i" + (i === heroI ? ' class="on"' : "") + "></i>"; }).join("");
 }
