@@ -408,6 +408,27 @@
   #jInfo .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
   #jInfo .grp { display: flex; align-items: center; gap: 14px; }
   #jInfo .grp:after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(255, 193, 7, .7), rgba(255, 193, 7, 0)); }
+  #jInfo .mst { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 14px; }
+  #jInfo .ms { position: relative; height: 104px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(255, 243, 224, .06); border: 2px solid rgba(255, 243, 224, .14); margin: 0; }
+  #jInfo .ms img { max-width: 70%; max-height: 40px; object-fit: contain; opacity: .6; filter: grayscale(1); }
+  #jInfo .ms b { font-size: 22px; opacity: .55; }
+  #jInfo .ms small { font-size: 14px; opacity: .6; }
+  #jInfo .ms i { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255, 243, 224, .35);
+    display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 17px; }
+  #jInfo .ms.on { border-color: #FFC107; background: rgba(255, 193, 7, .14); }
+  #jInfo .ms.on img, #jInfo .ms.on b { opacity: 1; filter: none; }
+  #jInfo .ms.on i { background: #FFC107; border-color: #FFC107; color: #24003F; }
+  #jInfo .mfaixa, #jInfo .mfaixa b { font-size: 18px; color: #FFF3E0; }
+  #jInfo .mfaixa { margin: 6px 0 10px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 193, 7, .12); }
+  #jInfo .mfaixa b { color: #FFC107; }
+  html.cel #jInfo .mst { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html.cel #jInfo .ms b { font-size: 16px; }
+  html.cel #jInfo .ms img { max-height: 28px; }
+  html.cel #jInfo .ms small { font-size: 12px; }
+  html.cel #jInfo .ms i { width: 22px; height: 22px; font-size: 13px; top: 6px; right: 6px; }
+  html.cel #jInfo .ms { height: 84px; cursor: pointer; }
+  html.cel #jInfo .mfaixa, html.cel #jInfo .mfaixa b { font-size: 14px; }
   #jInfo .ctile { position: relative; height: 92px; border-radius: 16px; overflow: hidden; padding: 0 12px 9px; margin: 0;
     display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; white-space: normal;
     background: #3A0068 center 22% / cover no-repeat; border: 2px solid rgba(255, 243, 224, .15); }
@@ -801,7 +822,7 @@
   </div>
   <div id="jAdd" class="janela">
     <h2>Adicionar filme</h2>
-    <p>O filme fica salvo nesta TV. Para pôr capa e link direto, edite o filmes.json no GitHub.</p>
+    <p>O filme fica salvo neste aparelho e, se você entrou na sua conta, em todos os seus aparelhos.</p>
     <label>Nome do filme</label>
     <input id="addNome" type="text" autocomplete="off" placeholder="Aperte OK para digitar">
     <label>Onde assistir</label>
@@ -863,6 +884,7 @@ var LAYOUT_PADRAO = {
     { acao: "notas",       x: 20, y: 478, w: 260, h: 46, cls: "lado" },
     { acao: "adicionar",   x: 20, y: 556, w: 260, h: 46, cls: "lado" },
     { acao: "ajuda",       x: 20, y: 606, w: 260, h: 46, cls: "lado" },
+    { acao: "streamings",  x: 20, y: 656, w: 260, h: 46, cls: "lado" },
     { acao: "buscar",      x: 330, y: 18, w: 600, h: 56, cls: "tbusca", rot: "Buscar filmes pelo nome…" },
     { acao: "trocar",      x: 950, y: 18, w: 220, h: 56, cls: "tchip soTema" },
     { acao: "sortear",     x: 1190, y: 18, w: 220, h: 56, cls: "tchip", rot: "Sortear" },
@@ -883,6 +905,7 @@ var ICONES = {
   trocar: '<path d="M20 11.5A8 8 0 0 0 5.7 6.3L3.5 8.5M3.5 3.5v5h5M4 12.5a8 8 0 0 0 14.3 5.2l2.2-2.2M20.5 20.5v-5h-5"/>',
   buscar: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5 5"/>',
   gaveta: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  streamings: '<rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 17v3.5M10 8.5l4.5 2.3L10 13z"/>',
   sobre: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.4"/>',
   explorar: '<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/>',
   minha: '<path d="M4.5 9.5h15l-1.8 10.5H6.3z"/><path d="M7.5 9.5a2.2 2.2 0 0 1 1.4-4 2.6 2.6 0 0 1 5-.5 2.3 2.3 0 0 1 3.6 4.5"/><path d="M10 13v4M14 13v4"/>',
@@ -904,7 +927,7 @@ var ICONES = {
   notas: '<path d="M5 9.5l1.7 11h10.6L19 9.5z"/><path d="M9.6 9.5l.5 11M14.4 9.5l-.5 11"/><path d="M5.6 9.5a2.4 2.4 0 0 1 2.1-4 2.7 2.7 0 0 1 4.3-1.8 2.7 2.7 0 0 1 4.3 1.8 2.4 2.4 0 0 1 2.1 4"/>'
 };
 var ROTULO = { todos: "Filmes", favoritos: "Favoritos", assistidos: "Assistidos", adicionar: "Adicionar", ajuda: "Como usar", trocar: "Trocar filmes",
-  buscar: "Buscar", categorias: "Categorias", notas: "Depois da Pipoca", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Clube Pipoca" };
+  buscar: "Buscar", categorias: "Categorias", notas: "Depois da Pipoca", inicio: "Início", lancamentos: "Lançamentos", emalta: "Em alta", feed: "Clube Pipoca", streamings: "Streamings" };
 function rotulo(a) { return a === "conta" ? (usuario ? (perfil ? "@" + perfil.apelido : "Minha conta") : "Entrar") : ROTULO[a] || a; }
 function icone(k) { return '<svg class="ic" viewBox="0 0 24 24">' + (ICONES[k] || "") + "</svg>"; }
 var NOME_FILTRO = { todos: "Filmes", favoritos: "Meus favoritos", assistidos: "Já assistidos", notas: "Depois da Pipoca — suas críticas", emalta: "Em alta na Sessão Surpresa" };
@@ -948,7 +971,7 @@ var SB_URL = "https://cmremfhddtnuzvxrtdeg.supabase.co", SB_KEY = "sb_publishabl
 var SITE = "https://studioflush.github.io/filmes-tv/";
 var sb = null, usuario = null, perfil = null;
 try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } }); } catch (e) { sb = null; }
-var CHAVES_NUVEM = ["favoritos", "assistidos", "ocultos", "meusFilmes", "meusTemas", "selecao"];
+var CHAVES_NUVEM = ["favoritos", "assistidos", "ocultos", "meusFilmes", "meusTemas", "selecao", "meusStreamings"];
 var subindo = null, sincronizando = false;
 function dadosMudou(k) {
   if (!usuario || sincronizando || CHAVES_NUVEM.indexOf(k) < 0) return;
@@ -990,6 +1013,7 @@ function sincronizar() {
       var mt = ler("meusTemas", []); (nuvem.meusTemas || []).forEach(function (x) { if (!mt.some(function (y) { return y.id === x.id; })) mt.push(x); }); gravar("meusTemas", mt);
       var mf = ler("meusFilmes", []); (nuvem.meusFilmes || []).forEach(function (x) { if (!mf.some(function (y) { return chave(y) === chave(x) && y.tema === x.tema; })) mf.push(x); }); gravar("meusFilmes", mf);
       if (nuvem.selecao && !ler("selecao", null)) gravar("selecao", nuvem.selecao);
+      if (nuvem.meusStreamings && !ler("meusStreamings", null)) gravar("meusStreamings", nuvem.meusStreamings);
     }
     // notas e opiniões: vale a mais recente de cada filme
     var nN = primeira ? notas : {}, oN = primeira ? opinioes : {}, sobe = [];
@@ -1333,6 +1357,7 @@ function acaoCel(a) {
   if (sorteando) return;
   if (a === "adicionar") return abrirAdicionar();
   if (a === "ajuda") return abrirTutorial();
+  if (a === "streamings") return abrirMeusStreamings();
   if (a === "trocar") return trocarFilmes();
   if (a === "buscar") return abrirBusca("");
   if (a === "categorias") return abrirCategorias();
@@ -1355,7 +1380,7 @@ function abrirGavetaCel() {
     (noInicio ? "" : item("todos", temaObj().nome, filtro === "todos" && temaAtual !== "lancamentos")) +
     '<div class="gt">🍿 Minha Pipoca</div>' +
     item("favoritos", "Favoritos", filtro === "favoritos") + item("assistidos", "Assistidos", filtro === "assistidos") + item("notas", "Depois da Pipoca", filtro === "notas") +
-    '<div class="gs"></div>' + item("sortear", "Sorteio de filme") + item("trocar", "Trocar filmes") + item("adicionar", "Adicionar") + item("ajuda", "Como usar");
+    '<div class="gs"></div>' + item("sortear", "Sorteio de filme") + item("streamings", "Meus streamings") + item("trocar", "Trocar filmes") + item("adicionar", "Adicionar") + item("ajuda", "Como usar");
   var g = el("cGav"); g.querySelector(".gv").innerHTML = h; g.className = "abre";
   setTimeout(function () { g.className = "abre mostra"; }, 10);
   Array.prototype.forEach.call(g.querySelectorAll(".gi"), function (d) {
@@ -1428,7 +1453,7 @@ function montarHome() {
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
-    'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
+    'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
     var f1 = (t.local ? locaisDoTema(t) : estoqueDoTema(t)).filter(function (f) { return f.capa; })[0], arte = arteCat(t.id), capa = arte || (f1 ? url(f1.capa) : "");
     return '<div class="hf cat' + (arte ? " arte" : "") + '" data-t="' + esc(t.id) + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
@@ -1436,7 +1461,7 @@ function montarHome() {
   }).join("") + '<div class="hf cat todas" data-h="cats"><b>Ver todas ›</b></div>', cel ? "" : temas.length + " categorias", 'data-h="cats"');
   var alta = emAlta(12);
   if (alta.length) h += secao("⭐ Em alta na Sessão Surpresa", alta.map(poster).join("") + '<div class="hf hp mais" data-h="emalta">Ver todos ›</div>', "lançamentos mais bem avaliados", 'data-h="emalta"');
-  if (cel) h += '<div class="hf sortb" data-h="sortear"><span class="bal">🍿</span><div><b>Sorteio de Filme</b><small>Não sabe o que assistir hoje?</small></div><span class="pl">▶</span></div>';
+  if (cel) h += '<div class="hf sortb" data-h="sortear"><span class="bal">🍿</span><div><b>Sorteio de Filme</b><small>' + esc(subSorteio("Não sabe o que assistir hoje?")) + '</small></div><span class="pl">▶</span></div>';
   var favs = todosOsFilmes().filter(function (f) { return favoritos[chave(f)]; }).slice(0, 12);
   if (favs.length) h += secao("♥ Sua lista", favs.map(poster).join("") + '<div class="hf hp mais" data-h="favoritos">Ver todos ›</div>', "", 'data-h="favoritos"');
   FILEIRAS.forEach(function (id) {
@@ -1487,7 +1512,7 @@ function okHome(it) {
   }
   if (a === "ant" || a === "prox") { heroI = (heroI + (a === "prox" ? 1 : -1) + heroLista.length) % heroLista.length; heroMostrar(); return; }
   if (a === "cats") return abrirCategorias();
-  if (a === "lancamentos" || a === "sortear" || a === "sobre") return acaoCel(a === "sobre" ? "ajuda" : a);
+  if (a === "lancamentos" || a === "sortear" || a === "sobre" || a === "streamings") return acaoCel(a === "sobre" ? "ajuda" : a);
   if (a === "emalta" || a === "favoritos") { filtro = a; irPara("tema"); }
 }
 function heroMostrar() {
@@ -1610,7 +1635,7 @@ function posicao(div, r) { div.style.cssText = "left:" + r.x + "px;top:" + r.y +
 function montarBotoes() {
   var cx = el("botoes"); cx.innerHTML = "";
   var s = document.createElement("div"); s.id = "sortear"; s.className = "botao"; s.acao = "sortear";
-  s.innerHTML = icone("sortear") + "<div><span>Sorteio de filme</span><small>Não sabe o que assistir?</small></div>";
+  s.innerHTML = icone("sortear") + "<div><span>Sorteio de filme</span><small>" + esc(subSorteio("Não sabe o que assistir?")) + "</small></div>";
   posicao(s, layout.sortear); cx.appendChild(s);
   (layout.menu || []).forEach(function (m) {
     var d = document.createElement("div"); d.className = "botao menu " + (m.cls || ""); d.acao = m.acao;
@@ -1824,7 +1849,7 @@ function mostrarDetalhe() {
       box.innerHTML = '<span style="opacity:.9">Tema <b>' + esc(tt.nome) + "</b> · " + filmesDoTema(tt).length + " filmes · " + (tt.local && tt.id === temaAtual ? "OK para renomear esta aba" : "OK para abrir") + "</span>";
       return;
     }
-    var txt = { sortear: "Sorteia um filme que você ainda não assistiu", todos: "Mostra os filmes do tema",
+    var txt = { sortear: "Sorteia um filme que você ainda não assistiu — em: " + nomesMeus(), streamings: "Escolha os streamings que você assina (o sorteio usa só eles): " + nomesMeus(), todos: "Mostra os filmes do tema",
       favoritos: "Mostra só os seus favoritos", assistidos: "Mostra os filmes que você já abriu",
       adicionar: "Adiciona um filme nesta TV (e cria sua própria aba, se quiser)",
       ajuda: "Mostra um tutorial rápido de como usar",
@@ -1904,6 +1929,7 @@ function ok() {
   if (it.acao === "emalta") { filtro = "emalta"; return irPara("tema"); }
   if (it.acao === "adicionar") return abrirAdicionar();
   if (it.acao === "ajuda") return abrirTutorial();
+  if (it.acao === "streamings") return abrirMeusStreamings();
   if (it.acao === "feed") return abrirClube("feed");
   if (it.acao === "trocar") return trocarFilmes();
   if (it.acao === "buscar") return abrirBusca("");
@@ -2017,8 +2043,7 @@ function abrirAdicionar() {
   el("addAba").placeholder = cel ? "Ex.: Meu Cinema" : "Nome da nova aba (ex.: Meu Cinema) — OK para digitar";
   el("addNome").value = "";
   el("addNome").placeholder = cel ? "Digite o nome" : "Aperte OK para digitar";
-  j.querySelector("p").textContent = cel ? "O filme fica salvo neste aparelho." :
-    "O filme fica salvo nesta TV. Para pôr capa e link direto, edite o filmes.json no GitHub.";
+  j.querySelector("p").textContent = "O filme fica salvo neste aparelho e, se você entrou na sua conta, em todos os seus aparelhos.";
   var nOcultos = Object.keys(ocultos[temaAtual] || {}).length, ac = j.querySelector(".acoes"), velho = ac.querySelector("[data-acao=restaurar]");
   if (velho) ac.removeChild(velho);
   if (nOcultos) {
@@ -2960,6 +2985,45 @@ function abrirOpiniao(f) {
   };
 }
 
+// ---------- meus streamings: o sorteio só escolhe filmes dos streamings marcados ----------
+var STREAM_SORTEIO = ["netflix", "prime", "disney", "hbomax", "apple", "globoplay", "paramount"];
+function idStream(f) { var s = String(f.streaming || "").toLowerCase(); return s === "max" ? "hbomax" : s; }
+function meusStreams() { var m = ler("meusStreamings", null); return m && m.length ? m : null; }   // null = todos
+function noMeuStream(f) { var m = meusStreams(), s = idStream(f); return !m || !s || m.indexOf(s) >= 0; }
+function subSorteio(padrao) { var m = meusStreams(); return m ? "📺 " + m.map(nomeStream).join(" · ") : padrao; }
+function nomeStream(id) { return (STREAMINGS[id] || { nome: id }).nome; }
+function nomesMeus() { var m = meusStreams(); return m ? m.map(nomeStream).join(" · ") : "todos os streamings"; }
+function emMeus() { var m = meusStreams(); return m ? "em " + esc(m.map(nomeStream).join(" · ")) : "em todos os streamings"; }
+function faixaMeus() { return '<div class="mfaixa">📺 ' + emMeus().replace(/^em /, "Só em: ").replace("Só em: todos", "Em todos") + "</div>"; }
+function abrirMeusStreamings(depois) {
+  var sel = (meusStreams() || []).slice(), primeira = ler("meusStreamings", null) === null, cont = {};
+  todosOsFilmes().forEach(function (f) { var s = idStream(f); cont[s] = (cont[s] || 0) + 1; });
+  var j = el("jInfo");
+  function desenhar(foco) {
+    j.innerHTML = "<h2>📺 Meus streamings</h2><div class='sub'>" + (primeira ? "Antes do primeiro sorteio: quais streamings você assina? " : "") +
+      "Marque os que você assina — o sorteio só escolhe filmes deles. Toque de novo para tirar. Dá para mudar quando quiser em <b>Meus streamings</b>.</div>" +
+      '<div class="mst">' + STREAM_SORTEIO.map(function (id) {
+        var s = STREAMINGS[id], on = sel.indexOf(id) >= 0;
+        return '<div class="opcao ms' + (on ? " on" : "") + '" data-st="' + id + '"><i>' + (on ? "✓" : "") + "</i>" + (s.logo ? '<img src="' + s.logo + '" alt="' + esc(s.nome) + '">' : "<b>" + esc(s.nome) + "</b>") +
+          "<small>" + (cont[id] || 0).toLocaleString("pt-BR") + " filmes</small></div>";
+      }).join("") + "</div>" +
+      '<div class="mfaixa">' + (sel.length ? "🎲 O sorteio vai escolher só em: <b>" + esc(sel.map(nomeStream).join(" · ")) + "</b>" : "🎲 Nenhum marcado: o sorteio escolhe em <b>todos</b> os streamings.") + "</div>" +
+      '<div class="ops">' + (depois ? '<div class="opcao sg" data-acao="sortear">🎲 Sortear agora</div>' : '<div class="opcao sg" data-acao="pronto">Pronto</div>') +
+      '<div class="opcao" data-acao="todos">' + (sel.length ? "Limpar (todos)" : "Marcar todos") + '</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
+    var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+    abrirJanela(j, lista, Math.min(foco || 0, lista.length - 1), "info");
+    if (!cel) j.style.width = "1100px";
+    aoOkInfo = function (it) {
+      var id = it.getAttribute("data-st"), a = it.getAttribute("data-acao"), k = lista.indexOf(it);
+      if (id) { var p = sel.indexOf(id); if (p >= 0) sel.splice(p, 1); else sel.push(id); }
+      else if (a === "todos") sel = sel.length ? [] : STREAM_SORTEIO.slice();
+      else { gravar("meusStreamings", sel); fecharJanela(); if (a === "sortear" && depois) depois(); else aviso("📺 Sorteio " + emMeus(), 3000); montarBotoes(); Array.prototype.forEach.call(document.querySelectorAll(".sortb small"), function (x) { x.textContent = subSorteio("Não sabe o que assistir hoje?"); }); return; }
+      gravar("meusStreamings", sel); primeira = false; desenhar(k);
+    };
+  }
+  desenhar(0);
+}
+
 // ---------- sortear ----------
 function acaso(n) {                         // número aleatório forte (crypto), sem viés de módulo
   var c = window.crypto || window.msCrypto;
@@ -2969,14 +3033,15 @@ function acaso(n) {                         // número aleatório forte (crypto)
   return u[0] % n;
 }
 function sortearTudo() {                     // Início: sorteia entre TODOS os filmes do site (menos os já assistidos e os últimos sorteados)
-  var todosF = todosOsFilmes().filter(function (f) { return !assistidos[chave(f)]; });
-  if (!todosF.length) { aviso("Você já assistiu todos os filmes da Sessão Surpresa 🎉", 3500); return; }
+  if (ler("meusStreamings", null) === null) return abrirMeusStreamings(sortearTudo);   // 1ª vez: pergunta antes
+  var todosF = todosOsFilmes().filter(function (f) { return !assistidos[chave(f)] && noMeuStream(f); });
+  if (!todosF.length) { if (meusStreams()) { aviso("Nenhum filme novo nos streamings marcados. Marque mais algum.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu todos os filmes da Sessão Surpresa 🎉", 3500); return; }
   var recentes = ler("ultimosSorteados", []), pool = todosF.filter(function (f) { return recentes.indexOf(chave(f)) < 0; });
   if (pool.length < 5) pool = todosF;
   var escolhido = pool[acaso(pool.length)];
   recentes.unshift(chave(escolhido)); try { localStorage.setItem("ultimosSorteados", JSON.stringify(recentes.slice(0, Math.min(40, Math.floor(todosF.length / 3))))); } catch (e) {}
   var j = el("jInfo");
-  j.innerHTML = '<h2>🎲 Sorteando entre ' + todosF.length + ' filmes…</h2><div class="sroleta"><i id="srCapa"></i><b id="srNome"></b></div>';
+  j.innerHTML = '<h2>🎲 Sorteando entre ' + todosF.length + ' filmes…</h2>' + faixaMeus() + '<div class="sroleta"><i id="srCapa"></i><b id="srNome"></b></div>';
   abrirJanela(j, [], 0, "info");
   sorteando = true;
   var passos = 24 + acaso(8), k = 0;
@@ -2985,15 +3050,17 @@ function sortearTudo() {                     // Início: sorteia entre TODOS os 
     el("srCapa").style.backgroundImage = f.capa ? 'url("' + url(f.capa) + '")' : ""; el("srNome").textContent = f.nome;
     k++;
     if (k < passos) setTimeout(passo, 45 + Math.pow(k / passos, 3) * 400);
-    else setTimeout(function () { sorteando = false; abrirJanelaFilme(escolhido, "🎲 O filme sorteado é"); }, 650);
+    else setTimeout(function () { sorteando = false; abrirJanelaFilme(escolhido, "🎲 Sorteado " + emMeus()); }, 650);
   })();
 }
 function sortear() {
   if (vista === "inicio" && filtro === "todos") return sortearTudo();
   if (filtro === "assistidos") { filtro = "todos"; vista = "tema"; foco = 0; montarAbas(); montarGrade(); }   // sorteio nunca usa a lista de assistidos
-  // regra: filmes marcados como já assistidos nunca entram no sorteio
-  var cards = itens.filter(function (it) { return it.filme && !assistidos[chave(it.filme)]; }), n = cards.length;
-  if (!n) { aviso("Você já assistiu todos os filmes desta lista! 🎉", 3500); return; }
+  if (ler("meusStreamings", null) === null) return abrirMeusStreamings(sortear);       // 1ª vez: pergunta antes
+  // regra: filmes marcados como já assistidos nunca entram no sorteio; só os dos streamings marcados
+  var cards = itens.filter(function (it) { return it.filme && !assistidos[chave(it.filme)] && noMeuStream(it.filme); }), n = cards.length;
+  if (!n) { if (meusStreams()) { aviso("Nenhum filme desta lista está nos streamings marcados.", 3500); return abrirMeusStreamings(); } aviso("Você já assistiu todos os filmes desta lista! 🎉", 3500); return; }
+  aviso("🎲 Sorteando " + emMeus(), 2600);
   sorteando = true;
   var escolhido = Math.floor(Math.random() * n), passos = 22 + Math.floor(Math.random() * 6), k = 0;
   var atual = ((escolhido - passos) % n + n) % n;
@@ -3004,7 +3071,7 @@ function sortear() {
     else setTimeout(function () {
       cards.forEach(function (c) { c.classList.remove("sorteando"); });
       sorteando = false; focar(itens.indexOf(cards[atual]));
-      abrirJanelaFilme(cards[atual].filme, "🎲 O filme sorteado é");
+      abrirJanelaFilme(cards[atual].filme, "🎲 Sorteado " + emMeus());
     }, 450);
   })();
 }
