@@ -167,6 +167,22 @@
   .qsur { flex: 1; background: linear-gradient(90deg, #7A1FC4, #5B00A6) !important; font-weight: 900; }
   .qsur small { display: block; font-size: 13px; font-weight: 600; opacity: .75; }
   .qres .qfim { margin-top: 18px; }
+  .qdados { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 16px; font-weight: 600; opacity: .9; }
+  .qcomp { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .qcomp .qcb { display: flex; gap: 4px; } .qcomp .qcb i { width: 26px; height: 10px; border-radius: 5px; background: rgba(255, 243, 224, .18); }
+  .qcomp.n1 .qcb i:nth-child(-n+1), .qcomp.n2 .qcb i:nth-child(-n+2), .qcomp.n3 .qcb i:nth-child(-n+3) { background: #FFC107; }
+  .qcomp.n1 .qcb i:nth-child(1) { background: #7fe3a1; } .qcomp.n3 .qcb i { background: #FF8A00 !important; }
+  .qcomp b { font-size: 17px; color: #FFC107; } .qcomp small { font-size: 15px; opacity: .75; }
+  .qcompat { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .qcompat span { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 9px; }
+  .qcompat .ok { background: rgba(127, 227, 161, .14); color: #9ff0bb; border: 1px solid rgba(127, 227, 161, .35); }
+  .qcompat .no { background: rgba(255, 138, 0, .14); color: #ffbd6b; border: 1px solid rgba(255, 138, 0, .4); }
+  .qres .qinfo p { margin: 12px 0; -webkit-line-clamp: 3; }
+  .qp.parcial { opacity: .75; }
+  html.cel .qdados { font-size: 12px; gap: 4px 10px; margin-top: 8px; }
+  html.cel .qcomp { gap: 8px; margin-top: 8px; flex-wrap: wrap; } html.cel .qcomp .qcb i { width: 18px; height: 7px; }
+  html.cel .qcomp b { font-size: 13px; } html.cel .qcomp small { font-size: 11.5px; }
+  html.cel .qcompat span { font-size: 11px; padding: 2px 7px; }
   html.cel .qops.grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .qop { min-width: 0; box-sizing: border-box; width: auto !important; }
   html.cel .qops.grade .qck { display: none; }
@@ -969,7 +985,7 @@
     padding: 2px 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .55); white-space: nowrap; line-height: 1.35; }
   .card .sSerie { bottom: 24px; font-size: 15px; }
   html.cel .sSerie { left: 5px; bottom: 5px; font-size: 9.5px; padding: 1px 5px; border-radius: 4px; letter-spacing: .2px; }
-  .hsTipo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .hsTipo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 14px 6px 4px; }   /* folga para a borda e o brilho do foco não ficarem cortados */
   .hsTipo .tp { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 26px; font-size: 21px; font-weight: 800; cursor: pointer;
     background: rgba(20, 3, 30, .6); border: 2px solid rgba(255, 243, 224, .18); transition: transform .15s; }
   .hsTipo .tp .ic { width: 24px; height: 24px; }
@@ -977,7 +993,7 @@
   .hsTipo .tp.on .ic { color: #24003F; }
   .hsTipo .tp.foco { box-shadow: 0 0 0 3px #fff, 0 0 22px rgba(255, 193, 7, .8); transform: scale(1.05); }
   .hsTipo small { margin-left: 6px; font-size: 16px; opacity: .6; font-weight: 600; }
-  html.cel .hsTipo { gap: 8px; margin: -4px 0 14px; }
+  html.cel .hsTipo { gap: 8px; margin: -4px 0 14px; padding: 0; }
   html.cel .hsTipo .tp { height: 38px; padding: 0 16px; font-size: 14.5px; border-radius: 19px; gap: 6px; border-width: 1.5px; flex: 1; justify-content: center; }
   html.cel .hsTipo .tp .ic { width: 18px; height: 18px; }
   html.cel .hsTipo .tp.foco { box-shadow: none; transform: none; }
@@ -989,8 +1005,8 @@
   #jInfo .ctipo .opcao { margin: 0; font-size: 20px; padding: 9px 22px; border-radius: 24px; }
   #jInfo .ctipo .opcao.on:not(.foco) { background: rgba(255, 193, 7, .16); border-color: #FFC107; color: #FFC107; }
   #jInfo .qtipo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0 16px; }
-  #jInfo .qtipo .opcao { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 26px 12px 22px;
-    border-radius: 22px; text-align: center; min-height: 210px; }
+  #jInfo .qtipo .opcao { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 12px 22px;
+    border-radius: 22px; text-align: center; min-height: 170px; }
   #jInfo .qtipo .qi { font-size: 70px; line-height: 1; }
   #jInfo .qtipo b { font-size: 30px; font-weight: 900; }
   #jInfo .qtipo small { font-size: 16px; font-weight: 600; opacity: .75; line-height: 1.3; }
@@ -998,10 +1014,9 @@
   #jInfo .qtipo .opcao.foco .ult { color: #24003F; }
   #jInfo .opcao.mfaixa { font-size: 18px; font-weight: 600; border-color: transparent; }
   html.cel #jInfo .qtipo ~ .ops .opcao:first-child { background: transparent; color: inherit; border-color: rgba(255, 243, 224, .2); }
-  html.cel #jInfo .qtipo { grid-template-columns: 1fr; gap: 10px; margin: 12px 0 12px; }
-  html.cel #jInfo .qtipo .opcao { min-height: 0; display: grid; grid-template-columns: 52px 1fr; column-gap: 14px; row-gap: 1px; align-items: center;
-    justify-items: start; text-align: left; padding: 12px 16px; border-radius: 16px; }
-  html.cel #jInfo .qtipo .qi { font-size: 40px; grid-row: 1 / span 3; justify-self: center; }
+  html.cel #jInfo .qtipo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 12px; }
+  html.cel #jInfo .qtipo .opcao { min-height: 0; padding: 16px 4px 14px; border-radius: 16px; gap: 4px; }
+  html.cel #jInfo .qtipo .qi { font-size: 40px; }
   html.cel #jInfo .qtipo b { font-size: 19px; }
   html.cel #jInfo .qtipo small { font-size: 12.5px; }
   html.cel #jInfo .qtipo .ult { font-size: 10px; }
@@ -1781,7 +1796,8 @@ function montarHome() {
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
   h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual ' + (ser ? "série" : "filme") + '<br>ver hoje?</b><p>Responda algumas perguntas e descubra ' +
     (ser ? "a série ideal para maratonar agora." : "o filme ideal para o seu momento.") + '</p>' +
-    '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>' + (ser ? "⏳ Fôlego" : "⏰ Tempo") + '</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">' + (ser ? "📺" : "🎬") + '</span></div></div>';
+    '<i>Começar agora ›</i></div><div class="qsteps">' + (ser ? "<span>📖 História</span><span>⏳ Temporadas</span><span>📺 Episódios</span><span>💛 Experiência</span><span>📅 Estágio</span><span>✨ Preferência</span>"
+    : "<span>🎬 Gênero</span><span>⏰ Tempo</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span>") + '</div><span class="qclap">' + (ser ? "📺" : "🎬") + '</span></div></div>';
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
     '' + rotulo("lancamentos") + '</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
@@ -2657,29 +2673,11 @@ var QZ_PASSOS = [
     ops: [["novos", "🆕", "Filmes lançados recentemente", ""], ["classicos", "🏛️", "Clássicos que marcaram época", ""],
           ["escondidos", "💎", "Filmes pouco conhecidos", "que merecem ser descobertos"], ["sucessos", "🏆", "Grandes sucessos e premiados", ""], ["", "🔀", "Não tenho preferência", ""]] }
 ];
-// Qual série ver hoje? — mesmas etapas, com gêneros de série e "fôlego" (quantas temporadas) no lugar do tempo do filme
-var QZ_GEN_S = [["acao", "💥", "Ação e Aventura"], ["suspense", "🔍", "Suspense e Policial"], ["comedia", "😂", "Comédia"], ["drama", "🎭", "Drama"],
-  ["romance", "❤️", "Romance"], ["terror", "👻", "Terror"], ["ficcao", "🚀", "Ficção Científica"], ["fantasia", "🧙", "Fantasia"],
-  ["animacao", "🎨", "Animação"], ["anime", "🍥", "Anime"], ["doramas", "🌸", "Doramas"], ["nacionais", "🌴", "Nacionais"],
-  ["historias", "📜", "Época e Histórias Reais"], ["documentario", "🎥", "Documentais"], ["reality", "🎤", "Reality Shows"]];
-var QZ_PASSOS_S = [
-  { k: "gen", multi: true, ic: "📺", t: "Qual gênero de série você quer ver?", s: "Pode escolher mais de um (ou nenhum, se tanto faz).",
-    ops: QZ_GEN_S.map(function (g) { return [g[0], g[1], g[2], ""]; }) },
-  { k: "tempo", ic: "⏳", t: "Quanto fôlego você tem para essa série?", s: "Quantas temporadas você topa encarar.",
-    ops: [["1", "⚡", "Uma minissérie", "Uma temporada só: dá para terminar no fim de semana."], ["3", "🍿", "Até 3 temporadas", "Uma história com começo, meio e fim."],
-          ["99", "🌙", "Uma série longa", "Quero companhia por muito tempo (4 temporadas ou mais)."], ["", "🔀", "Tanto faz", "Se for boa, eu vejo."]] },
-  { k: "sent", ic: "💛", t: "Qual sentimento você está procurando?", s: "O clima das suas próximas maratonas.",
-    ops: QZ_PASSOS[2].ops },
-  { k: "com", ic: "👥", t: "Com quem você vai assistir?", s: "Para acertar o tom da série.", ops: QZ_PASSOS[3].ops },
-  { k: "pref", ic: "✨", t: "Tem alguma preferência especial?", s: "Opcional. Você pode pular esta etapa.",
-    ops: [["novos", "🆕", "Séries novas", "lançadas neste ano ou no ano passado"], ["classicos", "🏛️", "Clássicos que marcaram época", ""],
-          ["escondidos", "💎", "Séries pouco conhecidas", "que merecem ser descobertas"], ["sucessos", "🏆", "Grandes sucessos", "as mais bem avaliadas"], ["", "🔀", "Não tenho preferência", ""]] }
-];
 var qzTipo = "filme";
-function quizSalvo(t) { return ler(t === "serie" ? "quizSerie" : "quiz", null) || { gen: [], tempo: "", sent: "", com: "", pref: "" }; }
-function gravarQuiz() { gravar(qzTipo === "serie" ? "quizSerie" : "quiz", qz); }
+function quizVazio(t) { return t === "serie" ? { gen: [], temp: "", eps: "", exp: "", fase: "", pref: "" } : { gen: [], tempo: "", sent: "", com: "", pref: "" }; }
+function quizSalvo(t) { var q = Object.assign(quizVazio(t), ler(t === "serie" ? "quizSerie2" : "quiz", null) || {}); if (!Array.isArray(q.gen)) q.gen = []; return q; }
+function gravarQuiz() { gravar(qzTipo === "serie" ? "quizSerie2" : "quiz", qz); }
 function passosQuiz() { return qzTipo === "serie" ? QZ_PASSOS_S : QZ_PASSOS; }
-function generosQuiz() { return qzTipo === "serie" ? QZ_GEN_S : QZ_GEN; }
 var qz = quizSalvo("filme"), qzRes = [], qzI = 0, generosIdx = null, generosIdxS = null;
 function generosDe(f) {
   if (eSerie(f)) {                     // séries: categorias sem o "s-" (s-comedia → comedia), para usar as mesmas regras do filme
@@ -2701,7 +2699,7 @@ function abrirQuiz(passo) {
       return '<div class="opcao qop' + (on ? " on" : "") + '" data-acao="qop" data-v="' + o[0] + '"><span class="qe">' + o[1] + "</span><div><b>" + esc(o[2]) + "</b>" +
         (o[3] ? "<small>" + esc(o[3]) + "</small>" : "") + '</div><span class="qck"></span></div>';
     }).join("") + "</div>" +
-    '<div class="ops qfim">' + (ult ? '<div class="opcao" data-acao="qpular">Pular</div>' : "") +
+    '<div class="ops qfim">' + (ult || P.opcional ? '<div class="opcao" data-acao="qpular">Pular</div>' : "") +
     '<div class="opcao qcont" data-acao="qcont">' + (ult ? "Ver resultados ›" : "Continuar ›") + "</div></div>";
   j.classList.add("quiz");
   var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
@@ -2716,12 +2714,11 @@ function abrirQuiz(passo) {
       if (P.multi) { var i = qz[P.k].indexOf(v); if (i >= 0) qz[P.k].splice(i, 1); else qz[P.k].push(v); it.classList.toggle("on"); return; }
       qz[P.k] = v; qz["_" + P.k] = 1; gravarQuiz(); return abrirQuiz(passo + 1);
     }
-    if (a === "qpular") { qz.pref = ""; }
+    if (a === "qpular") { qz[P.k] = ""; }
     gravarQuiz(); abrirQuiz(passo + 1);
   };
 }
 function recomendar() {
-  if (qzTipo === "serie") return recomendarSerie();
   var gen = qz.gen || [], lim = +qz.tempo || 0, ja = {}, fam = qz.com === "familia";
   var BOOST = { rir: { comedia: 3, animacao: 1.5 }, coracao: { romance: 2.5, familia: 2.5, drama: 1, animacao: 1 }, boca: { suspense: 3, terror: 2, ficcao: 1.5 },
     fugir: { fantasia: 3, ficcao: 2.5, acao: 1.5, animacao: 1.5 }, chorar: { drama: 3, romance: 1.5, historias: 1.5 }, pensar: { drama: 2, suspense: 1.5, historias: 2, oscar: 2, documentario: 1 } };
@@ -2753,43 +2750,136 @@ function recomendar() {
   var r = lista(2); if (r.length < 6) { ja = {}; r = lista(1); } if (r.length < 6) { ja = {}; r = lista(0); }
   return r.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12).map(function (x) { return x.f; });
 }
-function recomendarSerie() {             // Qual série ver hoje?
-  var gen = qz.gen || [], lim = +qz.tempo || 0, ja = {}, fam = qz.com === "familia", ano0 = new Date().getFullYear() - 1;
-  var BOOST = { rir: { comedia: 3, animacao: 1.5 }, coracao: { romance: 2.5, doramas: 2, familia: 2, drama: 1, comedia: .5 }, boca: { suspense: 3, terror: 2, ficcao: 1.5 },
-    fugir: { fantasia: 3, ficcao: 2.5, anime: 2, acao: 1.5, animacao: 1 }, chorar: { drama: 3, romance: 1.5, doramas: 1.5, historias: 1.5 },
-    pensar: { drama: 2, suspense: 1.5, historias: 2, documentario: 2, ficcao: 1 } };
-  var COM = { dois: { romance: 1.5, doramas: 1, comedia: 1, suspense: .5 }, amigos: { comedia: 1.5, acao: 1.5, terror: 1, reality: 1, anime: .5 }, so: { drama: .5, suspense: .5, anime: .5 } };
-  function lista(rigido) {
-    var out = [];
-    todosOsFilmes().forEach(function (f) {
-      var k = chave(f); if (!eSerie(f) || ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
-      var g = generosDe(f), t = +f.temporadas || 0, ano = +f.ano || 0, n = nota10(f);
-      if ((g.reality || g.documentario) && !gen.some(function (x) { return g[x]; })) return;      // reality e documental só se a pessoa pedir
-      if (rigido >= 1 && gen.length && !gen.some(function (x) { return g[x]; })) return;
-      if (rigido >= 2 && lim && t && (lim === 1 ? t !== 1 : lim === 3 ? t > 3 : t < 4)) return;
-      if (fam && (g.terror || (!g.familia && !g.animacao && !g.comedia && rigido >= 1))) return;
-      var sc = n + Math.random() * .8 + Math.max(0, 4 * (1 - (g._r || 9999) / 150));
-      var b = BOOST[qz.sent] || {}, c = COM[qz.com] || {};
-      Object.keys(g).forEach(function (x) { if (x !== "_r") sc += (b[x] || 0) + (c[x] || 0); });
-      if ((qz.sent === "rir" || fam) && (g.drama || g.suspense || g.terror) && !g.comedia) sc -= 3;
-      if (qz.pref === "novos") sc += ano >= ano0 ? 3 : ano >= ano0 - 2 ? 1 : -1;
-      if (qz.pref === "classicos") sc += ano && ano < 2010 ? 3.5 : ano < 2015 ? 1 : -1;
-      if (qz.pref === "escondidos") sc += (g._r || 0) > 60 && !g.lancamentos && n >= 7.5 ? 3 : -1;
-      if (qz.pref === "sucessos") sc += (n >= 8.5 ? 3 : n >= 8 ? 1.5 : 0) + ((g._r || 9999) < 40 ? 1.5 : 0);
-      if (n < 6.5) sc -= 3;
-      out.push({ f: f, sc: sc });
-    });
-    return out;
+// ---------- Qual série ver hoje? (independente do de filmes; usa o mesmo mecanismo de etapas e o mesmo visual) ----------
+// Os dados vêm do series.json (JustWatch): gêneros, temporadas, episódios, duração do episódio, ano da última temporada,
+// episódios novos anunciados, nota do IMDb, votos e nota da crítica. O que a fonte não informa não aparece (nada é inventado).
+var QZ_HIST = [["acao", "💥", "Ação", "act"], ["comedia", "😂", "Comédia", "cmy"], ["misterio", "🔍", "Mistério", "trl"], ["romance", "❤️", "Romance", "rma"],
+  ["drama", "🎭", "Drama", "drm"], ["ficcao", "🚀", "Ficção científica", "scf"], ["fantasia", "🧙", "Fantasia", "fnt"], ["terror", "👻", "Terror", "hrr"],
+  ["crime", "🕵️", "Investigação criminal", "crm"], ["documental", "🎥", "Documental", "doc"]];
+var NOME_GEN = { act: "Ação", cmy: "Comédia", trl: "Mistério e suspense", rma: "Romance", drm: "Drama", scf: "Ficção científica", fnt: "Fantasia", hrr: "Terror",
+  crm: "Crime", doc: "Documental", ani: "Animação", fml: "Família", hst: "História", war: "Guerra", wsn: "Faroeste", rly: "Reality", msc: "Música", spt: "Esporte" };
+var QZ_PASSOS_S = [
+  { k: "gen", multi: true, ic: "📖", t: "Que tipo de história você quer acompanhar?", s: "Pode escolher mais de uma (ou nenhuma, se tanto faz).",
+    ops: QZ_HIST.map(function (g) { return [g[0], g[1], g[2], ""]; }) },
+  { k: "temp", ic: "⏳", t: "Quanto tempo você quer dedicar à série?", s: "Pelo número de temporadas.",
+    ops: [["mini", "🎯", "Minissérie", "Quero uma história fechada."], ["2", "⚡", "Até 2 temporadas", "Algo rápido de acompanhar."],
+          ["5", "🍿", "De 3 a 5 temporadas", "Posso me comprometer."], ["6", "🌙", "Mais de 5 temporadas", "Quero uma jornada longa."], ["", "🔀", "Não importa", "Se for boa, eu assisto."]] },
+  { k: "eps", ic: "📺", t: "Quantos episódios você pretende assistir por vez?", s: "Ajuda a escolher o tamanho certo dos episódios.",
+    ops: [["1", "☕", "Um episódio por dia", ""], ["3", "🍿", "Dois ou três episódios", ""], ["mara", "🔥", "Quero maratonar!", ""], ["", "🔀", "Depende da série", ""]] },
+  { k: "exp", ic: "💛", t: "Qual experiência você está procurando?", s: "O clima das suas próximas sessões.",
+    ops: [["rir", "😆", "Quero rir e relaxar", ""], ["pensar", "🧠", "Quero uma história inteligente que me faça pensar", ""],
+          ["teorias", "🧩", "Quero teorias, mistérios e reviravoltas", ""], ["apego", "🫶", "Quero me apegar aos personagens", ""],
+          ["tensao", "⚡", "Quero tensão e adrenalina", ""], ["universo", "🌌", "Quero mergulhar em outro universo", ""],
+          ["emocao", "🥹", "Quero uma história emocionante", ""], ["vicio", "🤯", "Quero ficar viciado e não conseguir parar", ""]] },
+  { k: "fase", ic: "📅", t: "Em que estágio você prefere encontrar a série?", s: "Já terminou, ainda tem episódios por vir ou acabou de estrear.",
+    ops: [["finalizada", "🏁", "Finalizada", "Quero assistir a uma história que já terminou."], ["andamento", "⏯️", "Em andamento", "Não me importo de esperar novos episódios."],
+          ["recem", "🆕", "Recém-lançada", "Quero acompanhar desde o começo."], ["", "🔀", "Tanto faz", ""]] },
+  { k: "pref", opcional: true, ic: "✨", t: "Tem alguma preferência especial?", s: "Opcional. Você pode pular esta etapa.",
+    ops: [["recentes", "🗓️", "Séries lançadas recentemente", ""], ["premiadas", "🏆", "Séries premiadas e aclamadas", "aclamadas pela crítica (Rotten Tomatoes 90% ou mais)"],
+          ["escondidas", "💎", "Séries pouco conhecidas", "boas, mas com menos de 30 mil votos no IMDb"], ["sucessos", "⭐", "Grandes sucessos", "mais de 200 mil votos no IMDb"],
+          ["internacionais", "🌍", "Produções internacionais", "fora dos EUA, Reino Unido e Brasil"], ["brasileiras", "🌴", "Produções brasileiras", ""], ["", "🔀", "Não tenho preferência", ""]] }
+];
+var QZ_EXP = { rir: { cmy: 3, ani: 1 }, pensar: { drm: 1.5, scf: 1.5, doc: 1.5, hst: 1 }, teorias: { trl: 3, crm: 1.5, scf: 1 }, apego: { drm: 2, rma: 1, cmy: 1 },
+  tensao: { act: 2, trl: 2, hrr: 1.5, war: 1 }, universo: { fnt: 3, scf: 2.5, ani: 1 }, emocao: { drm: 2.5, rma: 1.5 }, vicio: {} };
+function horasSerie(f) { var m = parseInt(f.duracao, 10) || 0; return f.episodios && m ? f.episodios * m / 60 : 0; }
+function compromisso(f) {               // leve / moderado / longa jornada (pelas horas totais; sem episódios, pelas temporadas)
+  var h = horasSerie(f), t = +f.temporadas || 0;
+  var n = h ? (h <= 12 ? 1 : h <= 60 ? 2 : 3) : t ? (t === 1 ? 1 : t <= 4 ? 2 : 3) : 0;
+  return n ? { n: n, nome: ["", "Compromisso leve", "Compromisso moderado", "Uma longa jornada"][n], h: h } : null;
+}
+function situacaoTxt(f) { return f.situacao === "finalizada" ? "🏁 Finalizada" : f.situacao === "andamento" ? "⏯️ Em andamento" : f.ultima ? "Última temporada em " + f.ultima : ""; }
+function avaliarSerie(f) {               // nota + o que combina (ok) e o que não combina (falta) com cada resposta
+  var g = {}, ok = [], falta = [], t = +f.temporadas || 0, min = parseInt(f.duracao, 10) || 0, n = nota10(f), ano = +f.ano || 0, hoje = new Date().getFullYear(), v = f.votos || 0;
+  (f.generos || []).forEach(function (x) { g[x] = 1; });
+  var sc = n + Math.random() * .6 + Math.min(3, Math.log(1 + v) / 4);
+  var esc_ = QZ_HIST.filter(function (h) { return qz.gen.indexOf(h[0]) >= 0; }), bate = esc_.filter(function (h) { return g[h[3]]; });
+  if (esc_.length) { if (bate.length) ok.push(bate.map(function (h) { return h[2]; }).join(", ")); else falta.push("não é " + esc_.map(function (h) { return h[2].toLowerCase(); }).join(" nem ")); }
+  if (g.rly && !esc_.some(function (h) { return h[0] === "documental"; })) sc -= 4;
+  if (g.ani) sc -= qz.exp === "universo" ? 1 : 2.5;           // animação/anime têm categoria própria; aqui só quando combinam muito
+  if (qz.temp) {
+    var tOk = qz.temp === "mini" ? t === 1 && f.situacao !== "andamento" && (!f.episodios || f.episodios <= 13) : qz.temp === "2" ? t >= 1 && t <= 2 : qz.temp === "5" ? t >= 3 && t <= 5 : t > 5;
+    var tTxt = t ? temporadasTxt(f) : "temporadas não informadas";
+    if (tOk) ok.push(qz.temp === "mini" ? "minissérie (" + (f.episodios ? f.episodios + " episódios" : "1 temporada") + ")" : tTxt);
+    else falta.push(qz.temp === "mini" && t === 1 ? (f.episodios > 13 ? "1 temporada longa (" + f.episodios + " episódios)" : "1 temporada, mas pode ter continuação") : tTxt);
   }
-  var r = lista(2); if (r.length < 6) { ja = {}; r = lista(1); } if (r.length < 6) { ja = {}; r = lista(0); }
-  return r.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12).map(function (x) { return x.f; });
+  if (qz.fase) {
+    var fOk = qz.fase === "recem" ? ano >= hoje - 1 : f.situacao === qz.fase;
+    var fTxt = qz.fase === "recem" ? (fOk ? "estreou em " + ano : "estreou em " + (ano || "?")) : f.situacao ? situacaoTxt(f).replace(/^\S+ /, "").toLowerCase() : "situação não confirmada";
+    if (fOk) ok.push(fTxt); else falta.push(fTxt);
+  }
+  var bx = QZ_EXP[qz.exp] || {}, ganho = 0;
+  Object.keys(bx).forEach(function (x) { if (g[x]) ganho += bx[x]; });
+  if (qz.exp === "apego" && t >= 3) ganho += 1;
+  if (qz.exp === "vicio") ganho += (n >= 8.3 ? 2 : 0) + (v >= 100000 ? 1.5 : 0);
+  if (qz.exp === "rir" && (g.drm || g.crm || g.hrr) && !g.cmy) ganho -= 2;
+  sc += ganho;
+  if (qz.exp && ganho > 0) ok.push((QZ_PASSOS_S[3].ops.filter(function (o) { return o[0] === qz.exp; })[0] || ["", "", ""])[2].replace(/^Quero /, "").toLowerCase());
+  if (qz.eps === "1" && min >= 40) sc += 1;
+  if (qz.eps === "3" && min >= 20 && min <= 50) sc += 1;
+  if (qz.eps === "mara" && min && min <= 45) sc += 1 + (n >= 8 ? 1 : 0);
+  var p = qz.pref, pOk = null, pTxt = "", ps = f.paises || [];
+  if (p === "recentes") { pOk = ano >= hoje - 1; pTxt = "lançada em " + (ano || "?"); }
+  if (p === "premiadas") { pOk = (f.critica || 0) >= 90; pTxt = f.critica ? "crítica " + f.critica + "% no Rotten Tomatoes" : "sem nota da crítica"; }
+  if (p === "escondidas") { pOk = v > 0 && v < 30000 && n >= 7.5; pTxt = v ? "pouco conhecida (" + v.toLocaleString("pt-BR") + " votos)" : "pouco conhecida"; if (!pOk) pTxt = v ? v.toLocaleString("pt-BR") + " votos no IMDb" : "votos não informados"; }
+  if (p === "sucessos") { pOk = v >= 200000; pTxt = v ? v.toLocaleString("pt-BR") + " votos no IMDb" : "votos não informados"; }
+  if (p === "internacionais") { pOk = ps.length > 0 && !ps.some(function (c) { return c === "US" || c === "GB" || c === "BR"; }); pTxt = pOk ? "produção internacional" : "produção " + (ps.indexOf("BR") >= 0 ? "brasileira" : "dos EUA/Reino Unido"); }
+  if (p === "brasileiras") { pOk = ps.indexOf("BR") >= 0; pTxt = pOk ? "produção brasileira" : "não é brasileira"; }
+  if (pOk === true) { ok.push(pTxt); sc += 1.5; } else if (pOk === false) falta.push(pTxt);
+  if (n && n < 6.5) sc -= 3;
+  return { f: f, sc: sc, ok: ok, falta: falta };
+}
+function recomendarSerie() {
+  var ja = {}, r = [];
+  todosOsFilmes().forEach(function (f) {
+    var k = chave(f); if (!eSerie(f) || ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
+    r.push(avaliarSerie(f));
+  });
+  r.sort(function (a, b) { return a.falta.length - b.falta.length || b.sc - a.sc; });   // primeiro as que atendem a tudo
+  return r.slice(0, 12);
+}
+function mostrarQuizResSerie() {
+  var j = el("jInfo"), R = qzRes[qzI];
+  if (!R) { aviso("Não achei séries com essas respostas. Tente outras opções.", 3000); return abrirQuiz(0); }
+  var f = R.f, cp = compromisso(f), todas = !qzRes[0].falta.length;
+  var gens = (f.generos || []).map(function (x) { return NOME_GEN[x]; }).filter(Boolean).slice(0, 3);
+  var dados = [f.ano ? "📅 " + f.ano : "", f.temporadas ? "📺 " + temporadasTxt(f) : "", f.episodios ? "🎞️ " + f.episodios + " episódios" : "",
+    f.duracao ? "⏱ " + f.duracao + " por episódio" : "", situacaoTxt(f)].filter(Boolean);
+  var porVez = qz.eps === "1" ? 1 : qz.eps === "3" ? 2.5 : qz.eps === "mara" ? 5 : 0, dias = porVez && f.episodios ? Math.ceil(f.episodios / porVez) : 0;
+  var outros = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }).slice(0, cel ? 4 : 6);
+  j.innerHTML = '<div class="qres"><div class="qrt"><span class="qbal">📺</span><div><h2>Sua próxima série está aqui!</h2><div class="sub">' +
+    (todas ? "Estas séries combinam com todas as suas respostas." : "Nenhuma série atende a tudo o que você pediu — estas são as mais próximas, e cada uma mostra o que muda.") + "</div></div></div>" +
+    '<div class="qmain"><div class="qcapa" style="background-image:url(\'' + url(f.capa) + '\')"></div><div class="qinfo"><h3>' + esc(f.nome) + "</h3>" +
+    '<div class="qchips">' + logoHtml(info(f)) + gens.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + "</div>" +
+    '<div class="qdados">' + dados.map(function (d) { return "<span>" + esc(d) + "</span>"; }).join("") + "</div>" +
+    (cp ? '<div class="qcomp n' + cp.n + '"><div class="qcb"><i></i><i></i><i></i></div><b>' + cp.nome + "</b><small>" + (cp.h ? "≈ " + Math.round(cp.h) + " h no total" : "") +
+      (dias ? (cp.h ? " · " : "") + "≈ " + dias + (dias === 1 ? " dia" : " dias") + " no seu ritmo" : "") + "</small></div>" : "") +
+    '<div class="qcompat">' + R.ok.map(function (o) { return '<span class="ok">✓ ' + esc(o) + "</span>"; }).join("") + R.falta.map(function (o) { return '<span class="no">⚠ ' + esc(o) + "</span>"; }).join("") + "</div>" +
+    "<p>" + esc(f.sinopse || "") + '</p><div class="qbts"><div class="opcao qver" data-acao="assistir">▶ Assistir' + (cel ? "" : " no " + esc(nomeStream(ondeAssistir(f).st))) + '</div><div class="opcao" data-acao="detalhes">ℹ Detalhes</div>' +
+    '<div class="opcao" data-acao="fav">' + (favoritos[chave(f)] ? "♥ Favorito" : "♡ Favoritar") + "</div></div></div></div>" +
+    (outros.length ? '<h4>Outras recomendações</h4><div class="qoutros">' + outros.map(function (i) {
+      var x = qzRes[i].f; return '<div class="opcao qp' + (qzRes[i].falta.length ? " parcial" : "") + '" data-acao="outro" data-i="' + i + '" style="background-image:url(\'' + url(x.capa) + '\')" title="' + esc(x.nome) + '"></div>'; }).join("") + "</div>" : "") +
+    '<div class="ops qfim"><div class="opcao qsur" data-acao="surpresa">🔀 Surpreenda-me! <small>sortear uma série entre as recomendações</small></div><div class="opcao" data-acao="refazer">↻ Refazer questionário</div></div></div>';
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+  abrirJanela(j, lista, 0, "info");
+  j.classList.add("quiz"); if (!cel) { j.style.width = "1240px"; j.style.maxHeight = "900px"; j.style.overflowY = "auto"; }
+  aoOkInfo = function (it) {
+    var a = it.getAttribute("data-acao");
+    if (a === "assistir") return assistir(f);
+    if (a === "detalhes") { abrirJanelaFilme(f, "📺 Recomendada para você", true); voltarA = function () { mostrarQuizResSerie(); }; return; }
+    if (a === "fav") { var k = chave(f); if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now(); gravar("favoritos", favoritos);
+      it.textContent = favoritos[k] ? "♥ Favorito" : "♡ Favoritar"; aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> nos favoritos" : "Tirado dos favoritos", 2000); return; }
+    if (a === "outro") { qzI = +it.getAttribute("data-i"); return mostrarQuizResSerie(); }
+    if (a === "surpresa") { var o = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }); if (o.length) qzI = o[acaso(o.length)]; return mostrarQuizResSerie(); }
+    if (a === "refazer") { qz = quizVazio("serie"); gravarQuiz(); return abrirQuiz(0); }
+  };
 }
 function mostrarQuizRes(novo) {
+  if (qzTipo === "serie") { if (novo) { qzRes = recomendarSerie(); qzI = 0; } return mostrarQuizResSerie(); }
   if (novo) { qzRes = recomendar(); qzI = 0; }
   var j = el("jInfo"), f = qzRes[qzI];
   var S = qzTipo === "serie";
   if (!f) { aviso("Não achei " + (S ? "séries" : "filmes") + " com essas respostas. Tente outras opções.", 3000); return abrirQuiz(0); }
-  var g = generosDe(f), chips = generosQuiz().filter(function (x) { return g[x[0]]; }).slice(0, 2).map(function (x) { return x[2]; });
+  var g = generosDe(f), chips = QZ_GEN.filter(function (x) { return g[x[0]]; }).slice(0, 2).map(function (x) { return x[2]; });
   if (S) { if (f.temporadas) chips.push(temporadasTxt(f)); if (f.duracao) chips.push(f.duracao + "/ep."); }
   else if (f.duracao) chips.push(f.duracao);
   if (f.ano) chips.push(f.ano);
@@ -2813,7 +2903,7 @@ function mostrarQuizRes(novo) {
       it.textContent = favoritos[k] ? "♥ Favorito" : "♡ Favoritar"; aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> nos favoritos" : "Tirado dos favoritos", 2000); return; }
     if (a === "outro") { qzI = +it.getAttribute("data-i"); return mostrarQuizRes(false); }
     if (a === "surpresa") { var o = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }); if (o.length) qzI = o[Math.floor(Math.random() * o.length)]; return mostrarQuizRes(false); }
-    if (a === "refazer") { qz = { gen: [], tempo: "", sent: "", com: "", pref: "" }; return abrirQuiz(0); }
+    if (a === "refazer") { qz = quizVazio("filme"); return abrirQuiz(0); }
   };
 }
 // ---------- tutorial e renomear aba ----------
@@ -3734,23 +3824,21 @@ function acaso(n) {                         // número aleatório forte (crypto)
   return u[0] % n;
 }
 function perguntarTipo() {                   // sorteio do Início: primeiro, o que a pessoa está procurando
-  var ult = ler("tipoSorteio", vendo), j = el("jInfo");
-  var ops = [["filme", "🎬", "Filme", "Uma sessão de 1h30 a 2h30"], ["serie", "📺", "Série", "Para maratonar por vários dias"], ["tudo", "🎲", "Tanto faz", "Surpreenda-me com qualquer um"]];
+  var j = el("jInfo");      // sorteio puro: sem pré-escolher a última resposta (tempo, clima etc. ficam nos questionários "Qual filme/série ver hoje?")
+  var ops = [["filme", "🎬", "Filme"], ["serie", "📺", "Série"], ["tudo", "🎲", "Tanto faz"]];
   j.innerHTML = "<h2>🎲 O que você está procurando?</h2><div class='sub'>A gente sorteia um que você ainda não viu.</div>" +
     '<div class="qtipo">' + ops.map(function (o) {
-      return '<div class="opcao" data-tipo="' + o[0] + '"><span class="qi">' + o[1] + "</span><b>" + o[2] + "</b><small>" + o[3] + "</small>" +
-        (o[0] === ult ? '<span class="ult">✓ SUA ÚLTIMA ESCOLHA</span>' : "") + "</div>";
+      return '<div class="opcao" data-tipo="' + o[0] + '"><span class="qi">' + o[1] + "</span><b>" + o[2] + "</b></div>";
     }).join("") + "</div>" + faixaMeus().replace('class="mfaixa"', 'class="opcao mfaixa" data-acao="streamings"').replace(/<\/div>$/, " · <b>mudar</b></div>") +
     '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
   var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
-  abrirJanela(j, lista, Math.max(0, lista.indexOf(j.querySelector('[data-tipo="' + ult + '"]'))), "info");
+  abrirJanela(j, lista, 0, "info");
   if (!cel) j.style.width = "1060px";
   carregarSeries();
   aoOkInfo = function (it) {
     var t = it.getAttribute("data-tipo");
     if (it.getAttribute("data-acao") === "streamings") return abrirMeusStreamings(perguntarTipo);
     if (!t) return fecharJanela();
-    gravar("tipoSorteio", t);
     sortearTudo(t);
   };
 }

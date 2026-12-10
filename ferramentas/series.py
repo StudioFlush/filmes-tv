@@ -19,8 +19,9 @@ Q = """query P($pk: [String!], $g: [String!], $after: String) {
                 filter: {objectTypes: [SHOW], packages: $pk, monetizationTypes: [FLATRATE, ADS], genres: $g}) {
     totalCount pageInfo { endCursor hasNextPage }
     edges { node { ... on Show { objectId totalSeasonCount
+      seasons { totalEpisodeCount content(country: BR, language: "pt-BR") { originalReleaseYear } }
       content(country: BR, language: "pt-BR") { title originalTitle originalReleaseYear runtime posterUrl backdrops { backdropUrl } shortDescription
-        genres { shortName } productionCountries ageCertification scoring { imdbScore imdbVotes } }
+        genres { shortName } productionCountries ageCertification scoring { imdbScore imdbVotes tomatoMeter } upcomingReleases { releaseDate } }
       offers(country: BR, platform: WEB) { monetizationType standardWebURL package { technicalName } } } } } } }"""
 
 # (id, nome, ícone, grupo) — a ordem aqui é a ordem das categorias no site
@@ -114,6 +115,18 @@ def montar(nodes):
              "capa": "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg"),
              "sinopse": corta(c.get("shortDescription"))}
         if temp: f["temporadas"] = temp
+        # dados para o "Qual série ver hoje?" — só o que a fonte informa; o que não dá para saber fica de fora
+        eps = [s.get("totalEpisodeCount") or 0 for s in nd.get("seasons") or []]
+        if eps and all(eps): f["episodios"] = sum(eps)
+        anos = [((s.get("content") or {}).get("originalReleaseYear") or 0) for s in nd.get("seasons") or []]
+        ult = max(anos) if anos and all(anos) else 0
+        if ult: f["ultima"] = ult                       # ano da temporada mais recente
+        if c.get("upcomingReleases") or ult >= hoje: f["situacao"] = "andamento"   # episódios novos anunciados ou temporada deste ano
+        elif ult and ult <= hoje - 3: f["situacao"] = "finalizada"                # 3 anos sem temporada nova e nada anunciado
+        f["generos"] = gs
+        if paises: f["paises"] = paises[:3]
+        if votos: f["votos"] = int(votos)
+        if sc.get("tomatoMeter"): f["critica"] = sc["tomatoMeter"]
         if c.get("runtime"): f["duracao"] = f"{c['runtime']} min"
         if nota: f["imdb"] = f"{nota:.1f}"
         mais = {s: ofertas[s] for s in PREFERE if s in ofertas and s != st}
