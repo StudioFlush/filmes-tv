@@ -104,6 +104,91 @@
   #jFilme .sin .op b { display: block; color: #FFC107; font-size: 15px; margin-bottom: 4px; }
   #jFilme .sin .op + .txt { -webkit-line-clamp: 5; }
 
+
+  /* ---- Qual filme ver hoje? ---- */
+  .hquiz { margin-bottom: 28px; }
+  .qbanner { position: relative; display: flex; align-items: center; gap: 40px; min-height: 190px; padding: 26px 40px; border-radius: 26px; cursor: pointer; overflow: hidden;
+    background: radial-gradient(circle at 85% 30%, rgba(255, 0, 94, .55), transparent 45%), linear-gradient(120deg, #5B00A6 0%, #3A0070 55%, #24003F 100%);
+    border: 2px solid rgba(255, 193, 7, .45); box-shadow: 0 12px 30px rgba(0,0,0,.45); transition: transform .15s; }
+  .qbanner.foco { border-color: #FFC107; box-shadow: 0 0 0 3px #FFC107, 0 0 30px rgba(255, 193, 7, .55); transform: scale(1.01); }
+  .qbanner .qbt { flex: none; width: 520px; position: relative; z-index: 1; }
+  .qbanner b { display: block; font-size: 46px; line-height: 1.02; font-weight: 900; font-family: Montserrat, Poppins, sans-serif; }
+  .qbanner p { font-size: 18px; margin: 10px 0 16px; opacity: .88; }
+  .qbanner i { display: inline-block; font-style: normal; background: #FFC107; color: #24003F; font-weight: 900; font-size: 20px; padding: 12px 30px; border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(255, 179, 0, .35); }
+  .qbanner .qsteps { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; max-width: 620px; }
+  .qbanner .qsteps span { font-size: 18px; font-weight: 700; padding: 10px 18px; border-radius: 14px; background: rgba(20, 3, 30, .55); border: 1.5px solid rgba(255, 243, 224, .18); }
+  .qbanner .qclap { position: absolute; right: 34px; top: 50%; transform: translateY(-50%) rotate(-12deg); font-size: 120px; opacity: .9; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  html.cel .hquiz { margin-bottom: 18px; }
+  html.cel .qbanner { min-height: 0; padding: 20px 18px; border-radius: 20px; gap: 0; }
+  html.cel .qbanner .qbt { width: auto; padding-right: 70px; }
+  html.cel .qbanner b { font-size: 28px; }
+  html.cel .qbanner p { font-size: 13.5px; margin: 6px 0 12px; }
+  html.cel .qbanner i { font-size: 15px; padding: 9px 20px; }
+  html.cel .qbanner .qsteps { display: none; }
+  html.cel .qbanner .qclap { font-size: 64px; right: 14px; }
+  #jInfo.quiz h2 { text-align: center; }
+  #jInfo.quiz .sub { text-align: center; }
+  .qtop { display: flex; align-items: center; gap: 16px; margin: -4px 50px 14px 0; }
+  .qtop .qvolta { flex: none; width: 46px; height: 46px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; border-radius: 50%; margin: 0; }
+  .qtop .qbar { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 243, 224, .15); overflow: hidden; }
+  .qtop .qbar i { display: block; height: 100%; background: linear-gradient(90deg, #FFC107, #FF8A00); border-radius: 4px; }
+  .qtop span { font-size: 15px; opacity: .65; font-weight: 700; }
+  .qic { text-align: center; font-size: 44px; line-height: 1; margin-bottom: 6px; }
+  .qops { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 8px; }
+  .qops.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .qop { display: flex !important; align-items: center; gap: 16px; text-align: left !important; margin: 0 !important; padding: 14px 18px !important; }
+  .qop .qe { font-size: 30px; line-height: 1; flex: none; }
+  .qop div { flex: 1; min-width: 0; }
+  .qop b { display: block; font-size: 20px; font-weight: 800; }
+  .qop small { display: block; font-size: 15px; opacity: .65; font-weight: 500; margin-top: 2px; }
+  .qop .qck { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255, 243, 224, .35); }
+  .qop.on { background: rgba(122, 31, 196, .75) !important; border-color: #FFC107 !important; }
+  .qop.on .qck { background: #FFC107; border-color: #FFC107; box-shadow: inset 0 0 0 4px #5B00A6; }
+  .qfim { display: flex; gap: 14px; justify-content: center; }
+  .qfim .qcont, .qres .qver { background: #FFC107 !important; color: #24003F !important; border-color: #FFC107 !important; font-weight: 900; }
+  .qrt { display: flex; align-items: center; gap: 18px; margin: 0 50px 18px 0; }
+  .qrt .qbal { font-size: 60px; line-height: 1; }
+  #jInfo.quiz .qrt h2, #jInfo.quiz .qrt .sub { text-align: left; margin-bottom: 2px; }
+  .qmain { display: flex; gap: 26px; padding: 20px; border-radius: 22px; background: rgba(20, 3, 30, .5); border: 1.5px solid rgba(255, 193, 7, .3); }
+  .qcapa { flex: none; width: 210px; height: 310px; border-radius: 16px; background: #24003F center top / cover no-repeat; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+  .qinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .qinfo h3 { font-size: 34px; font-weight: 900; margin: 0 0 12px; line-height: 1.1; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .qchips span { font-size: 15px; font-weight: 700; padding: 4px 12px; border-radius: 10px; background: rgba(255, 243, 224, .1); border: 1px solid rgba(255, 243, 224, .2); }
+  .qchips .imdb { background: #F5C518; color: #000; border-color: #F5C518; }
+  .qchips img { height: 22px; }
+  .qinfo p { font-size: 17px; line-height: 1.45; opacity: .88; margin: 14px 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .qbts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+  .qbts .opcao { margin: 0 !important; }
+  .qres h4 { font-size: 20px; font-weight: 800; margin: 20px 0 10px; }
+  .qoutros { display: flex; gap: 14px; }
+  .qp { flex: none; width: 118px; height: 170px; padding: 0 !important; margin: 0 !important; border-radius: 12px; background-color: #24003F !important; background-position: center top !important; background-size: cover !important; background-repeat: no-repeat !important; }
+  .qsur { flex: 1; background: linear-gradient(90deg, #7A1FC4, #5B00A6) !important; font-weight: 900; }
+  .qsur small { display: block; font-size: 13px; font-weight: 600; opacity: .75; }
+  .qres .qfim { margin-top: 18px; }
+  html.cel .qops.grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qop { min-width: 0; box-sizing: border-box; width: auto !important; }
+  html.cel .qops.grade .qck { display: none; }
+  html.cel .qops.grade .qop.on { box-shadow: inset 0 0 0 2px #FFC107; }
+  html.cel .qop { padding: 10px 12px !important; gap: 10px; }
+  html.cel .qop .qe { font-size: 22px; }
+  html.cel .qop b { font-size: 14.5px; }
+  html.cel .qop small { font-size: 12px; }
+  html.cel .qop .qck { width: 18px; height: 18px; }
+  html.cel .qtop { margin-right: 40px; }
+  html.cel .qic { font-size: 32px; }
+  html.cel .qmain { flex-direction: column; align-items: center; padding: 14px; gap: 12px; }
+  html.cel .qcapa { width: 150px; height: 222px; }
+  html.cel .qinfo h3 { font-size: 22px; text-align: center; }
+  html.cel .qchips { justify-content: center; }
+  html.cel .qchips span { font-size: 12px; }
+  html.cel .qinfo p { font-size: 13.5px; }
+  html.cel .qbts { justify-content: center; }
+  html.cel .qrt .qbal { font-size: 40px; }
+  html.cel .qoutros { gap: 8px; }
+  html.cel .qp { width: calc(25% - 6px); height: auto; aspect-ratio: 2 / 3; }
+  html.cel .qfim { flex-direction: column; }
   /* ---- Início: maratonas e chamadas ---- */
   .hp .num { position: absolute; left: -6px; bottom: -10px; font-size: 64px; font-weight: 900; line-height: 1; color: #FFC107;
     -webkit-text-stroke: 3px #24003F; text-shadow: 0 4px 12px rgba(0,0,0,.7); font-family: Montserrat, Poppins, sans-serif; z-index: 1; }
@@ -1564,6 +1649,8 @@ function montarHome() {
     '<div class="selo">👑 Em destaque na Sessão Surpresa</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
+  h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual filme<br>ver hoje?</b><p>Responda algumas perguntas e descubra o filme ideal para o seu momento.</p>' +
+    '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>⏰ Tempo</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">🎬</span></div></div>';
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
     'Lançamentos</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
@@ -1660,6 +1747,7 @@ function okHome(it) {
   if (a === "cats") return abrirCategorias();
   if (a === "lancamentos" || a === "sortear" || a === "sobre" || a === "streamings") return acaoCel(a === "sobre" ? "ajuda" : a);
   if (a === "feed") return acaoCel("feed");
+  if (a === "quiz") return abrirQuiz(0);
   if (a === "emalta" || a === "favoritos" || a === "notas") { filtro = a; irPara("tema"); }
 }
 function heroMostrar() {
@@ -2360,7 +2448,7 @@ function acaoAdicionar(it) {
 var aoOkInfo = null, voltarA = null;      // ação do OK numa janela "info" especial; para onde o Voltar leva
 function abrirJanela(j, lista, inicio, nome) {
   ["jFilme", "jAdd", "jInfo"].forEach(function (id) { el(id).style.display = "none"; });
-  if (j.id === "jInfo") { j.style.width = ""; j.style.maxHeight = ""; j.style.overflowY = ""; j.scrollTop = 0; j.classList.remove("social"); document.documentElement.classList.remove("soc"); }
+  if (j.id === "jInfo") { j.style.width = ""; j.style.maxHeight = ""; j.style.overflowY = ""; j.scrollTop = 0; j.classList.remove("social"); j.classList.remove("quiz"); document.documentElement.classList.remove("soc"); }
   aoOkInfo = null; voltarA = null;
   el("veu").style.display = "block"; j.style.display = j.id === "jFilme" ? "grid" : "block";
   jItens = lista; jFoco = inicio; modo = nome; marcarJanela();
@@ -2386,6 +2474,123 @@ function marcarJanela(pelaMouse) {
     var t = ri.top - rj.top + j.scrollTop, b = t + ri.height;
     if (t - 60 < j.scrollTop) j.scrollTop = t < 320 ? 0 : t - 60; else if (b + 30 > j.scrollTop + j.clientHeight) j.scrollTop = b + 30 - j.clientHeight;
   }
+}
+
+// ---------- Qual filme ver hoje? (questionário → recomendações) ----------
+var QZ_GEN = [["acao", "💥", "Ação e Aventura"], ["comedia", "😂", "Comédia"], ["romance", "❤️", "Romance"], ["drama", "🎭", "Drama"],
+  ["suspense", "🔍", "Suspense"], ["terror", "👻", "Terror"], ["ficcao", "🚀", "Ficção Científica"], ["fantasia", "🧙", "Fantasia"],
+  ["animacao", "🎨", "Animação"], ["familia", "👨‍👩‍👧", "Família"]];
+var QZ_PASSOS = [
+  { k: "gen", multi: true, ic: "🎬", t: "Qual gênero você quer assistir?", s: "Pode escolher mais de um (ou nenhum, se tanto faz).",
+    ops: QZ_GEN.map(function (g) { return [g[0], g[1], g[2], ""]; }) },
+  { k: "tempo", ic: "⏰", t: "Quanto tempo você tem disponível?", s: "Vamos achar um filme que caiba no seu momento.",
+    ops: [["90", "⚡", "Até 1h30", "Quero algo mais curtinho."], ["120", "🍿", "De 1h30 a 2h", "Uma sessão tradicional."],
+          ["150", "🎞️", "De 2h a 2h30", "Tenho um tempinho."], ["999", "🌙", "Mais de 2h30", "Hoje posso aproveitar."], ["", "🔀", "Tanto faz", "O tempo não é problema."]] },
+  { k: "sent", ic: "💛", t: "Qual sentimento você está procurando?", s: "O clima da sessão de hoje.",
+    ops: [["rir", "😆", "Quero dar boas risadas", "Algo divertido e descontraído."], ["coracao", "❤️", "Quero algo que aqueça o coração", "Uma história gostosa e acolhedora."],
+          ["boca", "😱", "Quero ficar de boca aberta", "Reviravoltas e surpresas."], ["fugir", "🚀", "Quero fugir da realidade", "Aventura, fantasia e imaginação."],
+          ["chorar", "🥹", "Quero me emocionar", "Uma história que mexa comigo."], ["pensar", "🧠", "Quero algo que me faça pensar", "Reflexão e histórias inteligentes."]] },
+  { k: "com", ic: "👥", t: "Com quem você vai assistir?", s: "Para acertar o tom do filme.",
+    ops: [["so", "🙋", "Sozinho(a)", ""], ["dois", "💑", "A dois", ""], ["familia", "👨‍👩‍👧", "Com a família", ""], ["amigos", "🍻", "Com amigos", ""], ["", "🔀", "Tanto faz", ""]] },
+  { k: "pref", ic: "✨", t: "Tem alguma preferência especial?", s: "Opcional. Você pode pular esta etapa.",
+    ops: [["novos", "🆕", "Filmes lançados recentemente", ""], ["classicos", "🏛️", "Clássicos que marcaram época", ""],
+          ["escondidos", "💎", "Filmes pouco conhecidos", "que merecem ser descobertos"], ["sucessos", "🏆", "Grandes sucessos e premiados", ""], ["", "🔀", "Não tenho preferência", ""]] }
+];
+var qz = ler("quiz", null) || { gen: [], tempo: "", sent: "", com: "", pref: "" }, qzRes = [], qzI = 0, generosIdx = null;
+function generosDe(f) {
+  if (!generosIdx) { generosIdx = {}; temas.forEach(function (t) { if (t.local) return; estoqueDoTema(t).forEach(function (x, i) { var k = chave(x), g = generosIdx[k] = generosIdx[k] || { _r: 9999 }; g[t.id] = 1; if (i < g._r) g._r = i; }); }); }
+  return generosIdx[chave(f)] || {};
+}
+function abrirQuiz(passo) {
+  var j = el("jInfo"), P = QZ_PASSOS[passo], ult = passo === QZ_PASSOS.length - 1;
+  if (!P) return mostrarQuizRes(true);
+  var sel = qz[P.k];
+  j.innerHTML = '<div class="qtop"><div class="opcao qvolta" data-acao="qvolta">‹</div><div class="qbar"><i style="width:' + ((passo + 1) / QZ_PASSOS.length * 100) + '%"></i></div><span>' + (passo + 1) + " de " + QZ_PASSOS.length + "</span></div>" +
+    '<div class="qic">' + P.ic + "</div><h2>" + esc(P.t) + '</h2><div class="sub">' + esc(P.s) + "</div>" +
+    '<div class="qops' + (P.multi ? " grade" : "") + '">' + P.ops.map(function (o) {
+      var on = P.multi ? sel.indexOf(o[0]) >= 0 : sel === o[0] && (o[0] !== "" || qz["_" + P.k]);
+      return '<div class="opcao qop' + (on ? " on" : "") + '" data-acao="qop" data-v="' + o[0] + '"><span class="qe">' + o[1] + "</span><div><b>" + esc(o[2]) + "</b>" +
+        (o[3] ? "<small>" + esc(o[3]) + "</small>" : "") + '</div><span class="qck"></span></div>';
+    }).join("") + "</div>" +
+    '<div class="ops qfim">' + (ult ? '<div class="opcao" data-acao="qpular">Pular</div>' : "") +
+    '<div class="opcao qcont" data-acao="qcont">' + (ult ? "Ver resultados ›" : "Continuar ›") + "</div></div>";
+  j.classList.add("quiz");
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+  var ini = lista.indexOf(j.querySelector(".qop.on") || j.querySelector(".qop"));
+  abrirJanela(j, lista, ini, "info");
+  j.classList.add("quiz"); if (!cel) j.style.width = "1060px";
+  aoOkInfo = function (it) {
+    var a = it.getAttribute("data-acao");
+    if (a === "qvolta") return passo ? abrirQuiz(passo - 1) : fecharJanela();
+    if (a === "qop") {
+      var v = it.getAttribute("data-v");
+      if (P.multi) { var i = qz[P.k].indexOf(v); if (i >= 0) qz[P.k].splice(i, 1); else qz[P.k].push(v); it.classList.toggle("on"); return; }
+      qz[P.k] = v; qz["_" + P.k] = 1; gravar("quiz", qz); return abrirQuiz(passo + 1);
+    }
+    if (a === "qpular") { qz.pref = ""; }
+    gravar("quiz", qz); abrirQuiz(passo + 1);
+  };
+}
+function recomendar() {
+  var gen = qz.gen || [], lim = +qz.tempo || 0, ja = {}, fam = qz.com === "familia";
+  var BOOST = { rir: { comedia: 3, animacao: 1.5 }, coracao: { romance: 2.5, familia: 2.5, drama: 1, animacao: 1 }, boca: { suspense: 3, terror: 2, ficcao: 1.5 },
+    fugir: { fantasia: 3, ficcao: 2.5, acao: 1.5, animacao: 1.5 }, chorar: { drama: 3, romance: 1.5, historias: 1.5 }, pensar: { drama: 2, suspense: 1.5, historias: 2, oscar: 2, documentario: 1 } };
+  var COM = { dois: { romance: 1.5, comedia: 1, suspense: .5 }, amigos: { comedia: 1.5, acao: 1.5, terror: 1 }, so: { drama: .5, suspense: .5 } };
+  function lista(rigido) {
+    var out = [];
+    todosOsFilmes().forEach(function (f) {
+      var k = chave(f); if (ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
+      var g = generosDe(f), min = minutosDe(f.duracao), ano = +f.ano || 0, n = nota10(f);
+      if (g.documentario || g.curtinhos || g.musicais || g.esporte) return;
+      if (rigido >= 1 && gen.length && !gen.some(function (x) { return g[x]; })) return;
+      if (rigido >= 2 && lim && min && (lim === 999 ? min < 150 : min > lim || min < lim - 40)) return;
+      if (fam && (g.terror || (!g.familia && !g.animacao && rigido >= 1))) return;
+      var sc = n + Math.random() * .8 + Math.max(0, 4 * (1 - (g._r || 9999) / 150));        // populares (o robô ordena as categorias por votos)
+      if (/stand-?up|especial de com[eé]dia|comediante/i.test(f.sinopse || "")) sc -= 6;
+      var b = BOOST[qz.sent] || {}, c = COM[qz.com] || {};
+      Object.keys(g).forEach(function (t) { if (t !== "_r") sc += (b[t] || 0) + (c[t] || 0); });
+      if (qz.com === "dois" && g.animacao) sc -= 1.5;
+      if ((qz.sent === "rir" || qz.com === "familia") && (g.drama || g.guerra) && !g.comedia) sc -= 3;
+      if (qz.pref === "novos") sc += ano >= 2024 ? 3 : ano >= 2022 ? 1.5 : 0;
+      if (qz.pref === "classicos") sc += g.classicos ? 4 : ano && ano < 2000 ? 2.5 : -1;
+      if (qz.pref === "escondidos") sc += !g.lancamentos && !g.oscar && n >= 7 ? 2 : -1;
+      if (qz.pref === "sucessos") sc += (g.oscar ? 3 : 0) + (n >= 7.8 ? 1.5 : 0);
+      if (n < 6) sc -= 3;
+      out.push({ f: f, sc: sc });
+    });
+    return out;
+  }
+  var r = lista(2); if (r.length < 6) { ja = {}; r = lista(1); } if (r.length < 6) { ja = {}; r = lista(0); }
+  return r.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12).map(function (x) { return x.f; });
+}
+function mostrarQuizRes(novo) {
+  if (novo) { qzRes = recomendar(); qzI = 0; }
+  var j = el("jInfo"), f = qzRes[qzI];
+  if (!f) { aviso("Não achei filmes com essas respostas. Tente outras opções.", 3000); return abrirQuiz(0); }
+  var g = generosDe(f), chips = QZ_GEN.filter(function (x) { return g[x[0]]; }).slice(0, 2).map(function (x) { return x[2]; });
+  if (f.duracao) chips.push(f.duracao); if (f.ano) chips.push(f.ano);
+  var outros = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }).slice(0, cel ? 4 : 6);
+  j.innerHTML = '<div class="qres"><div class="qrt"><span class="qbal">🍿</span><div><h2>Sua sessão está pronta!</h2><div class="sub">Encontramos filmes que combinam com o que você está procurando.</div></div></div>' +
+    '<div class="qmain"><div class="qcapa" style="background-image:url(\'' + url(f.capa) + '\')"></div><div class="qinfo"><h3>' + esc(f.nome) + "</h3>" +
+    '<div class="qchips">' + logoHtml(info(f)) + chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + "</div>" +
+    "<p>" + esc(f.sinopse || "") + '</p><div class="qbts"><div class="opcao qver" data-acao="assistir">▶ Assistir</div><div class="opcao" data-acao="detalhes">ℹ Detalhes</div>' +
+    '<div class="opcao" data-acao="fav">' + (favoritos[chave(f)] ? "♥ Favorito" : "♡ Favoritar") + "</div></div></div></div>" +
+    (outros.length ? '<h4>Outras recomendações</h4><div class="qoutros">' + outros.map(function (i) {
+      return '<div class="opcao qp" data-acao="outro" data-i="' + i + '" style="background-image:url(\'' + url(qzRes[i].capa) + '\')" title="' + esc(qzRes[i].nome) + '"></div>'; }).join("") + "</div>" : "") +
+    '<div class="ops qfim"><div class="opcao qsur" data-acao="surpresa">🔀 Surpreenda-me! <small>escolher um filme da lista para mim</small></div><div class="opcao" data-acao="refazer">↻ Refazer questionário</div></div></div>';
+  var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
+  abrirJanela(j, lista, 0, "info");
+  j.classList.add("quiz"); if (!cel) j.style.width = "1180px";
+  aoOkInfo = function (it) {
+    var a = it.getAttribute("data-acao");
+    if (a === "assistir") return assistir(f);
+    if (a === "detalhes") { abrirJanelaFilme(f, "🍿 Recomendado para você", true); voltarA = function () { mostrarQuizRes(false); }; return; }
+    if (a === "fav") { var k = chave(f); if (favoritos[k]) delete favoritos[k]; else favoritos[k] = Date.now(); gravar("favoritos", favoritos);
+      it.textContent = favoritos[k] ? "♥ Favorito" : "♡ Favoritar"; aviso(favoritos[k] ? "♥ <b>" + esc(f.nome) + "</b> nos favoritos" : "Tirado dos favoritos", 2000); return; }
+    if (a === "outro") { qzI = +it.getAttribute("data-i"); return mostrarQuizRes(false); }
+    if (a === "surpresa") { var o = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }); if (o.length) qzI = o[Math.floor(Math.random() * o.length)]; return mostrarQuizRes(false); }
+    if (a === "refazer") { qz = { gen: [], tempo: "", sent: "", com: "", pref: "" }; return abrirQuiz(0); }
+  };
 }
 // ---------- tutorial e renomear aba ----------
 function abrirTutorial() {
