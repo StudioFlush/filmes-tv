@@ -124,6 +124,7 @@ def montar(nodes, ja):
              "capa": "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg"),
              "sinopse": corta(c.get("shortDescription"))}
         if nota: f["imdb"] = f"{nota:.1f}"
+        if votos: f["votos"] = int(votos)                                 # popularidade real (vitrines: joias escondidas, queridinhos)
         bd = (c.get("backdrops") or [{}])[0].get("backdropUrl")
         if bd: f["fundo"] = "https://images.justwatch.com" + bd.replace("{profile}", "s1440").replace("{format}", "jpg")
         k, kp = (nome.lower(), f["ano"]), poster_id(f["capa"])
