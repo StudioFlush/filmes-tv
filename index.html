@@ -1779,7 +1779,7 @@ function montarHome() {
     '<div class="selo">👑 ' + (ser ? "Série em destaque" : "Em destaque na Sessão Surpresa") + '</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
-  h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual filme<br>ver hoje?</b><p>Responda algumas perguntas e descubra o filme ideal para o seu momento.</p>' +
+  if (!ser) h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual filme<br>ver hoje?</b><p>Responda algumas perguntas e descubra o filme ideal para o seu momento.</p>' +
     '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>⏰ Tempo</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">🎬</span></div></div>';
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
     '' + rotulo("lancamentos") + '</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
@@ -2658,7 +2658,7 @@ var QZ_PASSOS = [
 ];
 var qz = ler("quiz", null) || { gen: [], tempo: "", sent: "", com: "", pref: "" }, qzRes = [], qzI = 0, generosIdx = null;
 function generosDe(f) {
-  if (!generosIdx) { generosIdx = {}; temas.forEach(function (t) { if (t.local) return; estoqueDoTema(t).forEach(function (x, i) { var k = chave(x), g = generosIdx[k] = generosIdx[k] || { _r: 9999 }; g[t.id] = 1; if (i < g._r) g._r = i; }); }); }
+  if (!generosIdx) { generosIdx = {}; temasFixos.forEach(function (t) { if (t.local) return; estoqueDoTema(t).forEach(function (x, i) { var k = chave(x), g = generosIdx[k] = generosIdx[k] || { _r: 9999 }; g[t.id] = 1; if (i < g._r) g._r = i; }); }); }
   return generosIdx[chave(f)] || {};
 }
 function abrirQuiz(passo) {
@@ -2699,7 +2699,7 @@ function recomendar() {
   function lista(rigido) {
     var out = [];
     todosOsFilmes().forEach(function (f) {
-      var k = chave(f); if (ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
+      var k = chave(f); if (eSerie(f) || ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
       var g = generosDe(f), min = minutosDe(f.duracao), ano = +f.ano || 0, n = nota10(f);
       if (g.documentario || g.curtinhos || g.musicais || g.esporte) return;
       if (rigido >= 1 && gen.length && !gen.some(function (x) { return g[x]; })) return;
