@@ -4,7 +4,7 @@
 -- ---------- seguir ----------
 -- perfil público: seguir é na hora; perfil privado: vira pedido e o dono aprova
 create table if not exists public.seguidores (
-  seguidor uuid not null references auth.users on delete cascade,
+  seguidor uuid not null references auth.users on delete cascade default auth.uid(),
   seguido uuid not null references auth.users on delete cascade,
   aprovado boolean not null default false,
   criado timestamptz not null default now(),
@@ -12,10 +12,12 @@ create table if not exists public.seguidores (
   check (seguidor <> seguido)
 );
 create index if not exists seguidores_seguido on public.seguidores (seguido);
+alter table public.seguidores alter column seguidor set default auth.uid();   -- quem segue = quem está logado (se o app não mandar)
 
 create or replace function public.ao_seguir() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  new.seguidor := coalesce(new.seguidor, auth.uid());
   new.aprovado := coalesce((select publico from perfis where id = new.seguido), false);
   new.criado := now();
   return new;

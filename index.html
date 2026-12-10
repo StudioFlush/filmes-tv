@@ -2226,9 +2226,9 @@ function carregarSeguidos() {
 function textoSeguir(uid) { return seguidos[uid] === true ? "✓ Seguindo" : seguidos[uid] === false ? "⏳ Pedido enviado" : "＋ Seguir"; }
 function alternarSeguir(u, it, depois) {           // segue / deixa de seguir direto do botão
   var uid = u.id, tinha = uid in seguidos;
-  var q = tinha ? sb.from("seguidores").delete().eq("seguidor", usuario.id).eq("seguido", uid) : sb.from("seguidores").insert({ seguido: uid });
+  var q = tinha ? sb.from("seguidores").delete().eq("seguidor", usuario.id).eq("seguido", uid) : sb.from("seguidores").insert({ seguidor: usuario.id, seguido: uid });
   q.then(function (r) {
-    if (r.error) return aviso("Não deu agora. Tente de novo.", 2500);
+    if (r.error) { console.warn("seguir:", r.error); return aviso("Não deu agora. Tente de novo.", 2500); }
     if (tinha) delete seguidos[uid]; else seguidos[uid] = !!u.publico;
     if (!tinha && !u.publico) aviso("Pedido enviado. Quando <b>@" + esc(u.apelido) + "</b> aceitar, os posts aparecem para você.", 3500);
     if (it) { it.textContent = textoSeguir(uid); it.classList.toggle("sg", !(uid in seguidos)); }
@@ -2323,7 +2323,7 @@ function acaoSocial(it, lista, volta) {
 }
 
 // ---------- tela principal do Clube ----------
-var ABAS_CLUBE = [["feed", "Feed", "inicio"], ["seguindo", "Seguindo", "clube"], ["descobrir", "Descobrir", "explorar"], ["topicos", "Tópicos", "tag"], ["cinefilos", "Cinéfilos", "cinefilo"]];
+var ABAS_CLUBE = [["feed", "Feed", "inicio"], ["seguindo", "Seguindo", "clube"], ["descobrir", "Descobrir", "explorar"], ["topicos", "Tópicos", "tag"], ["cinefilos", "Buscar pessoas", "cinefilo"]];
 function cabecalhoClube() {
   return '<div class="cban" style="background-image:url(&quot;' + url("tema/clube/arte.jpg") + '&quot;)"><img src="' + url("tema/clube/icone.jpg") + '" alt="">' +
     '<div class="ctit"><h2>Clube <em>Pipoca</em></h2><p>A comunidade da Sessão Surpresa para quem ama filmes.</p></div></div>' +
@@ -2342,7 +2342,7 @@ function caixaCinefilos(us) {
   return '<div class="cbox"><h3>👥 Cinéfilos para seguir</h3>' + us.map(function (u, i) {
     return '<div class="cpes"><div class="opcao pcab" data-acao="perfil" data-u="' + esc(u.id) + '">' + avSocial(u.avatar) + "<span><b>" + esc(nomeDe(u)) + "</b><small>@" +
       esc(u.apelido) + (u.publico ? "" : " 🔒") + '</small></span></div><div class="opcao' + (u.id in seguidos ? "" : " sg") + '" data-acao="seguirc" data-c="' + i + '">' + textoSeguir(u.id) + "</div></div>";
-  }).join("") + '<div class="opcao vt" data-acao="aba" data-aba="cinefilos">Ver todos os cinéfilos ›</div></div>';
+  }).join("") + '<div class="opcao vt" data-acao="aba" data-aba="cinefilos">🔎 Buscar pessoas ›</div></div>';
 }
 function caixaTopicos(ts, max) {
   if (!ts.length) return "";
@@ -2400,7 +2400,7 @@ function abrirClube(aba, topico) {
   Promise.all([carregarPosts(consulta), contarTopicos(), consulta.then(function () { return sugestoes(cel ? 4 : 5); })]).then(function (rs) {
     if (!aberta(tok)) return;
     lista = rs[0]; tops = rs[1]; sug = rs[2];
-    var vazio = clubeAba === "seguindo" ? "Aqui aparecem os posts de quem você segue.<br>Ache seus amigos em <b>Cinéfilos</b>."
+    var vazio = clubeAba === "seguindo" ? "Aqui aparecem os posts de quem você segue.<br>Ache seus amigos em <b>Buscar pessoas</b>."
       : clubeAba === "descobrir" ? "Nada novo para descobrir agora. Volte mais tarde!" : clubeAba === "topico" ? "Ninguém falou disso ainda." : "Ninguém publicou ainda. Seja o primeiro: <b>Publicar</b>.";
     var h = lista.length ? lista.map(function (p, i) { return postHtml(p, i) + (i === 0 ? "<!--lado-->" : ""); }).join("") : '<div class="svazio">' + vazio + "</div><!--lado-->";
     desenhar(h);
@@ -2429,7 +2429,7 @@ function abrirTopicos() {
 // ---------- cinéfilos: achar e seguir pessoas ----------
 function abrirCinefilos() {
   var tok = ++socialTok, achados = [], espera = null, q0 = "";
-  telaSocial(cabecalhoClube() + '<div class="cmeio so"><div class="sub">Ache seus amigos pelo @ ou pelo nome e toque em <b>Seguir</b>.</div>' +
+  telaSocial(cabecalhoClube() + '<div class="cmeio so"><div class="sub">Ache seus amigos pelo @ ou pelo nome e toque em <b>Seguir</b>. Perfil aberto: os posts entram no seu feed na hora. Perfil com 🔒: vai um pedido, e os posts aparecem quando a pessoa aceitar.</div>' +
     '<input id="sPessoa" type="text" maxlength="30" autocomplete="off" placeholder="🔎 @apelido ou nome"><div class="res"></div></div>' +
     '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>', 4);
   aoOkInfo = function (it) {
@@ -2676,9 +2676,9 @@ function abrirPerfilSocial(uid, volta) {
     }).catch(function (e) { console.warn(e); if (aberta(tok)) desenhar('<div class="svazio">Não deu para carregar agora.</div>'); });
   }
   function seguir() {
-    var q = rel ? sb.from("seguidores").delete().eq("seguidor", usuario.id).eq("seguido", uid) : sb.from("seguidores").insert({ seguido: uid });
+    var q = rel ? sb.from("seguidores").delete().eq("seguidor", usuario.id).eq("seguido", uid) : sb.from("seguidores").insert({ seguidor: usuario.id, seguido: uid });
     q.then(function (r) {
-      if (r.error) return aviso("Não deu agora. Tente de novo.", 2500);
+      if (r.error) { console.warn("seguir:", r.error); return aviso("Não deu agora. Tente de novo.", 2500); }
       if (!rel && pf && !pf.publico) aviso("Pedido enviado. Quando <b>@" + esc(pf.apelido) + "</b> aceitar, os posts aparecem.", 3500);
       carregar(jFoco);
     });
@@ -2794,7 +2794,7 @@ function abrirBusca(q) {
   var j = el("jInfo");
   j.innerHTML = "<h2>🔎 Buscar filme</h2><div class='sub'>Procura em todas as abas da Sessão Surpresa</div>" +
     '<input id="busca" type="text" autocomplete="off" maxlength="40">' + '<div class="res"></div>' +
-    '<div class="ops"><div class="opcao" data-acao="fechar">Voltar</div></div>';
+    '<div class="ops"><div class="opcao" data-acao="pessoas">👥 Buscar pessoas</div><div class="opcao" data-acao="fechar">Voltar</div></div>';
   el("busca").placeholder = cel ? "Nome do filme" : "Nome do filme — OK para digitar";
   el("busca").value = q || "";
   abrirJanela(j, [el("busca")], 0, "info");
@@ -2837,6 +2837,7 @@ function listarBusca() {
 function acaoBusca(it) {
   if (it.tagName === "INPUT") { it.focus(); return; }
   var i = it.getAttribute("data-res");
+  if (it.getAttribute("data-acao") === "pessoas") return abrirClube("cinefilos");
   if (i == null) return fecharJanela();
   var q = el("busca").value;
   abrirJanelaFilme(achados[+i].f, "🔎 " + esc(achados[+i].t.icone || "") + " " + esc(achados[+i].t.nome), true);
