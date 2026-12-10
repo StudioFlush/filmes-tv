@@ -1853,6 +1853,13 @@ function corpoHub(poster, secao) {
   var fds = mistura(F.fds, S.mini);
   if (fds.length) h += secao("🛋️ Para o fim de semana", ps(fds), "filmes até 2h20 e minisséries de uma temporada · troca toda sexta");
   h += entradasHub();
+  var nv = F.vts.filter(function (x) { return x.id === "novosstreamings"; })[0];
+  if (nv) {                                  // streamings novos: os filmes da vitrine + as séries mais bem avaliadas deles
+    var sts = (nv.criterio || {}).streamings || [];
+    var ns = SERIES ? comTipo("serie", function () { return todosOsFilmes().filter(function (f) { return eSerie(f) && sts.indexOf(idStream(f)) >= 0 && nota10(f) >= 7; })
+      .sort(function (a, b) { return nota10(b) - nota10(a); }).slice(0, 4); }) : [];
+    h += secao(esc(nv.nome), ps(mistura(nv.filmes.slice(0, 8), ns)) + mais("t-filme"), esc(nv.descricao || ""));
+  }
   ["queridinhos", "nadaeoqueparece"].forEach(function (id) {
     var v = F.vts.filter(function (x) { return x.id === id; })[0];
     if (v) h += secao(esc(v.nome), ps(v.filmes.slice(0, 10)) + mais("t-filme"), esc(v.descricao || ""));
@@ -2836,6 +2843,7 @@ function passaCriterio(f, c) {
   if (c.semEspeciais !== false && ehEspecial(f, g, min)) return false;
   if (c.temas && !c.temas.some(function (t) { return g[t]; })) return false;
   if (c.semTemas && c.semTemas.some(function (t) { return g[t]; })) return false;
+  if (c.streamings && c.streamings.indexOf(idStream(f)) < 0) return false;
   if (c.notaMin != null && !(f.imdb && n >= c.notaMin)) return false;
   if (c.notaMax != null && n > c.notaMax) return false;
   if (c.anoMin != null && ano < c.anoMin) return false;

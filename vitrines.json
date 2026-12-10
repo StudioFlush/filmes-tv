@@ -3,7 +3,7 @@
     "Vitrines da página inicial. Para criar, mudar a ordem ou desligar uma vitrine, edite só este arquivo (não precisa mexer no index.html).",
     "Campos: id, nome, descricao, tipo (automatica | editorial | sazonal), ativo (true/false), ordem (menor = mais acima), max (quantos filmes).",
     "fonte: filtro (busca no catálogo pelo criterio) | tema (uma categoria: campo tema) | lista (editorial: campo filmes, 'Nome' ou 'Nome|ano') | emalta | lancamentos | fimdesemana | favoritos | maratona (campo busca = expressão do nome, ordem = trechos do nome na ordem certa).",
-    "criterio (opcional, vale para qualquer fonte): temas, semTemas, notaMin, notaMax (IMDb), votosMin, votosMax (votos no IMDb, quando o catálogo tiver), rankMin, rankMax (posição de popularidade na categoria, usado quando não há votos), anoMin, anoMax, duracaoMin, duracaoMax (minutos), semEspeciais (padrão: tira stand-up e shows; false para manter).",
+    "criterio (opcional, vale para qualquer fonte): temas, semTemas, notaMin, notaMax (IMDb), votosMin, votosMax (votos no IMDb, quando o catálogo tiver), rankMin, rankMax (posição de popularidade na categoria, usado quando não há votos), anoMin, anoMax, duracaoMin, duracaoMax (minutos), streamings (lista de ids, ex. [\"looke\", \"mubi\"]), semEspeciais (padrão: tira stand-up e shows; false para manter).",
     "ordem dos filmes: original | nota | popular | recentes | chegada | semana (sorteio que troca toda sexta). misturar: true = pega os melhores e embaralha por semana.",
     "Sazonal: periodos = [[\"MM-DD\", \"MM-DD\"], ...] (repete todo ano; pode virar o ano, ex. 12-15 a 01-31) ou [\"AAAA-MM-DD\", \"AAAA-MM-DD\"].",
     "Outros: minimo (abaixo disso a vitrine some), ocultarAssistidos, soMeusStreamings, repetir (true = pode repetir filmes de outras vitrines), verTodos (id de uma categoria ou emalta/favoritos), cor (maratona).",
@@ -69,6 +69,8 @@
     { "id": "classicos", "nome": "🎞️ Clássicos que você precisa assistir", "descricao": "atravessaram gerações", "tipo": "automatica", "ativo": false, "ordem": 170,
       "fonte": "tema", "tema": "classicos", "criterio": { "notaMin": 7.5 }, "ordem_filmes": "nota", "misturar": true, "max": 12, "verTodos": "classicos" },
     { "id": "equipe", "nome": "🍿 Escolha da equipe", "descricao": "os favoritos de quem faz a Sessão Surpresa", "tipo": "editorial", "ativo": false, "ordem": 175,
-      "fonte": "lista", "filmes": [], "max": 12 }
+      "fonte": "lista", "filmes": [], "max": 12 },
+    { "id": "novosstreamings", "nome": "📺 Novidade: Looke, MUBI e Pluto TV", "descricao": "os mais bem avaliados dos streamings que acabaram de entrar", "tipo": "automatica", "ativo": true, "ordem": 45,
+      "fonte": "filtro", "criterio": { "streamings": ["looke", "mubi", "plutotv"], "notaMin": 7.2, "semTemas": ["terror", "classicos"] }, "ordem_filmes": "nota", "misturar": true, "max": 12 }
   ]
 }

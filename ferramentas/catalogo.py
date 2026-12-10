@@ -140,7 +140,12 @@ def montar(nodes, ja):
                 if l: ofertas[st] = l
         st = next((s for s in PREFERE if s in ofertas), None)
         if not st: continue
-        if st in NICHO and votos < 1500: continue                         # Looke/MUBI/Pluto TV: só o que tem público
+        gs0 = {g["shortName"] for g in c.get("genres") or []}
+        if st in NICHO:                                                   # Looke/MUBI/Pluto TV: só o que tem público e é bem avaliado
+            if brasileiro(paises): ok = votos >= 80 and (nota or 0) >= 6      # filme nacional tem poucos votos no IMDb
+            elif "doc" in gs0: ok = votos >= 250 and (nota or 0) >= 6.5
+            else: ok = votos >= 1500
+            if not ok: continue
         cat = categoria(nome, ano, [g["shortName"] for g in c.get("genres") or []], paises, minutos, c.get("shortDescription") or "")
         if not cat: continue
         f = {"nome": nome, "ano": str(ano or ""), "duracao": dur(minutos), "streaming": st, "link": ofertas[st],
