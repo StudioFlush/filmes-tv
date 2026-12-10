@@ -1219,7 +1219,7 @@ function carregarSeries(depois) {
         var l = (t.filmes || []).map(function (f) { f.tipo = "serie"; return f; });
         return { id: t.id, nome: t.nome, icone: t.icone || "📺", grupo: t.grupo, serie: true, filmes: l.slice(0, 12), reserva: l.slice(12) };
       });
-      var antes = vendo;
+      var antes = vendo; dadosVer++;
       if (temasFixos.length) {
         juntarTemas();
         if (vendo !== antes) { var tt = ler("tema", ""); temaAtual = temas.some(function (t) { return t.id === tt; }) ? tt : temas[0].id; }
@@ -1746,8 +1746,9 @@ function marcarAtivos() {
     }
   });
 }
+var dadosVer = 0, homeVer = -1;      // dados que chegaram depois (catálogo, séries, vitrines) x o que o Início está mostrando
 function montarHome() {
-  var alvo = cel ? el("cHome") : el("homeIn");
+  var alvo = cel ? el("cHome") : el("homeIn"); homeVer = dadosVer;
   if (cel) {
     montarChipsCel(); el("cHome").style.display = "block"; ["cAbas", "cGrade", "cVazio", "cAcoes", "cInfo"].forEach(function (id) { el(id).style.display = "none"; });
   } else {
@@ -2650,7 +2651,7 @@ function carregarVitrines() {
     .then(function (c) {
       if (!c || !c.vitrines) return;
       var mudou = JSON.stringify(c) !== JSON.stringify(VITRINES);
-      VITRINES = c; gravar("vitrines", c);
+      VITRINES = c; gravar("vitrines", c); if (mudou) dadosVer++;
       if (mudou && modo === "grade" && !sorteando && vista === "inicio" && filtro === "todos" && foco === 0 && (cel ? window.scrollY < 40 : homeY < 40)) montarGrade();
     }).catch(function () {});
 }
@@ -2983,6 +2984,9 @@ function fecharJanela() {
   el("veu").style.display = "none"; el("jFilme").style.display = "none"; el("jAdd").style.display = "none"; el("jInfo").style.display = "none";
   var eraSoc = document.documentElement.classList.contains("soc"); document.documentElement.classList.remove("soc");
   modo = "grade"; jItens = []; aoOkInfo = null; voltarA = null; if (eraSoc && cel) montarChipsCel(); if (typeof pararPareamento === "function") pararPareamento();
+  if (homeVer !== dadosVer && homeVer >= 0) setTimeout(function () {     // chegou catálogo/série/vitrine com a janela aberta: refaz o Início
+    if (modo === "grade" && !sorteando && vista === "inicio" && filtro === "todos" && foco === 0 && homeVer !== dadosVer && (cel ? window.scrollY < 40 : homeY < 40)) montarGrade();
+  }, 0);
 }
 
 // ---------- Clube Pipoca: comunidade (seguir cinéfilos, posts com foto, nota e review, tópicos, notificações) ----------
@@ -3987,7 +3991,7 @@ function carregarCatalogo() {
     .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
     .then(function (c) {
       if (!c || !c.temas) return;
-      CATALOGO = c; juntarCatalogo(); juntarTemas(); generosIdx = null;
+      CATALOGO = c; juntarCatalogo(); juntarTemas(); generosIdx = null; dadosVer++;
       if (modo === "grade" && !sorteando) { montarAbas(); if (vista === "inicio" && foco === 0 && (cel ? window.scrollY < 40 : true)) montarGrade(); }
     })
     .catch(function () { catPedido = false; });
