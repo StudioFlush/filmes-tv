@@ -30,7 +30,7 @@ CATS = [("s-lancamentos", "Séries novas", "🆕", "alta"), ("s-acao", "Ação e
         ("s-terror", "Terror", "👻", "generos"), ("s-ficcao", "Ficção Científica", "🚀", "generos"),
         ("s-fantasia", "Fantasia", "🧙", "generos"), ("s-animacao", "Animação", "🎨", "generos"),
         ("s-anime", "Anime", "🍥", "generos"), ("s-familia", "Família e Natureza", "🌿", "generos"),
-        ("s-doramas", "Doramas", "🇰🇷", "especiais"), ("s-nacionais", "Nacionais", "🇧🇷", "especiais"),
+        ("s-doramas", "Doramas", "🌸", "especiais"), ("s-nacionais", "Nacionais", "🌴", "especiais"),
         ("s-historias", "Época e Histórias Reais", "📜", "especiais"), ("s-documentario", "Documentais", "🎥", "especiais"),
         ("s-reality", "Reality Shows", "🎤", "especiais")]
 

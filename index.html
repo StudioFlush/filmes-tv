@@ -1779,8 +1779,9 @@ function montarHome() {
     '<div class="selo">👑 ' + (ser ? "Série em destaque" : "Em destaque na Sessão Surpresa") + '</div><h1></h1><div class="mt"></div><p></p><div class="bts">' +
     '<div class="hf hb ver" data-h="ver">▶ Saiba mais</div><div class="hf hb fav" data-h="fav"></div></div></div>' +
     '<div class="hf hseta e" data-h="ant">‹</div><div class="hf hseta d" data-h="prox">›</div><div class="dots"></div></div>' : "") + "</div>";
-  if (!ser) h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual filme<br>ver hoje?</b><p>Responda algumas perguntas e descubra o filme ideal para o seu momento.</p>' +
-    '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>⏰ Tempo</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">🎬</span></div></div>';
+  h += '<div class="hsec hquiz"><div class="hf qbanner" data-h="quiz"><div class="qbt"><b>Qual ' + (ser ? "série" : "filme") + '<br>ver hoje?</b><p>Responda algumas perguntas e descubra ' +
+    (ser ? "a série ideal para maratonar agora." : "o filme ideal para o seu momento.") + '</p>' +
+    '<i>Começar agora ›</i></div><div class="qsteps"><span>🎬 Gênero</span><span>' + (ser ? "⏳ Fôlego" : "⏰ Tempo") + '</span><span>💛 Sentimento</span><span>👥 Companhia</span><span>✨ Preferência</span></div><span class="qclap">' + (ser ? "📺" : "🎬") + '</span></div></div>';
   if (cel) h += '<div class="atal"><div class="hf" data-h="emalta"><span class="fogo">🔥</span>Em alta</div><div class="hf" data-h="lancamentos">' + icone("lancamentos") +
     '' + rotulo("lancamentos") + '</div><div class="hf" data-h="sortear">' + icone("sortear") + 'Sorteio</div><div class="hf" data-h="streamings">' + icone("streamings") + 'Meus streamings</div><div class="hf" data-h="sobre">' + icone("sobre") + "Sobre</div></div>";
   h += secao("🎬 Explore por categoria", temas.map(function (t) {
@@ -1885,7 +1886,7 @@ function okHome(it) {
   if (a === "cats") return abrirCategorias();
   if (a === "lancamentos" || a === "sortear" || a === "sobre" || a === "streamings") return acaoCel(a === "sobre" ? "ajuda" : a);
   if (a === "feed") return acaoCel("feed");
-  if (a === "quiz") return abrirQuiz(0);
+  if (a === "quiz") { qzTipo = vendo; qz = quizSalvo(qzTipo); return abrirQuiz(0); }
   if (a === "emalta" || a === "favoritos" || a === "notas") { filtro = a; irPara("tema"); }
 }
 function heroMostrar() {
@@ -2656,16 +2657,44 @@ var QZ_PASSOS = [
     ops: [["novos", "🆕", "Filmes lançados recentemente", ""], ["classicos", "🏛️", "Clássicos que marcaram época", ""],
           ["escondidos", "💎", "Filmes pouco conhecidos", "que merecem ser descobertos"], ["sucessos", "🏆", "Grandes sucessos e premiados", ""], ["", "🔀", "Não tenho preferência", ""]] }
 ];
-var qz = ler("quiz", null) || { gen: [], tempo: "", sent: "", com: "", pref: "" }, qzRes = [], qzI = 0, generosIdx = null;
+// Qual série ver hoje? — mesmas etapas, com gêneros de série e "fôlego" (quantas temporadas) no lugar do tempo do filme
+var QZ_GEN_S = [["acao", "💥", "Ação e Aventura"], ["suspense", "🔍", "Suspense e Policial"], ["comedia", "😂", "Comédia"], ["drama", "🎭", "Drama"],
+  ["romance", "❤️", "Romance"], ["terror", "👻", "Terror"], ["ficcao", "🚀", "Ficção Científica"], ["fantasia", "🧙", "Fantasia"],
+  ["animacao", "🎨", "Animação"], ["anime", "🍥", "Anime"], ["doramas", "🌸", "Doramas"], ["nacionais", "🌴", "Nacionais"],
+  ["historias", "📜", "Época e Histórias Reais"], ["documentario", "🎥", "Documentais"], ["reality", "🎤", "Reality Shows"]];
+var QZ_PASSOS_S = [
+  { k: "gen", multi: true, ic: "📺", t: "Qual gênero de série você quer ver?", s: "Pode escolher mais de um (ou nenhum, se tanto faz).",
+    ops: QZ_GEN_S.map(function (g) { return [g[0], g[1], g[2], ""]; }) },
+  { k: "tempo", ic: "⏳", t: "Quanto fôlego você tem para essa série?", s: "Quantas temporadas você topa encarar.",
+    ops: [["1", "⚡", "Uma minissérie", "Uma temporada só: dá para terminar no fim de semana."], ["3", "🍿", "Até 3 temporadas", "Uma história com começo, meio e fim."],
+          ["99", "🌙", "Uma série longa", "Quero companhia por muito tempo (4 temporadas ou mais)."], ["", "🔀", "Tanto faz", "Se for boa, eu vejo."]] },
+  { k: "sent", ic: "💛", t: "Qual sentimento você está procurando?", s: "O clima das suas próximas maratonas.",
+    ops: QZ_PASSOS[2].ops },
+  { k: "com", ic: "👥", t: "Com quem você vai assistir?", s: "Para acertar o tom da série.", ops: QZ_PASSOS[3].ops },
+  { k: "pref", ic: "✨", t: "Tem alguma preferência especial?", s: "Opcional. Você pode pular esta etapa.",
+    ops: [["novos", "🆕", "Séries novas", "lançadas neste ano ou no ano passado"], ["classicos", "🏛️", "Clássicos que marcaram época", ""],
+          ["escondidos", "💎", "Séries pouco conhecidas", "que merecem ser descobertas"], ["sucessos", "🏆", "Grandes sucessos", "as mais bem avaliadas"], ["", "🔀", "Não tenho preferência", ""]] }
+];
+var qzTipo = "filme";
+function quizSalvo(t) { return ler(t === "serie" ? "quizSerie" : "quiz", null) || { gen: [], tempo: "", sent: "", com: "", pref: "" }; }
+function gravarQuiz() { gravar(qzTipo === "serie" ? "quizSerie" : "quiz", qz); }
+function passosQuiz() { return qzTipo === "serie" ? QZ_PASSOS_S : QZ_PASSOS; }
+function generosQuiz() { return qzTipo === "serie" ? QZ_GEN_S : QZ_GEN; }
+var qz = quizSalvo("filme"), qzRes = [], qzI = 0, generosIdx = null, generosIdxS = null;
 function generosDe(f) {
+  if (eSerie(f)) {                     // séries: categorias sem o "s-" (s-comedia → comedia), para usar as mesmas regras do filme
+    if (!generosIdxS || generosIdxS._n !== seriesTemas.length) { generosIdxS = { _n: seriesTemas.length };
+      seriesTemas.forEach(function (t) { var id = t.id.replace(/^s-/, ""); estoqueDoTema(t).forEach(function (x, i) { var k = chave(x), g = generosIdxS[k] = generosIdxS[k] || { _r: 9999 }; g[id] = 1; if (i < g._r) g._r = i; }); }); }
+    return generosIdxS[chave(f)] || {};
+  }
   if (!generosIdx) { generosIdx = {}; temasFixos.forEach(function (t) { if (t.local) return; estoqueDoTema(t).forEach(function (x, i) { var k = chave(x), g = generosIdx[k] = generosIdx[k] || { _r: 9999 }; g[t.id] = 1; if (i < g._r) g._r = i; }); }); }
   return generosIdx[chave(f)] || {};
 }
 function abrirQuiz(passo) {
-  var j = el("jInfo"), P = QZ_PASSOS[passo], ult = passo === QZ_PASSOS.length - 1;
+  var PS = passosQuiz(), j = el("jInfo"), P = PS[passo], ult = passo === PS.length - 1;
   if (!P) return mostrarQuizRes(true);
   var sel = qz[P.k];
-  j.innerHTML = '<div class="qtop"><div class="opcao qvolta" data-acao="qvolta">‹</div><div class="qbar"><i style="width:' + ((passo + 1) / QZ_PASSOS.length * 100) + '%"></i></div><span>' + (passo + 1) + " de " + QZ_PASSOS.length + "</span></div>" +
+  j.innerHTML = '<div class="qtop"><div class="opcao qvolta" data-acao="qvolta">‹</div><div class="qbar"><i style="width:' + ((passo + 1) / PS.length * 100) + '%"></i></div><span>' + (passo + 1) + " de " + PS.length + "</span></div>" +
     '<div class="qic">' + P.ic + "</div><h2>" + esc(P.t) + '</h2><div class="sub">' + esc(P.s) + "</div>" +
     '<div class="qops' + (P.multi ? " grade" : "") + '">' + P.ops.map(function (o) {
       var on = P.multi ? sel.indexOf(o[0]) >= 0 : sel === o[0] && (o[0] !== "" || qz["_" + P.k]);
@@ -2685,13 +2714,14 @@ function abrirQuiz(passo) {
     if (a === "qop") {
       var v = it.getAttribute("data-v");
       if (P.multi) { var i = qz[P.k].indexOf(v); if (i >= 0) qz[P.k].splice(i, 1); else qz[P.k].push(v); it.classList.toggle("on"); return; }
-      qz[P.k] = v; qz["_" + P.k] = 1; gravar("quiz", qz); return abrirQuiz(passo + 1);
+      qz[P.k] = v; qz["_" + P.k] = 1; gravarQuiz(); return abrirQuiz(passo + 1);
     }
     if (a === "qpular") { qz.pref = ""; }
-    gravar("quiz", qz); abrirQuiz(passo + 1);
+    gravarQuiz(); abrirQuiz(passo + 1);
   };
 }
 function recomendar() {
+  if (qzTipo === "serie") return recomendarSerie();
   var gen = qz.gen || [], lim = +qz.tempo || 0, ja = {}, fam = qz.com === "familia";
   var BOOST = { rir: { comedia: 3, animacao: 1.5 }, coracao: { romance: 2.5, familia: 2.5, drama: 1, animacao: 1 }, boca: { suspense: 3, terror: 2, ficcao: 1.5 },
     fugir: { fantasia: 3, ficcao: 2.5, acao: 1.5, animacao: 1.5 }, chorar: { drama: 3, romance: 1.5, historias: 1.5 }, pensar: { drama: 2, suspense: 1.5, historias: 2, oscar: 2, documentario: 1 } };
@@ -2723,21 +2753,55 @@ function recomendar() {
   var r = lista(2); if (r.length < 6) { ja = {}; r = lista(1); } if (r.length < 6) { ja = {}; r = lista(0); }
   return r.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12).map(function (x) { return x.f; });
 }
+function recomendarSerie() {             // Qual série ver hoje?
+  var gen = qz.gen || [], lim = +qz.tempo || 0, ja = {}, fam = qz.com === "familia", ano0 = new Date().getFullYear() - 1;
+  var BOOST = { rir: { comedia: 3, animacao: 1.5 }, coracao: { romance: 2.5, doramas: 2, familia: 2, drama: 1, comedia: .5 }, boca: { suspense: 3, terror: 2, ficcao: 1.5 },
+    fugir: { fantasia: 3, ficcao: 2.5, anime: 2, acao: 1.5, animacao: 1 }, chorar: { drama: 3, romance: 1.5, doramas: 1.5, historias: 1.5 },
+    pensar: { drama: 2, suspense: 1.5, historias: 2, documentario: 2, ficcao: 1 } };
+  var COM = { dois: { romance: 1.5, doramas: 1, comedia: 1, suspense: .5 }, amigos: { comedia: 1.5, acao: 1.5, terror: 1, reality: 1, anime: .5 }, so: { drama: .5, suspense: .5, anime: .5 } };
+  function lista(rigido) {
+    var out = [];
+    todosOsFilmes().forEach(function (f) {
+      var k = chave(f); if (!eSerie(f) || ja[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return; ja[k] = 1;
+      var g = generosDe(f), t = +f.temporadas || 0, ano = +f.ano || 0, n = nota10(f);
+      if ((g.reality || g.documentario) && !gen.some(function (x) { return g[x]; })) return;      // reality e documental só se a pessoa pedir
+      if (rigido >= 1 && gen.length && !gen.some(function (x) { return g[x]; })) return;
+      if (rigido >= 2 && lim && t && (lim === 1 ? t !== 1 : lim === 3 ? t > 3 : t < 4)) return;
+      if (fam && (g.terror || (!g.familia && !g.animacao && !g.comedia && rigido >= 1))) return;
+      var sc = n + Math.random() * .8 + Math.max(0, 4 * (1 - (g._r || 9999) / 150));
+      var b = BOOST[qz.sent] || {}, c = COM[qz.com] || {};
+      Object.keys(g).forEach(function (x) { if (x !== "_r") sc += (b[x] || 0) + (c[x] || 0); });
+      if ((qz.sent === "rir" || fam) && (g.drama || g.suspense || g.terror) && !g.comedia) sc -= 3;
+      if (qz.pref === "novos") sc += ano >= ano0 ? 3 : ano >= ano0 - 2 ? 1 : -1;
+      if (qz.pref === "classicos") sc += ano && ano < 2010 ? 3.5 : ano < 2015 ? 1 : -1;
+      if (qz.pref === "escondidos") sc += (g._r || 0) > 60 && !g.lancamentos && n >= 7.5 ? 3 : -1;
+      if (qz.pref === "sucessos") sc += (n >= 8.5 ? 3 : n >= 8 ? 1.5 : 0) + ((g._r || 9999) < 40 ? 1.5 : 0);
+      if (n < 6.5) sc -= 3;
+      out.push({ f: f, sc: sc });
+    });
+    return out;
+  }
+  var r = lista(2); if (r.length < 6) { ja = {}; r = lista(1); } if (r.length < 6) { ja = {}; r = lista(0); }
+  return r.sort(function (a, b) { return b.sc - a.sc; }).slice(0, 12).map(function (x) { return x.f; });
+}
 function mostrarQuizRes(novo) {
   if (novo) { qzRes = recomendar(); qzI = 0; }
   var j = el("jInfo"), f = qzRes[qzI];
-  if (!f) { aviso("Não achei filmes com essas respostas. Tente outras opções.", 3000); return abrirQuiz(0); }
-  var g = generosDe(f), chips = QZ_GEN.filter(function (x) { return g[x[0]]; }).slice(0, 2).map(function (x) { return x[2]; });
-  if (f.duracao) chips.push(f.duracao); if (f.ano) chips.push(f.ano);
+  var S = qzTipo === "serie";
+  if (!f) { aviso("Não achei " + (S ? "séries" : "filmes") + " com essas respostas. Tente outras opções.", 3000); return abrirQuiz(0); }
+  var g = generosDe(f), chips = generosQuiz().filter(function (x) { return g[x[0]]; }).slice(0, 2).map(function (x) { return x[2]; });
+  if (S) { if (f.temporadas) chips.push(temporadasTxt(f)); if (f.duracao) chips.push(f.duracao + "/ep."); }
+  else if (f.duracao) chips.push(f.duracao);
+  if (f.ano) chips.push(f.ano);
   var outros = qzRes.map(function (x, i) { return i; }).filter(function (i) { return i !== qzI; }).slice(0, cel ? 4 : 6);
-  j.innerHTML = '<div class="qres"><div class="qrt"><span class="qbal">🍿</span><div><h2>Sua sessão está pronta!</h2><div class="sub">Encontramos filmes que combinam com o que você está procurando.</div></div></div>' +
+  j.innerHTML = '<div class="qres"><div class="qrt"><span class="qbal">🍿</span><div><h2>Sua sessão está pronta!</h2><div class="sub">Encontramos ' + (S ? "séries" : "filmes") + ' que combinam com o que você está procurando.</div></div></div>' +
     '<div class="qmain"><div class="qcapa" style="background-image:url(\'' + url(f.capa) + '\')"></div><div class="qinfo"><h3>' + esc(f.nome) + "</h3>" +
     '<div class="qchips">' + logoHtml(info(f)) + chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + (f.imdb ? '<span class="imdb">IMDb ' + esc(f.imdb) + "</span>" : "") + "</div>" +
     "<p>" + esc(f.sinopse || "") + '</p><div class="qbts"><div class="opcao qver" data-acao="assistir">▶ Assistir</div><div class="opcao" data-acao="detalhes">ℹ Detalhes</div>' +
     '<div class="opcao" data-acao="fav">' + (favoritos[chave(f)] ? "♥ Favorito" : "♡ Favoritar") + "</div></div></div></div>" +
     (outros.length ? '<h4>Outras recomendações</h4><div class="qoutros">' + outros.map(function (i) {
       return '<div class="opcao qp" data-acao="outro" data-i="' + i + '" style="background-image:url(\'' + url(qzRes[i].capa) + '\')" title="' + esc(qzRes[i].nome) + '"></div>'; }).join("") + "</div>" : "") +
-    '<div class="ops qfim"><div class="opcao qsur" data-acao="surpresa">🔀 Surpreenda-me! <small>escolher um filme da lista para mim</small></div><div class="opcao" data-acao="refazer">↻ Refazer questionário</div></div></div>';
+    '<div class="ops qfim"><div class="opcao qsur" data-acao="surpresa">🔀 Surpreenda-me! <small>escolher ' + (S ? "uma série" : "um filme") + ' da lista para mim</small></div><div class="opcao" data-acao="refazer">↻ Refazer questionário</div></div></div>';
   var lista = Array.prototype.slice.call(j.querySelectorAll(".opcao"));
   abrirJanela(j, lista, 0, "info");
   j.classList.add("quiz"); if (!cel) j.style.width = "1180px";
