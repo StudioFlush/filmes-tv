@@ -1,4 +1,4 @@
--- Pipocou! — parte social: seguir pessoas, feed com fotos, notas e reviews, curtidas e comentários
+-- Sessão Surpresa — parte social: seguir pessoas, feed com fotos, notas e reviews, curtidas e comentários
 -- Rodar uma vez no SQL Editor (depois de setup.sql e avatar.sql). Pode rodar de novo sem estragar nada.
 
 -- ---------- seguir ----------

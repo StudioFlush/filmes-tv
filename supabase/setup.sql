@@ -1,4 +1,4 @@
--- Pipocou! — banco no Supabase (rodar uma vez no SQL Editor)
+-- Sessão Surpresa — banco no Supabase (rodar uma vez no SQL Editor)
 -- Perfil, listas sincronizadas, notas/opiniões, amigos e indicações ("Pega essa pipoca").
 
 create table if not exists public.perfis (

@@ -1,4 +1,4 @@
--- Pipocou! — foto / avatar do perfil
+-- Sessão Surpresa — foto / avatar do perfil
 -- perfis.avatar: "e:<emoji>:<cor>" (avatar pronto) ou o endereço público da foto enviada
 alter table public.perfis add column if not exists avatar text;
 alter table public.perfis drop constraint if exists perfis_avatar_ok;

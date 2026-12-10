@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipocou! — configurar o Supabase</title>
+<title>Sessão Surpresa — configurar o Supabase</title>
 <style>
   body { margin: 0; font-family: system-ui, sans-serif; background: #1C0429; color: #FFF4E6; line-height: 1.45; }
   main { max-width: 640px; margin: 0 auto; padding: 20px 18px 60px; }
@@ -21,13 +21,13 @@
 </head>
 <body>
 <main>
-  <h1>🍿 Configurar o login do Pipocou!</h1>
+  <h1>🍿 Configurar o login da Sessão Surpresa</h1>
   <p>Leva uns 5 minutos pelo celular. Siga os passos na ordem.</p>
 
   <h2>1. Criar a conta e o projeto</h2>
   <ol>
     <li>Abra <a href="https://supabase.com/dashboard/sign-up" target="_blank">supabase.com</a> e entre com o GitHub (ou e-mail).</li>
-    <li>Toque em <b>New project</b>. Nome: <b>pipocou</b>. Região: <b>South America (São Paulo)</b>.</li>
+    <li>Toque em <b>New project</b>. Nome: <b>sessao-surpresa</b>. Região: <b>South America (São Paulo)</b>.</li>
     <li>Em <b>Database password</b> toque em <b>Generate</b> (não precisa anotar nem me mandar). Toque em <b>Create</b> e espere ~2 min.</li>
   </ol>
 
@@ -44,7 +44,7 @@
   <pre id="mail"></pre>
   <ol>
     <li>Menu ☰ → <b>Authentication</b> → <b>Emails</b> (ou Email Templates).</li>
-    <li>Abra <b>Magic Link</b>: Subject <b>Seu código do Pipocou!</b>, apague o corpo, cole e <b>Save</b>.</li>
+    <li>Abra <b>Magic Link</b>: Subject <b>Seu código da Sessão Surpresa</b>, apague o corpo, cole e <b>Save</b>.</li>
     <li>Faça o mesmo em <b>Confirm signup</b>.</li>
   </ol>
 
@@ -56,7 +56,7 @@
   <p>Essas duas são feitas para ficar dentro do app — pode me mandar pelo chat. <b>Nunca</b> mande a <b>service_role / secret</b> nem a senha do banco.</p>
 </main>
 <script>
-var MAIL = '<h2 style="color:#6a1590">🍿 Pipocou!</h2>\n<p>Seu código para entrar:</p>\n<p style="font-size:34px;font-weight:800;letter-spacing:6px">{{ .Token }}</p>\n<p>Digite esse código na TV ou no celular. Ele vale por 1 hora.</p>\n<p style="color:#888;font-size:12px">Não pediu? É só ignorar este e-mail.</p>';
+var MAIL = '<h2 style="color:#5B00A6">🍿 Sessão Surpresa</h2>\n<p>Seu código para entrar:</p>\n<p style="font-size:34px;font-weight:800;letter-spacing:6px">{{ .Token }}</p>\n<p>Digite esse código na TV ou no celular. Ele vale por 1 hora.</p>\n<p style="color:#888;font-size:12px">Não pediu? É só ignorar este e-mail.</p>';
 document.getElementById("mail").textContent = MAIL;
 fetch("setup.sql", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { document.getElementById("sql").textContent = t; });
 function copiar(id, b, txt) {

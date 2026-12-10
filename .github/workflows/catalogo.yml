@@ -20,7 +20,7 @@ jobs:
       - run: python ferramentas/catalogo.py filmes.json catalogo.json
       - name: Publicar se mudou
         run: |
-          git config user.name "Pipocou! robô"
+          git config user.name "Sessão Surpresa robô"
           git config user.email "actions@users.noreply.github.com"
           git add catalogo.json
           git diff --cached --quiet && echo "nada mudou" || (git commit -m "Catálogo atualizado" && git pull --rebase && git push)

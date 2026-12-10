@@ -1,4 +1,4 @@
-# Pipocou! — Menos procura. Mais pipoca. (Fire TV / Android TV + site)
+# Sessão Surpresa — O seu guia de entretenimento com aquele toque de surpresa. (Fire TV / Android TV + site)
 
 **A tela fica online:** https://studioflush.github.io/filmes-tv/ (arquivo `index.html`). O app só abre essa página,
 então mudar `index.html`, `filmes.json`, `capas/` ou `tema/` atualiza a TV sem reinstalar (ao reabrir o app).
@@ -22,7 +22,7 @@ o app abre o filme no streaming (Netflix, Prime Video, Disney+, Max, Globoplay�
    (instale o Downloader pela loja da Amazon se ainda não tiver).
 2. No Downloader, digite o link:
    `https://github.com/StudioFlush/filmes-tv/releases/latest/download/FilmesTV.apk`
-3. Instalar → Abrir. O app aparece em **Apps e canais** como "Pipocou!".
+3. Instalar → Abrir. O app aparece em **Apps e canais** como "Sessão Surpresa".
 
 ## Trocar os filmes (sem reinstalar)
 
