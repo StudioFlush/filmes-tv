@@ -103,6 +103,41 @@
     max-height: 190px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; }
   #jFilme .sin .op b { display: block; color: #FFC107; font-size: 15px; margin-bottom: 4px; }
   #jFilme .sin .op + .txt { -webkit-line-clamp: 5; }
+
+  /* ---- Início: maratonas e chamadas ---- */
+  .hp .num { position: absolute; left: -6px; bottom: -10px; font-size: 64px; font-weight: 900; line-height: 1; color: #FFC107;
+    -webkit-text-stroke: 3px #24003F; text-shadow: 0 4px 12px rgba(0,0,0,.7); font-family: Montserrat, Poppins, sans-serif; z-index: 1; }
+  .hp.marat { width: 400px; background-size: cover; background-position: center; border-color: var(--cor); overflow: hidden; }
+  .hp.marat:before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 14px;
+    background: linear-gradient(90deg, rgba(20,3,30,.95) 0, rgba(20,3,30,.75) 55%, rgba(20,3,30,.2) 100%); }
+  .hp.marat .mtx { position: absolute; left: 22px; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; }
+  .hp.marat small { font-size: 14px; font-weight: 800; letter-spacing: 3px; color: #FFC107; }
+  .hp.marat b { font-size: 32px; font-weight: 900; line-height: 1.05; font-family: Montserrat, Poppins, sans-serif; }
+  .hp.marat span { font-size: 16px; font-weight: 600; opacity: .85; }
+  .hp.marat i { font-style: normal; margin-top: 8px; align-self: flex-start; background: #FFC107; color: #24003F; font-weight: 800; font-size: 16px; padding: 6px 14px; border-radius: 12px; }
+  .hctas { margin-top: 6px; }
+  .ctas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 4px 0 30px; }
+  .cta { position: relative; display: flex; gap: 18px; align-items: center; min-height: 170px; padding: 24px 26px; border-radius: 24px; cursor: pointer; overflow: hidden;
+    border: 2px solid rgba(255, 243, 224, .14); box-shadow: 0 10px 26px rgba(0,0,0,.4); transition: transform .15s; }
+  .cta.c1 { background: linear-gradient(135deg, #FF005E, #7A1FC4); }
+  .cta.c2 { background: linear-gradient(135deg, #5B00A6, #24003F); }
+  .cta.c3 { background: linear-gradient(135deg, #FFC107, #FF8A00); color: #24003F; }
+  .cta .ci { font-size: 64px; line-height: 1; flex: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+  .cta b { display: block; font-size: 28px; font-weight: 900; line-height: 1.1; font-family: Montserrat, Poppins, sans-serif; }
+  .cta p { font-size: 17px; line-height: 1.35; margin: 8px 0 12px; opacity: .92; }
+  .cta i { font-style: normal; font-weight: 800; font-size: 16px; padding: 6px 14px; border-radius: 12px; background: rgba(0,0,0,.25); }
+  .cta.c3 i { background: #24003F; color: #FFC107; }
+  .cta.foco { border-color: #fff; box-shadow: 0 0 0 3px #FFC107, 0 0 26px rgba(255, 193, 7, .6); transform: scale(1.03); }
+  html.cel .ctas { grid-template-columns: 1fr; gap: 12px; padding-bottom: 16px; }
+  html.cel .cta { min-height: 0; padding: 16px 18px; border-radius: 18px; gap: 14px; }
+  html.cel .cta .ci { font-size: 42px; }
+  html.cel .cta b { font-size: 20px; }
+  html.cel .cta p { font-size: 13.5px; margin: 4px 0 8px; }
+  html.cel .cta i { font-size: 13px; }
+  html.cel .hp .num { font-size: 44px; -webkit-text-stroke-width: 2px; }
+  html.cel .hp.marat { width: 260px; }
+  html.cel .hp.marat b { font-size: 22px; }
+  html.cel .hp.marat span, html.cel .hp.marat i { font-size: 12.5px; }
   /* ---- ajustes de PC: fechar janelas, carrossel, seções, críticas ---- */
   .xbar { position: sticky; top: 0; height: 0; z-index: 6; }
   .xfecha { position: absolute; right: -16px; top: -14px; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
@@ -287,7 +322,8 @@
   .botao.tconta { background: linear-gradient(180deg, #FFD54F, #FFB300); color: #24003F; border-color: #FFE08A; justify-content: center; border-radius: 18px; font-weight: 800; }
   .botao.tconta svg { color: #24003F; }
   .botao.tconta.foco { background: linear-gradient(180deg, #FFE38A, #FFC107); }
-  #home { position: absolute; left: 20px; top: 86px; width: 1632px; height: 855px; overflow: hidden; display: none; }
+  #home { position: absolute; left: 6px; top: 86px; width: 1660px; height: 855px; overflow: hidden; display: none; }
+  #homeIn { padding: 0 14px; }
   #homeIn { position: relative; transition: transform .3s ease; }
   .hsec { position: relative; margin-bottom: 24px; }
   .hsec h3 { font-size: 26px; font-weight: 800; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
@@ -1441,7 +1477,33 @@ function fecharGavetaCel() {
 }
 // ---------- Início (tela principal, estilo streaming) ----------
 var heroLista = [], heroI = 0, homeF = [], homeY = 0;
-var FILEIRAS = ["natal", "acao", "comedia", "historias", "terror", "animacao", "nacionais", "suspense", "romance", "curtinhos", "documentario"];
+var FILEIRAS = ["natal"];      // gêneros ficam em Categorias; o Início tem sessões criativas
+var MARATONAS = [
+  { id: "hp", titulo: "⚡ Maratone Harry Potter", re: /^Harry Potter e /, cor: "#7A1FC4" },
+  { id: "sda", titulo: "💍 Maratone O Senhor dos Anéis", re: /^O (Senhor dos Anéis|Hobbit)/, cor: "#B8860B",
+    ordem: ["Sociedade do Anel", "Duas Torres", "Retorno do Rei", "Jornada Inesperada", "Desolação de Smaug", "Cinco Exércitos", "Rohirrim"] }
+];
+function minutosDe(d) { var m = String(d || "").match(/(?:(\d+)h)?\s*(\d+)?/); return m ? (+(m[1] || 0)) * 60 + (+(m[2] || 0)) : 0; }
+function filmesMaratona(mt) {
+  var vistos = {}, fs = todosOsFilmes().filter(function (f) { var k = chave(f); if (!mt.re.test(f.nome || "") || vistos[k]) return false; vistos[k] = 1; return true; });
+  function pos(f) { if (!mt.ordem) return +f.ano || 0; for (var i = 0; i < mt.ordem.length; i++) if (f.nome.indexOf(mt.ordem[i]) >= 0) return i; return 99; }
+  return fs.sort(function (a, b) { return pos(a) - pos(b); });
+}
+function fimDeSemana(n) {                         // seleção da semana: troca toda sexta-feira
+  var sem = Math.floor((Math.floor(Date.now() / 864e5) - 1) / 7), ja = {}, fora = {};
+  emAlta(12).forEach(function (f) { fora[chave(f)] = 1; });
+  ["documentario", "musicais", "curtinhos", "esporte"].forEach(function (id) { var t = temaPorId(id); if (t) estoqueDoTema(t).forEach(function (f) { fora[chave(f)] = 1; }); });
+  var pool = [];
+  ["acao", "comedia", "romance", "drama", "suspense", "ficcao", "animacao", "familia", "fantasia", "nacionais"].forEach(function (id) {
+    var t = temaPorId(id); if (t) pool = pool.concat(estoqueDoTema(t)); });
+  var c = pool.filter(function (f) {
+    var k = chave(f), min = minutosDe(f.duracao);
+    if (ja[k] || fora[k] || assistidos[k] || !f.capa || !f.streaming || !noMeuStream(f)) return false;
+    ja[k] = 1; return nota10(f) >= 7 && (+f.ano || 0) >= 2010 && min >= 80 && min <= 140;
+  });
+  c.forEach(function (f) { var x = 0, t = chave(f) + sem; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) | 0; f._sorte = x; });
+  return c.sort(function (a, b) { return a._sorte - b._sorte; }).slice(0, n);
+}
 function temaPorId(id) { return temas.filter(function (t) { return t.id === id; })[0]; }
 function nota10(f) { return parseFloat(f.imdb) || 0; }
 function emAlta(n) {
@@ -1487,11 +1549,11 @@ function montarHome() {
     el("home").style.display = "block"; el("filmes").innerHTML = ""; ["filmes", "detalhe", "vazio", "abas"].forEach(function (id) { el(id).style.display = "none"; });
   }
   homeF = [];
-  function poster(f) {
+  function poster(f, num) {
     var i = homeF.push(f) - 1, k = chave(f), capa = url(f.capa);
     var sc = notas[k] ? '<div class="sc minha">🍿 ' + fmtNota(notas[k].n) + "</div>" : f.imdb ? '<div class="sc">⭐ ' + esc(f.imdb) + "</div>" : "";
     return '<div class="hf hp' + (assistidos[k] ? " visto" : "") + '" data-f="' + i + '"' + (capa ? " style=\"background-image:url('" + capa + "')\"" : "") + ">" +
-      (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (favoritos[k] ? '<div class="fv">♥</div>' : "") + "</div>";
+      (capa ? "" : '<div class="nm">' + esc(f.nome) + "</div>") + sc + (favoritos[k] ? '<div class="fv">♥</div>' : "") + (typeof num === "string" ? '<div class="num">' + num + "</div>" : "") + "</div>";
   }
   function secao(titulo, dentro, extra, ver) {
     return '<div class="hsec"><h3>' + titulo + (extra ? "<small>" + extra + "</small>" : "") + (cel && ver ? '<span class="hf vt" ' + ver + ">" + (ver.indexOf("cats") > 0 ? "Ver todas" : "Ver todos") + " ›</span>" : "") +
@@ -1519,6 +1581,21 @@ function montarHome() {
     var fs = filmesDoTema(t).slice(0, 12); if (!fs.length) return;
     h += secao(esc(t.icone || "") + " " + esc(t.nome), fs.map(poster).join("") + '<div class="hf hp mais" data-t="' + esc(t.id) + '">Ver todos ›</div>', "", 'data-t="' + esc(t.id) + '"');
   });
+  var fds = fimDeSemana(12);
+  if (fds.length) h += secao("🛋️ Para ver neste fim de semana", fds.map(poster).join(""), "seleção da semana · até 2h20 · troca toda sexta");
+  MARATONAS.forEach(function (mt) {
+    var fs = filmesMaratona(mt); if (fs.length < 2) return;
+    var min = fs.reduce(function (a, f) { return a + minutosDe(f.duracao); }, 0), f0 = fs[0], bg = url(f0.fundo || f0.capa);
+    var capa = '<div class="hf hp marat" data-f="' + (homeF.push(f0) - 1) + '" style="--cor:' + mt.cor + (bg ? ";background-image:url('" + bg + "')" : "") + '">' +
+      '<div class="mtx"><small>MARATONA</small><b>' + esc(mt.titulo.replace(/^\S+\s+Maratone\s+/, "")) + "</b><span>" + fs.length + " filmes · " +
+      Math.floor(min / 60) + "h" + ("0" + (min % 60)).slice(-2) + ' de sessão</span><i>▶ Comece pelo 1</i></div></div>';
+    h += secao(mt.titulo, capa + fs.map(function (f, i) { return poster(f, String(i + 1)); }).join(""), "na ordem certa · " + fs.length + " filmes");
+  });
+  h += '<div class="hsec hctas"><div class="ctas">' +
+    '<div class="hf cta c1" data-h="notas"><span class="ci">🍿</span><div><b>Avalie seus filmes</b><p>Dê pipocas de 0 a 10 e escreva o que achou no <em>Depois da Pipoca</em>.</p><i>Minhas notas ›</i></div></div>' +
+    '<div class="hf cta c2" data-h="feed"><span class="ci">👥</span><div><b>Entre no Clube Pipoca</b><p>Siga os amigos, veja o que estão assistindo e poste as suas sessões.</p><i>Abrir o Clube ›</i></div></div>' +
+    '<div class="hf cta c3" data-h="sortear"><span class="ci">🎲</span><div><b>Sessão surpresa</b><p>Sem ideia? A gente sorteia um filme ' + (meusStreams() ? "nos seus streamings" : "para você") + '.</p><i>Sortear agora ›</i></div></div>' +
+    "</div></div>";
   alvo.innerHTML = h;
   var hfs = Array.prototype.slice.call(alvo.querySelectorAll(".hf"));
   hfs.forEach(function (e) {
@@ -1582,7 +1659,8 @@ function okHome(it) {
   if (a === "ant" || a === "prox") { heroI = (heroI + (a === "prox" ? 1 : -1) + heroLista.length) % heroLista.length; heroMostrar(); return; }
   if (a === "cats") return abrirCategorias();
   if (a === "lancamentos" || a === "sortear" || a === "sobre" || a === "streamings") return acaoCel(a === "sobre" ? "ajuda" : a);
-  if (a === "emalta" || a === "favoritos") { filtro = a; irPara("tema"); }
+  if (a === "feed") return acaoCel("feed");
+  if (a === "emalta" || a === "favoritos" || a === "notas") { filtro = a; irPara("tema"); }
 }
 function heroMostrar() {
   var box = document.querySelector((cel ? "#cHome" : "#homeIn") + " .hero"), f = heroLista[heroI];
@@ -1672,7 +1750,7 @@ function adaptarPalco(t) {
     if (m.acao === "buscar") return mais(m, { w: m.w + dx });
     return m.x > b.palco.w / 2 ? mais(m, { x: m.x + dx }) : mais(m, {});
   });
-  var h = el("home").style; h.width = (b.areaFilmes.w + dx) + "px"; h.height = (855 + dy) + "px";
+  var h = el("home").style; h.width = (b.areaFilmes.w + dx + 28) + "px"; h.height = (855 + dy) + "px";
   return true;
 }
 function escalar() {
