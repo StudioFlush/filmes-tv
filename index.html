@@ -362,7 +362,7 @@
   html.cel #cTopo .dir { justify-self: end; display: flex; gap: 8px; }
   html.cel #cTopo #cHero { width: 168px; height: 54px; margin: 0; padding: 0; background-position: center; }
   .atal { display: none; }
-  html.cel .atal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: -6px 0 22px; }
+  html.cel .atal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: -6px 0 22px; }
   html.cel .atal .hf { padding: 0 3px; font-size: 11.5px !important; letter-spacing: -.1px; height: 74px; border-radius: 14px; background: rgba(60, 10, 85, .55); border: 1px solid rgba(255, 193, 7, .25); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; text-align: center; }
   html.cel .atal svg { width: 25px; height: 25px; color: #FFC107; }
@@ -1582,11 +1582,36 @@ function trocarModo(t) {
   ["veu", "jFilme", "jAdd", "jInfo", "aviso"].forEach(function (id) { destino.appendChild(el(id)); });
   if (temas.length) { montarAbas(); montarGrade(); }
 }
+// Palco elástico: em monitor largo (ultrawide, 21:9) o palco fica mais largo; em tela mais quadrada (4:3, 16:10),
+// mais alto. Itens da direita (busca, sortear, entrar) andam junto; grade, abas e Início ganham o espaço.
+function adaptarPalco(t) {
+  var b = layout._base;
+  if (!b) b = layout._base = JSON.parse(JSON.stringify({ palco: layout.palco, abas: layout.abas, areaFilmes: layout.areaFilmes,
+    detalhe: layout.detalhe, sortear: layout.sortear, menu: layout.menu || [] }));
+  var asp = t.w / t.h, PW = b.palco.w, PH = b.palco.h, r0 = PW / PH;
+  if (asp > r0) PW = Math.round(Math.min(PH * asp, PH * 3.2));          // até ~32:10
+  else if (asp < r0) PH = Math.round(Math.min(PW / asp, PW / 1.2));     // até 6:5
+  var dx = PW - b.palco.w, dy = PH - b.palco.h;
+  if (layout.palco.w === PW && layout.palco.h === PH && layout.abas.w === b.abas.w + dx) return false;
+  function mais(o, d) { return Object.assign({}, o, d); }
+  layout.palco = mais(b.palco, { w: PW, h: PH });
+  layout.abas = mais(b.abas, { w: b.abas.w + dx });
+  layout.areaFilmes = mais(b.areaFilmes, { w: b.areaFilmes.w + dx, h: b.areaFilmes.h + dy });
+  layout.detalhe = mais(b.detalhe, { w: b.detalhe.w + dx, y: b.detalhe.y + dy });
+  layout.sortear = mais(b.sortear, { y: b.sortear.y + dy });
+  layout.menu = b.menu.map(function (m) {
+    if (m.acao === "buscar") return mais(m, { w: m.w + dx });
+    return m.x > b.palco.w / 2 ? mais(m, { x: m.x + dx }) : mais(m, {});
+  });
+  var h = el("home").style; h.width = (b.areaFilmes.w + dx) + "px"; h.height = (855 + dy) + "px";
+  return true;
+}
 function escalar() {
   var t = medirTela();
   trocarModo(t);
   if (cel) return;
-  var k = t.w + "x" + t.h + "x" + layout.palco.w;
+  if (adaptarPalco(t) && temas.length) { montarBotoes(); montarAbas(); montarGrade(); }
+  var k = t.w + "x" + t.h + "x" + layout.palco.w + "x" + layout.palco.h;
   if (k === ultimaMedida) return;
   ultimaMedida = k;
   var PW = layout.palco.w, PH = layout.palco.h;
@@ -1605,6 +1630,7 @@ function aplicar(cfg) {
   if (txt === ultimaLista) return;
   ultimaLista = txt; cfgAtual = cfg;
   layout = Object.assign({}, LAYOUT_PADRAO, cfg.layout || {});
+  if (cfg.layout) delete layout._base;
   var palco = el("palco");
   palco.style.setProperty("--fita", layout.corFita);
   palco.style.setProperty("--borda", layout.corBorda);
@@ -1777,13 +1803,16 @@ function montarGrade() {
   var extra = 26, gy = 30, gx = 22;
   var L = Math.max(linhas, 2), hLinha = (A.h - gy * (L - 1)) / L, h = hLinha - extra, w = h * 0.84;
   w = Math.min(w, (A.w - gx * (porLinha - 1)) / porLinha); h = Math.min(h, w / 0.84);
+  if (h + extra < hLinha) { hLinha = h + extra; }                      // capas limitadas pela largura: fileiras juntas e centralizadas
+  var y0 = (A.h - (linhas * hLinha + (linhas - 1) * gy)) / 2;
+  if (linhas < 2) y0 = 0;
   var html = "";
   visiveis.forEach(function (f, i) {
     var r = Math.floor(i / porLinha), c = i % porLinha, qtd = Math.min(porLinha, n - r * porLinha);
     var g = qtd > 1 ? Math.min(40, (A.w - qtd * w) / (qtd - 1)) : 0;
     var total = qtd * w + (qtd - 1) * g;
     var x = A.x + (A.w - total) / 2 + c * (w + g);
-    var y = A.y + r * (hLinha + gy) + (hLinha - (h + extra)) / 2;
+    var y = A.y + Math.max(0, y0) + r * (hLinha + gy) + (hLinha - (h + extra)) / 2;
     var capa = url(f.capa), fita = f.local ? "Adicionado" : (f.ano || f.fita || "");
     html += '<div class="card' + (assistidos[chave(f)] ? " visto" : "") + '" style="left:' + x + "px;top:" + y +
       "px;width:" + w + "px;height:" + h + 'px"><div class="poster" style="' + (capa ? "background-image:url('" + capa + "')" : "") + '">' +
