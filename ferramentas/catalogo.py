@@ -7,10 +7,12 @@ import datetime, json, re, sys, time, urllib.request
 VITRINE = sys.argv[1] if len(sys.argv) > 1 else "filmes.json"
 SAIDA = sys.argv[2] if len(sys.argv) > 2 else "catalogo.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-PACOTES = {"nfx": "netflix", "prv": "prime", "mxx": "hbomax", "gop": "globoplay"}
+PACOTES = ["nfx", "prv", "dnp", "mxx", "gop", "pmp", "atp", "lke", "ptv", "mbi"]
 SERV = {"netflix": "netflix", "netflixbasicwithads": "netflix", "amazonprimevideo": "prime", "amazonprimevideowithads": "prime",
-        "max": "hbomax", "globoplay": "globoplay"}
-PREFERE = ["netflix", "prime", "hbomax", "globoplay"]
+        "disneyplus": "disney", "max": "hbomax", "globoplay": "globoplay", "paramountplus": "paramount",
+        "paramountpluspremium": "paramount", "appletvplus": "apple", "looke": "looke", "plutotv": "plutotv", "mubi": "mubi"}
+PREFERE = ["netflix", "prime", "disney", "hbomax", "globoplay", "paramount", "apple", "looke", "mubi", "plutotv"]
+NICHO = {"looke", "mubi", "plutotv"}   # acervo grande de filme obscuro: só entra o que tem público (votos no IMDb)
 GENEROS = ["act", "ani", "cmy", "crm", "doc", "drm", "fnt", "hst", "hrr", "fml", "msc", "trl", "rma", "scf", "spt", "war", "wsn", "eur"]
 Q = """query P($pk: [String!], $g: [String!], $after: String) {
   popularTitles(country: BR, first: 100, after: $after, sortBy: POPULAR,
@@ -58,14 +60,34 @@ def dur(m): return f"{m // 60}h{m % 60:02d}" if m >= 60 else f"{m} min"
 def brasileiro(paises):   # coprodução com EUA/Reino Unido (ex.: Ad Astra) não conta como nacional
     return "BR" in paises and not {"US", "GB"} & set(paises) and len(paises) <= 3
 
-def categoria(nome, ano, gs, paises, minutos):
+# ---- terror de verdade (pedido do usuário, 10/12/2026: "tem alguns que não são de terror") ----
+PAL = re.compile(r"terror|horror|assombr|fantasma|esp[ií]rit|dem[oô]n|diab|possess|possu[ií]|exorc|maldi[cç]|amaldi[cç]|sobrenatura|paranorma|zumbi|mortos?[- ]vivos?|vampir|lobisom|bruxa|feiti[cç]|monstr|criatura|entidade|assassin|serial killer|psicopata|massacre|carnific|sangr|macabr|sinistr|pesadelo|canibal|seita|culto|ritual|ocult|aterroriz|apavor|infest|parasita|mutante|cad[aá]ver|cemit[eé]rio|hosp[ií]cio|manic[oô]mio|boneca|palha[cç]o|matan[cç]a|estripador|lenda urbana|medo|morte|mortos|sombri|amea[cç]a", re.I)
+SOBRENATURAL = re.compile(r"assombr|poltergeist|fantasma|esp[ií]rit|dem[oô]n|diab|possess|possu[ií]|exorc|maldi[cç]|sobrenatura|paranorma|zumbi|vampir|lobisom|bruxa|monstr|criatura|entidade|ritual|ocult", re.I)
+REAL = re.compile(r"hist[óo]ria real|fatos reais|caso real|ver[ií]dic|reais|verdadeir|document", re.I)
+FORA_NOME = re.compile(r"^(monstros: |dahmer|devil in disguise|kamen rider|every witch way|pretty little liars|lista negra|the a list|a fam[ií]lia hunter|coven academy|virei vampira|a fam[ií]lia hathaway|o conto de nove caudas|todo mundo em p[aâ]nico|tipos de gentileza|the rocky horror|vidro$)", re.I)
+FORCA_NOME = re.compile(r"^(z nation|buffy|o po[cç]o$|o massacre da serra)", re.I)                            # terror que o JustWatch marca como comédia/documentário
+def e_terror(gs, sinopse="", nome=""):
+    """Terror de verdade. O JustWatch marca 'hrr' em muita coisa que não é terror (true crime, reality, comédia ou
+    aventura infantil com monstrinho): nesses casos a sinopse precisa ter pistas de terror; o resto segue o gênero."""
+    g, txt = set(gs), (sinopse or "") + " " + (nome or "")
+    if "hrr" not in g or "rly" in g or FORA_NOME.search(nome or ""): return False
+    if FORCA_NOME.search(nome or ""): return True
+    if "fml" in g and ("cmy" in g or "rma" in g or "ani" in g): return False      # infantil
+    if {"rma", "cmy"} <= g: return False                                      # comédia romântica com fantasma
+    sob = bool(SOBRENATURAL.search(txt))
+    if "doc" in g: return sob                                                  # documentário só de assombração
+    if "crm" in g and REAL.search(txt) and not sob: return False               # true crime (Dahmer, Gacy…) é suspense
+    if g & {"cmy", "rma"}: return bool(PAL.search(txt))                         # terrir/romance só com pista de terror
+    return True
+
+def categoria(nome, ano, gs, paises, minutos, sinopse=""):
     g = set(gs)
     if re.search(r"\b(natal|natalin|noel|christmas|xmas)\b", nome, re.I): return "natal"
     if "doc" in g and not g & {"act", "fnt", "scf", "hrr", "rma", "cmy", "ani", "wsn", "war", "trl", "crm", "fml"}: return "documentario"
     if "ani" in g: return "anime" if "JP" in paises else "animacao"
+    if e_terror(gs, sinopse, nome): return "terror"                  # antes de nacionais/clássicos: terror nacional e clássico do terror ficam no Terror
     if brasileiro(paises): return "nacionais"
     if ano and ano < 1980: return "classicos"
-    if "hrr" in g: return "terror"
     if "wsn" in g: return "faroeste"
     if "war" in g: return "guerra"
     if "msc" in g: return "musicais"
@@ -118,7 +140,8 @@ def montar(nodes, ja):
                 if l: ofertas[st] = l
         st = next((s for s in PREFERE if s in ofertas), None)
         if not st: continue
-        cat = categoria(nome, ano, [g["shortName"] for g in c.get("genres") or []], paises, minutos)
+        if st in NICHO and votos < 1500: continue                         # Looke/MUBI/Pluto TV: só o que tem público
+        cat = categoria(nome, ano, [g["shortName"] for g in c.get("genres") or []], paises, minutos, c.get("shortDescription") or "")
         if not cat: continue
         f = {"nome": nome, "ano": str(ano or ""), "duracao": dur(minutos), "streaming": st, "link": ofertas[st],
              "capa": "https://images.justwatch.com" + c["posterUrl"].replace("{profile}", "s332").replace("{format}", "jpg"),

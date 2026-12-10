@@ -615,7 +615,10 @@
   #jInfo .mfaixa { margin: 6px 0 10px; padding: 10px 14px; border-radius: 12px; background: rgba(255, 193, 7, .12); }
   #jInfo .mfaixa b { color: #FFC107; }
   html.cel #jInfo .mst { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  html.cel #jInfo .ms b { font-size: 16px; }
+  html.cel #jInfo .ms { height: auto; min-height: 92px; padding: 30px 6px 10px; gap: 5px; justify-content: flex-start; }
+  html.cel #jInfo .ms i { top: 6px; right: 6px; width: 22px; height: 22px; font-size: 13px; }
+  html.cel #jInfo .ms b { font-size: 15px; white-space: nowrap; }
+  html.cel #jInfo .ms small { text-align: center; }
   html.cel #jInfo .ms img { max-height: 28px; }
   html.cel #jInfo .ms small { font-size: 12px; }
   html.cel #jInfo .ms i { width: 22px; height: 22px; font-size: 13px; top: 6px; right: 6px; }
@@ -1140,9 +1143,10 @@ var STREAMINGS = {
   hbomax:    { nome: "HBO Max",     logo: "img/logo-hbomax.png" },
   max:       { nome: "HBO Max",     logo: "img/logo-hbomax.png" },
   globoplay: { nome: "Globoplay" }, youtube: { nome: "YouTube" }, paramount: { nome: "Paramount+" },
-  apple:     { nome: "Apple TV+" }, telecine: { nome: "Telecine" }
+  apple:     { nome: "Apple TV+" }, telecine: { nome: "Telecine" },
+  looke:     { nome: "Looke" }, mubi: { nome: "MUBI" }, plutotv: { nome: "Pluto TV" }
 };
-var ESCOLHA_STREAMING = ["netflix", "prime", "disney", "hbomax", "globoplay", "youtube", "paramount", "apple"];
+var ESCOLHA_STREAMING = ["netflix", "prime", "disney", "hbomax", "globoplay", "youtube", "paramount", "apple", "looke", "mubi", "plutotv"];
 var LAYOUT_PADRAO = {
   palco: { w: 1672, h: 941 }, fundo: "tema/sessao-surpresa/fundo.jpg", logo: "tema/sessao-surpresa/logo.png",
   logoPos: { x: 88, y: 8, w: 210, h: 76 },
@@ -4019,7 +4023,7 @@ function abrirOpiniao(f) {
 }
 
 // ---------- meus streamings: o sorteio só escolhe filmes dos streamings marcados ----------
-var STREAM_SORTEIO = ["netflix", "prime", "disney", "hbomax", "apple", "globoplay", "paramount"];
+var STREAM_SORTEIO = ["netflix", "prime", "disney", "hbomax", "apple", "globoplay", "paramount", "looke", "mubi", "plutotv"];
 function idStream(f) { var s = String(f.streaming || "").toLowerCase(); return s === "max" ? "hbomax" : s; }
 function meusStreams() { var m = ler("meusStreamings", null); return m && m.length ? m : null; }   // null = todos
 function noMeuStream(f) { var m = meusStreams(), s = idStream(f); return !m || !s || m.indexOf(s) >= 0 || Object.keys(f.mais || {}).some(function (k) { return m.indexOf(k) >= 0; }); }

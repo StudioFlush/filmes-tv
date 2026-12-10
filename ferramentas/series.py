@@ -5,14 +5,15 @@ Só usa a biblioteca padrão.  Uso: python ferramentas/series.py [series.json]""
 import datetime, json, os, re, sys, time, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from catalogo import UA, corta, link_ok, poster_id, brasileiro   # mesmas regras dos filmes
+from catalogo import UA, corta, link_ok, poster_id, brasileiro, e_terror   # mesmas regras dos filmes
 
 SAIDA = sys.argv[1] if len(sys.argv) > 1 else "series.json"
-PACOTES = ["nfx", "prv", "dnp", "mxx", "gop", "pmp", "atp"]
+PACOTES = ["nfx", "prv", "dnp", "mxx", "gop", "pmp", "atp", "lke", "ptv", "mbi"]
 SERV = {"netflix": "netflix", "netflixbasicwithads": "netflix", "amazonprimevideo": "prime", "amazonprimevideowithads": "prime",
         "disneyplus": "disney", "max": "hbomax", "globoplay": "globoplay", "paramountplus": "paramount",
-        "paramountpluspremium": "paramount", "appletvplus": "apple"}
-PREFERE = ["netflix", "prime", "disney", "hbomax", "globoplay", "paramount", "apple"]
+        "paramountpluspremium": "paramount", "appletvplus": "apple",
+        "looke": "looke", "plutotv": "plutotv", "mubi": "mubi"}
+PREFERE = ["netflix", "prime", "disney", "hbomax", "globoplay", "paramount", "apple", "looke", "mubi", "plutotv"]
 GENEROS = ["act", "ani", "cmy", "crm", "doc", "drm", "fnt", "hst", "hrr", "fml", "msc", "trl", "rma", "scf", "spt", "war", "wsn", "rly", "eur"]
 Q = """query P($pk: [String!], $g: [String!], $after: String) {
   popularTitles(country: BR, first: 100, after: $after, sortBy: POPULAR,
@@ -46,14 +47,14 @@ def gql(v):
         except Exception as e: print("tentando de novo:", e); time.sleep(4 + 4 * tentativa)
     return {}
 
-def categoria(gs, paises):
+def categoria(gs, paises, sinopse="", nome=""):
     g = set(gs)
     if "rly" in g and not g & {"drm", "scf", "crm", "hrr", "fnt", "ani"}: return "s-reality"
     if "doc" in g and not g & {"act", "fnt", "scf", "hrr", "rma", "cmy", "ani", "wsn", "war", "trl", "crm", "fml"}: return "s-documentario"
     if "ani" in g: return "s-anime" if "JP" in paises else "s-animacao"
+    if e_terror(gs, sinopse, nome): return "s-terror"               # antes de doramas/nacionais: terror coreano e nacional no Terror
     if "KR" in paises and not {"US", "GB"} & set(paises): return "s-doramas"
     if brasileiro(paises): return "s-nacionais"
-    if "hrr" in g: return "s-terror"
     if "fnt" in g: return "s-fantasia"
     if "scf" in g: return "s-ficcao"
     if "act" in g or "war" in g: return "s-acao"
@@ -98,7 +99,8 @@ def montar(nodes):
         if not nome or not c.get("posterUrl"): continue
         if (c.get("ageCertification") or "") == "18" and votos < 5000: continue        # tira série adulta obscura
         regional = bool({"BR", "KR", "JP"} & set(paises))
-        if votos < (150 if regional else 800) and not (ano >= hoje - 1 and nd.get("_pop", 1e9) < 300): continue   # sem público
+        terror = "hrr" in [g["shortName"] for g in c.get("genres") or []]   # terror: público de nicho, corte de votos menor
+        if votos < (150 if regional else 300 if terror else 800) and not (ano >= hoje - 1 and nd.get("_pop", 1e9) < 300): continue   # sem público
         ofertas = {}
         for o in nd.get("offers") or []:
             st = SERV.get((o.get("package") or {}).get("technicalName"))
@@ -108,7 +110,7 @@ def montar(nodes):
         st = next((s for s in PREFERE if s in ofertas), None)
         if not st: continue
         gs = [g["shortName"] for g in c.get("genres") or []]
-        cat = categoria(gs, paises)
+        cat = categoria(gs, paises, c.get("shortDescription") or "", nome)
         if not cat: continue
         temp = nd.get("totalSeasonCount") or 0
         f = {"nome": nome, "tipo": "serie", "ano": str(ano or ""), "streaming": st, "link": ofertas[st],
