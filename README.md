@@ -68,3 +68,16 @@ O app pega a lista nova toda vez que abre (ou quando você volta do streaming; p
 
 O GitHub compila sozinho (`.github/workflows/build.yml`) a cada mudança no código e publica o APK em **Releases**.
 Mudar só `filmes.json`/`capas/` não precisa de APK novo.
+
+## Vitrines da página inicial (`vitrines.json`)
+
+As fileiras do Início (Em alta, Joias escondidas, Nada é o que parece, maratonas…) vêm do arquivo `vitrines.json` —
+para criar, reordenar, ligar/desligar ou mudar o período de uma vitrine, edite só esse arquivo no GitHub (o site e o
+app da TV leem na hora; não precisa mexer no `index.html`). O próprio arquivo explica os campos em `_ajuda`.
+
+- **Automática** (`fonte: "filtro"`, `"tema"`, `"lancamentos"`…): o site escolhe pelos dados reais do catálogo
+  (nota IMDb, votos, popularidade na categoria, ano, duração, categorias).
+- **Editorial** (`fonte: "lista"`): os filmes que vocês escolherem, em ordem (`"Nome do filme|ano"`).
+- **Sazonal** (`tipo: "sazonal"` + `periodos`): aparece só nas datas, todo ano (ex.: Natal 15/11–31/12).
+- Regras do motor: sem filme repetido na vitrine, evita repetir entre vitrines, some se ficar com poucos filmes,
+  esconde stand-up/shows nas automáticas. Fonte desconhecida (ex.: futuras `pessoal:...`) simplesmente não aparece.
